@@ -8,14 +8,11 @@ export default async function Guide() {
   return (
     <main className="shell page split guide" id="konten">
       <div>
-        <p className="eyebrow">
-          {en ? "A few steps to your first bake" : "Selangkah lagi ke dapurmu"}
-        </p>
         <h1>{en ? "How to enroll" : "Cara Pendaftaran"}</h1>
         <p className="guide-intro">
           {en
-            ? "Choose a class, send your order, and we’ll guide you through payment and access to your materials."
-            : "Pilih kelas, kirim pesanan, lalu admin akan membantu pembayaran dan akses materimu."}
+            ? "Order on WhatsApp. We’ll help with payment and access."
+            : "Pesan lewat WhatsApp. Admin akan membantu pembayaran dan akses materi."}
         </p>
         <Link href="/menu" className="button">
           {en ? "Explore the menu" : "Lihat Pilihan Menu"}{" "}

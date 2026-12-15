@@ -1,22 +1,43 @@
 "use client";
-import { useState } from "react";
-import { Search } from "lucide-react";
+import { useRef } from "react";
+import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { Site } from "@/lib/site";
 import CourseCard from "./CourseCard";
+import Select from "./Select";
 export default function Catalog({
   en,
   courses,
   categories,
-  initial,
-}: Pick<Site, "en" | "courses" | "categories"> & { initial?: string }) {
-  const [search, setSearch] = useState("");
-  const [kind, setKind] = useState("");
-  const [sort, setSort] = useState("");
-  const selected = categories.find((c) => c.slug === initial);
+}: Pick<Site, "en" | "courses" | "categories">) {
+  const params = useSearchParams();
+  const results = useRef<HTMLDivElement>(null);
+  const search = params.get("q") ?? "";
+  const kind = params.get("jenis") ?? "";
+  const sort = params.get("urutan") ?? "";
+  const selected = categories.find((c) => c.slug === params.get("kategori"));
+  function href(changes: Record<string, string>) {
+    const next = new URLSearchParams(params);
+    next.delete("halaman");
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
+    return "/menu" + (next.size ? "?" + next.toString() : "");
+  }
+  function updateFilter(key: string, value: string) {
+    const next = new URLSearchParams(window.location.search);
+    next.delete("halaman");
+    if (value) next.set(key, value);
+    else next.delete(key);
+    const url = "/menu" + (next.size ? "?" + next.toString() : "");
+    if (key === "q") window.history.replaceState(null, "", url);
+    else window.history.pushState(null, "", url);
+  }
   const visible = courses.filter(
     (c) =>
-      (!kind || kind === c.kind) &&
+      (!["class", "recipe"].includes(kind) || kind === c.kind) &&
       (!selected || c.category === selected.name) &&
       [
         c.name,
@@ -29,94 +50,171 @@ export default function Catalog({
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
   );
-  if (sort)
+  if (sort === "asc" || sort === "desc")
     visible.sort((a, b) =>
       sort === "asc" ? a.price - b.price : b.price - a.price,
     );
+  const pageSize = 8;
+  const pages = Math.ceil(visible.length / pageSize);
+  const requestedPage = Number(params.get("halaman"));
+  const page = Math.min(
+    Math.max(1, pages),
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1,
+  );
+  const start = (page - 1) * pageSize;
+  const paginated = visible.slice(start, start + pageSize);
+  function focusResults() {
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView({ block: "start" });
+  }
   return (
     <>
       <h1>{en ? "Classes & recipes" : "Kelas & resep"}</h1>
       <p className="catalog-intro">
         {en
-          ? "Find your next bake. Open a menu to see its recipe components, class materials and price."
-          : "Temukan menu yang ingin kamu buat. Buka detailnya untuk melihat komponen resep, fasilitas kelas, dan harga."}
+          ? "Choose a menu, view the details, and add it to your cart."
+          : "Pilih menu, lihat detail, lalu tambahkan ke keranjang."}
       </p>
-      <div className="filters">
-        <label>
-          <Search size={19} />
-          <input
-            type="search"
-            aria-label={en ? "Search" : "Cari"}
-            placeholder={
-              en ? "Search by bake or ingredient" : "Cari nama atau bahan"
-            }
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+      <div className="catalog-controls">
+        <div className="filters">
+          <label className="catalog-search">
+            <span className="sr-only">
+              {en ? "Search by bake or ingredient" : "Cari nama atau bahan"}
+            </span>
+            <Search size={19} />
+            <input
+              type="search"
+              aria-label={en ? "Search" : "Cari"}
+              placeholder={
+                en ? "Search by bake or ingredient" : "Cari nama atau bahan"
+              }
+              value={search}
+              onChange={(e) => updateFilter("q", e.target.value)}
+            />
+          </label>
+          {courses.some((c) => c.kind === "recipe") && (
+            <Select
+              label={en ? "Type" : "Jenis"}
+              value={kind}
+              onChange={(value) => updateFilter("jenis", value)}
+              options={[
+                { value: "", label: en ? "All formats" : "Semua jenis" },
+                { value: "class", label: en ? "Video classes" : "Kelas video" },
+                { value: "recipe", label: en ? "Recipes only" : "Resep saja" },
+              ]}
+            />
+          )}
+          <Select
+            label={en ? "Sort" : "Urutkan"}
+            value={sort}
+            onChange={(value) => updateFilter("urutan", value)}
+            options={[
+              { value: "", label: en ? "Menu order" : "Urutan menu" },
+              { value: "asc", label: en ? "Lowest price" : "Termurah" },
+              { value: "desc", label: en ? "Highest price" : "Termahal" },
+            ]}
           />
-        </label>
-        {courses.some((c) => c.kind === "recipe") && (
-          <select
-            aria-label={en ? "Type" : "Jenis"}
-            value={kind}
-            onChange={(e) => setKind(e.target.value)}
-          >
-            <option value="">{en ? "All formats" : "Semua jenis"}</option>
-            <option value="class">
-              {en ? "Video classes" : "Kelas video"}
-            </option>
-            <option value="recipe">{en ? "Recipes only" : "Resep saja"}</option>
-          </select>
-        )}
-        <select
-          aria-label={en ? "Sort" : "Urutkan"}
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
-          <option value="">{en ? "Menu order" : "Urutan menu"}</option>
-          <option value="asc">{en ? "Lowest price" : "Termurah"}</option>
-          <option value="desc">{en ? "Highest price" : "Termahal"}</option>
-        </select>
+        </div>
+        <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
+          {[{ slug: "", name: en ? "All" : "Semua" }, ...categories].map(
+            (c) => (
+              <Link
+                scroll={false}
+                key={c.slug}
+                href={href({ kategori: c.slug })}
+                aria-current={
+                  (selected?.slug ?? "") === c.slug ? "page" : undefined
+                }
+              >
+                {c.name}
+              </Link>
+            ),
+          )}
+        </nav>
       </div>
-      <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
-        {[{ slug: "", name: en ? "All" : "Semua" }, ...categories].map((c) => (
-          <Link
-            scroll={false}
-            key={c.slug}
-            href={c.slug ? "/menu?kategori=" + c.slug : "/menu"}
-            aria-current={
-              (selected?.slug ?? "") === c.slug ? "page" : undefined
-            }
-          >
-            {c.name}
+      <div className="catalog-results-heading" ref={results} tabIndex={-1}>
+        <div>
+          <h2>{selected?.name ?? (en ? "All menus" : "Semua menu")}</h2>
+          <p className="catalog-count" role="status" aria-atomic="true">
+            {visible.length ? `${start + 1}–${start + paginated.length}` : "0"}
+            {en ? " of " : " dari "}
+            {visible.length} {en ? "options" : "pilihan menu"}
+          </p>
+        </div>
+        {(search || kind || sort || selected) && (
+          <Link href="/menu" scroll={false} className="reset-filters">
+            <X size={16} aria-hidden="true" />
+            {en ? "Reset filters" : "Reset filter"}
           </Link>
-        ))}
-      </nav>
-      <p className="catalog-count" role="status">
-        {visible.length} {en ? "options" : "pilihan menu"}
-        {selected ? " · " + selected.name : ""}
-      </p>
+        )}
+      </div>
       <div className="cards">
-        {visible.map((course) => (
+        {paginated.map((course) => (
           <CourseCard key={course.id} course={course} en={en} />
         ))}
       </div>
+      {pages > 1 && (
+        <nav
+          className="pagination"
+          aria-label={en ? "Menu pages" : "Halaman menu"}
+        >
+          {page > 1 ? (
+            <Link
+              className="page-arrow"
+              href={href({ halaman: String(page - 1) })}
+              scroll={false}
+              onClick={focusResults}
+              aria-label={en ? "Previous page" : "Halaman sebelumnya"}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className="page-arrow" aria-disabled="true">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </span>
+          )}
+          <div className="page-numbers">
+            {Array.from({ length: pages }, (_, i) => i + 1).map((number) => (
+              <Link
+                key={number}
+                href={href({ halaman: String(number) })}
+                scroll={false}
+                onClick={focusResults}
+                aria-current={page === number ? "page" : undefined}
+                aria-label={(en ? "Page " : "Halaman ") + number}
+              >
+                {number}
+              </Link>
+            ))}
+          </div>
+          {page < pages ? (
+            <Link
+              className="page-arrow"
+              href={href({ halaman: String(page + 1) })}
+              scroll={false}
+              onClick={focusResults}
+              aria-label={en ? "Next page" : "Halaman berikutnya"}
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className="page-arrow" aria-disabled="true">
+              <ArrowRight size={18} aria-hidden="true" />
+            </span>
+          )}
+        </nav>
+      )}
       {!visible.length && (
         <div className="empty-results">
-          <h2>{en ? "No matches yet." : "Menu belum ketemu."}</h2>
+          <h2>{en ? "No menus found" : "Menu tidak ditemukan"}</h2>
           <p>
             {en
-              ? "No matches. Try another word or category."
-              : "Belum ketemu. Coba kata lain atau ganti kategori."}
+              ? "Try another word or category."
+              : "Coba kata lain atau ganti kategori."}
           </p>
-          <Link
-            className="link"
-            href="/menu"
-            onClick={() => {
-              setSearch("");
-              setKind("");
-              setSort("");
-            }}
-          >
+          <Link className="link" href="/menu">
             {en ? "Show all menus" : "Tampilkan semua menu"}
           </Link>
         </div>

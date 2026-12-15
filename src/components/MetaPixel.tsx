@@ -2,10 +2,9 @@
 
 import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { FB_PIXEL_IDS } from "@/lib/fpixel";
 
-export const FB_PIXEL_IDS = ["2330472814091420", "1377894847161754"];
-
-export default function MetaPixel() {
+function MetaPixelTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -33,4 +32,9 @@ export default function MetaPixel() {
       ))}
     </noscript>
   );
+}
+
+export default function MetaPixel() {
+  if (FB_PIXEL_IDS.length === 0) return null;
+  return <MetaPixelTracker />;
 }

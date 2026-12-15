@@ -1,54 +1,50 @@
-import { FB_PIXEL_IDS } from "@/components/MetaPixel";
+export const FB_PIXEL_IDS = (process.env.NEXT_PUBLIC_META_PIXEL_IDS ?? "")
+  .split(",")
+  .map((id) => id.trim())
+  .filter(Boolean);
 
-let ReactPixel: typeof import("react-facebook-pixel") | undefined;
+type ReactPixelType = typeof import("react-facebook-pixel");
+let pixelPromise: Promise<ReactPixelType | null> | undefined;
 
-// Function to initialize the pixel
-export const initPixel = () => {
-  if (typeof window !== "undefined" && !ReactPixel) {
-    import("react-facebook-pixel")
-      .then((x) => {
-        ReactPixel = x.default;
+function loadPixel(): Promise<ReactPixelType | null> {
+  if (typeof window === "undefined" || FB_PIXEL_IDS.length === 0) {
+    return Promise.resolve(null);
+  }
+  if (!pixelPromise) {
+    pixelPromise = import("react-facebook-pixel")
+      .then((mod) => {
+        const pixel = mod.default;
         FB_PIXEL_IDS.forEach((id) => {
-          x.default.init(id);
+          pixel.init(id);
         });
+        return pixel;
       })
-      .catch((err) => console.error("Failed to load FB Pixel", err));
+      .catch((err) => {
+        console.error("Failed to load FB Pixel", err);
+        pixelPromise = undefined;
+        return null;
+      });
   }
+  return pixelPromise;
+}
+
+/** Initialize Meta Pixel once when pixel IDs are configured. */
+export const initPixel = () => {
+  void loadPixel();
 };
 
-// Function to track a standard event
-export const track = (name: string, options = {}) => {
-  if (!ReactPixel) {
-    initPixel(); // Ensure pixel is initialized
-  }
-  if (ReactPixel) {
-    ReactPixel.track(name, options);
-  } else {
-    // If ReactPixel is still not available, queue the event
-    setTimeout(() => {
-      if (ReactPixel) {
-        ReactPixel.track(name, options);
-      } else {
-        console.error("FB Pixel is not initialized to track event:", name);
-      }
-    }, 500);
-  }
+/** Track a standard Meta Pixel event when pixel IDs are configured. */
+export const track = (name: string, options: Record<string, unknown> = {}) => {
+  if (FB_PIXEL_IDS.length === 0) return;
+  void loadPixel().then((pixel) => {
+    pixel?.track(name, options);
+  });
 };
 
-// Function to track a page view
+/** Track a Meta Pixel PageView when pixel IDs are configured. */
 export const pageview = () => {
-  if (!ReactPixel) {
-    initPixel();
-  }
-  if (ReactPixel) {
-    ReactPixel.pageView();
-  } else {
-    setTimeout(() => {
-      if (ReactPixel) {
-        ReactPixel.pageView();
-      } else {
-        console.error("FB Pixel is not initialized for pageview.");
-      }
-    }, 500);
-  }
+  if (FB_PIXEL_IDS.length === 0) return;
+  void loadPixel().then((pixel) => {
+    pixel?.pageView();
+  });
 };

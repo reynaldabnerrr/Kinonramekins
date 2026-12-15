@@ -53,74 +53,65 @@
     "heroes": [
       {
         "course": "3",
-        "title": "Love at\nfirst bite.",
-        "titleEn": "Love at\nfirst bite.",
-        "text": "Belajar baking dari rumah, lewat video langkah demi langkah dan resep tertulis. Mulai dari cookie favoritmu.",
-        "textEn": "Learn to bake at home with step-by-step videos and written recipes. Start with your favourite cookie.",
+        "title": "Kelas baking\nonline",
+        "titleEn": "Online baking\nclasses",
+        "text": "Video, resep tertulis, dan konsultasi WhatsApp.",
+        "textEn": "Videos, written recipes, and WhatsApp consultation.",
         "photo": "/bakes/signature.webp",
         "style": "light"
-      },
-      {
-        "course": "32",
-        "title": "Sepuluh\nlapisan.",
-        "titleEn": "Layer by\nlayer.",
-        "text": "Pelajari cara menyusun cake cokelat, whipped salted caramel, dan fudge dalam sepuluh lapisan rapi.",
-        "textEn": "Learn to stack ten even layers of chocolate cake, whipped salted caramel and dark chocolate fudge.",
-        "photo": "/bakes/47.webp",
-        "style": "dark"
       }
     ],
     "picks": ["2", "29", "33", "20"],
     "steps": [
       {
-        "title": "Pilih yang mau kamu buat",
-        "titleEn": "Choose a bake",
-        "text": "Buka detail kelas untuk melihat isi resep, fasilitas, dan harga. Tambahkan pilihanmu ke keranjang.",
-        "textEn": "Open a class to check the recipes, materials and price. Add your picks to the cart."
+        "title": "Pilih menu",
+        "titleEn": "Choose a menu",
+        "text": "Lihat detail kelas dan tambahkan ke keranjang.",
+        "textEn": "View the class details and add it to your cart."
       },
       {
         "title": "Periksa keranjang",
         "titleEn": "Review your cart",
-        "text": "Kalau kamu memilih dua kelas dalam satu paket, potongannya langsung masuk ke total.",
-        "textEn": "If your classes qualify for a bundle, the discount appears in your total automatically."
+        "text": "Cek pilihan dan total. Potongan paket berlaku otomatis.",
+        "textEn": "Check your items and total. Bundle discounts apply automatically."
       },
       {
-        "title": "Kirim pesanan ke WhatsApp",
-        "titleEn": "Send your order on WhatsApp",
-        "text": "Klik tombol WhatsApp dan kirim pesan yang sudah terisi. Admin akan membalas dengan petunjuk pembayaran dan akses materi.",
-        "textEn": "Open WhatsApp and send the prefilled message. We’ll reply with payment and access instructions."
+        "title": "Pesan lewat WhatsApp",
+        "titleEn": "Order on WhatsApp",
+        "text": "Kirim pesan pesanan. Admin akan membantu pembayaran dan akses materi.",
+        "textEn": "Send your order. We’ll help with payment and access."
       }
     ],
     "faq": [
       {
         "title": "Sistem kelasnya seperti apa?",
         "titleEn": "How do the classes work?",
-        "text": "Kelas berupa video rekaman dengan panduan langkah demi langkah, bukan sesi live atau Zoom. Materi video dan resep tertulis diberikan melalui Google Drive. Kamu bisa belajar dan baking sesuai jadwalmu sendiri.",
-        "textEn": "Classes use recorded step-by-step videos rather than live or Zoom sessions. Videos and written recipes are shared through Google Drive, so you can learn and bake on your own schedule."
+        "text": "Video rekaman dan resep tertulis dibagikan melalui Google Drive. Belajar kapan saja, tanpa sesi live.",
+        "textEn": "Recorded videos and written recipes are shared through Google Drive. Learn anytime, with no live sessions."
       },
       {
         "title": "Apa saja yang saya dapat?",
         "titleEn": "What’s included in a class?",
-        "text": "Video dengan penjelasan audio, resep tertulis, daftar alat dan bahan beserta rekomendasi merek, panduan troubleshooting, serta konsultasi di grup WhatsApp per menu. Periksa halaman masing-masing kelas untuk rincian fasilitasnya.",
-        "textEn": "Videos with audio instructions, written recipes, equipment and ingredient lists with brand suggestions, troubleshooting notes, and a WhatsApp consultation group for each menu. Check each class page for the full details."
+        "text": "Video dengan audio, resep tertulis, daftar alat dan bahan beserta merek, panduan troubleshooting, dan grup konsultasi WhatsApp. Lihat rincian di halaman kelas.",
+        "textEn": "Videos with audio, written recipes, equipment and ingredient lists with brands, troubleshooting, and a WhatsApp consultation group. See each class for details."
       },
       {
         "title": "Kapan bisa daftar dan berapa lama aksesnya?",
         "titleEn": "When can I enroll and how long does access last?",
-        "text": "Pendaftaran dibuka kapan saja. Setelah pembayaran selesai, admin akan mengundang emailmu ke folder Google Drive sesuai menu dan memasukkanmu ke grup WhatsApp. Akses materi dan konsultasi tidak memiliki batas waktu keberlakuan.",
-        "textEn": "Enrollment is open at any time. After payment, we’ll invite your email to the relevant Google Drive folder and add you to the WhatsApp group. Access to materials and group consultation has no expiry date."
+        "text": "Bisa daftar kapan saja. Setelah pembayaran, admin memberi akses Google Drive dan grup WhatsApp. Akses materi dan konsultasi tanpa batas waktu.",
+        "textEn": "Enroll anytime. After payment, we’ll give you access to Google Drive and the WhatsApp group. Materials and consultation have no expiry date."
       },
       {
         "title": "Apakah alat dan bahan disediakan?",
         "titleEn": "Are equipment and ingredients provided?",
-        "text": "Alat dan bahan disiapkan sendiri oleh peserta. Daftar lengkap alat, bahan, dan merek yang digunakan tersedia di materi resep untuk membantu persiapanmu.",
-        "textEn": "You provide your own equipment and ingredients. The recipe materials include the equipment list, ingredients, and brands used to help you prepare."
+        "text": "Peserta menyiapkan alat dan bahan sendiri. Daftar lengkap dan merek tersedia di materi resep.",
+        "textEn": "Bring your own equipment and ingredients. Full lists and brands are included in the recipes."
       },
       {
         "title": "Kalau bingung saat praktik, bisa bertanya?",
         "titleEn": "Can I ask for help while baking?",
-        "text": "Bisa. Kirim pertanyaan, foto, atau video progres adonan ke grup WhatsApp sesuai menu. Admin membantu memeriksa proses baking dan membalas selama jam kerja.",
-        "textEn": "Yes. Share questions, photos, or videos of your dough or batter in the WhatsApp group for your class. We’ll help review your progress and reply during business hours."
+        "text": "Bisa. Kirim pertanyaan, foto, atau video ke grup WhatsApp kelas. Admin membalas selama jam kerja.",
+        "textEn": "Yes. Share questions, photos, or videos in your class WhatsApp group. We reply during business hours."
       }
     ]
   }

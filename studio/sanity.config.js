@@ -135,7 +135,7 @@ const settings = doc("storefront", "Pengaturan toko", [
       }),
       ...story,
     ],
-    { validation: (r) => r.required().min(1) },
+    { validation: (r) => r.required().min(1).max(1) },
   ),
   field("picks", "Pilihan beranda", "array", {
     of: [{ type: "reference", to: [{ type: "course" }] }],

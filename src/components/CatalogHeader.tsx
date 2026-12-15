@@ -5,6 +5,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import CartDrawer from "./CartDrawer";
+import Select from "./Select";
 export default function CatalogHeader({ en }: { en: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -48,23 +49,21 @@ export default function CatalogHeader({ en }: { en: boolean }) {
           ))}
         </nav>
         <div className="tools">
-          <label className="language">
-            <Globe size={17} />
-            <select
-              aria-label={en ? "Language" : "Bahasa"}
-              value={en ? "en" : "id"}
-              onChange={(e) => {
-                document.cookie =
-                  "lang=" +
-                  e.target.value +
-                  "; Path=/; Max-Age=31536000; SameSite=Lax";
-                location.reload();
-              }}
-            >
-              <option value="id">ID</option>
-              <option value="en">EN</option>
-            </select>
-          </label>
+          <Select
+            label={en ? "Language" : "Bahasa"}
+            value={en ? "en" : "id"}
+            compact
+            icon={<Globe size={17} aria-hidden="true" />}
+            options={[
+              { value: "id", label: "Bahasa Indonesia", shortLabel: "ID" },
+              { value: "en", label: "English", shortLabel: "EN" },
+            ]}
+            onChange={(value) => {
+              document.cookie =
+                "lang=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax";
+              location.reload();
+            }}
+          />
           <CartDrawer />
           <button
             className="mobile-toggle"

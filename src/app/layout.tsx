@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { Instagram, MessageCircle } from "lucide-react";
 import "@fontsource-variable/quicksand";
@@ -25,9 +24,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const { en, courses, instagram, whatsapp } = await getSite();
+  const instagramHandle = instagram.trim().replace(/^@/, "");
+  const instagramHref = /^https?:\/\//i.test(instagramHandle)
+    ? instagramHandle
+    : `https://www.instagram.com/${instagramHandle}`;
+  const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
   return (
     <html lang={en ? "en" : "id"}>
-      <body>
+      <body suppressHydrationWarning>
         <a href="#konten" className="skip">
           {en ? "Skip to content" : "Lewati ke konten"}
         </a>
@@ -36,18 +40,15 @@ export default async function RootLayout({
           {children}
         </CartProvider>
         <footer className="shell">
-          <span>
+          <a href={instagramHref} target="_blank" rel="noopener noreferrer">
             <Instagram size={18} />
             {instagram}
-          </span>
-          <span>
+          </a>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={18} />
             {whatsapp}
-          </span>
-          <Link href="/privacy">
-            {en ? "Privacy policy" : "Kebijakan privasi"}
-          </Link>
-          <a href="https://bnffonts.com/">Kollektif by Brave New Fonts</a>
+          </a>
+          <p>© 2026 Kinonramekins. All rights reserved.</p>
         </footer>
         <Suspense fallback={null}>
           <MetaPixel />
