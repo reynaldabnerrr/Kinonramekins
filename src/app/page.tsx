@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
 import Spotlight from "@/components/Spotlight";
 import CourseCard from "@/components/CourseCard";
+import { ChristmasScene } from "@/components/ChristmasDecor";
 import VideoSection from "@/components/VideoSection";
 import ReviewsSection from "@/components/ReviewsSection";
 
@@ -23,9 +24,37 @@ export default async function Home() {
     ),
   }));
 
+  const christmasCourses = ordered.filter((course) =>
+    course.badge?.trim().toLowerCase().includes("christmas"),
+  );
+
   return (
     <main id="konten">
       <Spotlight heroes={heroes} en={en} />
+      {christmasCourses.length > 0 && (
+        <section className="christmas-section" aria-labelledby="christmas-title">
+          <div className="shell christmas-grid">
+            <div className="christmas-intro">
+              <p className="christmas-eyebrow">
+                Special Event · Christmas Flavors
+              </p>
+              <h2 id="christmas-title">
+                {en ? "Christmas Special Event" : "Special Event Natal"}
+              </h2>
+              <ChristmasScene />
+              <Link className="link" href="/menu">
+                {en ? "See all menus" : "Lihat semua menu"}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="christmas-cards">
+              {christmasCourses.map((course) => (
+                <CourseCard course={course} en={en} key={course.id} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <VideoSection en={en} />
       {sections
         .filter((section) => section.courses.length)

@@ -11,8 +11,18 @@ export default function CourseCard({
   en: boolean;
 }) {
   const badge = course.badge?.trim().toLowerCase();
+  const isChristmas = badge?.includes("christmas") ?? false;
+  const badgeType =
+    badge === "best seller"
+      ? "best-seller"
+      : badge === "new"
+        ? "new"
+        : isChristmas
+          ? "christmas"
+          : undefined;
+
   return (
-    <article className="card">
+    <article className={isChristmas ? "card card-christmas" : "card"}>
       <Link href={"/menu/" + course.id}>
         <div className="photo">
           <Image
@@ -22,16 +32,7 @@ export default function CourseCard({
             sizes="(max-width: 720px) 46vw, 24vw"
           />
           {course.badge && (
-            <span
-              className="product-badge"
-              data-badge={
-                badge === "best seller"
-                  ? "best-seller"
-                  : badge === "new"
-                    ? "new"
-                    : undefined
-              }
-            >
+            <span className="product-badge" data-badge={badgeType}>
               {course.badge}
             </span>
           )}
@@ -49,6 +50,15 @@ export default function CourseCard({
         <strong>{formatPrice(course.price)}</strong>
         <CatalogAddButton course={course} small />
       </div>
+      {isChristmas && (
+        // eslint-disable-next-line @next/next/no-img-element -- transparent decorative pine & ribbon corner overlay
+        <img
+          src="/images/christmas-corner.webp"
+          alt=""
+          aria-hidden="true"
+          className="christmas-corner"
+        />
+      )}
     </article>
   );
 }

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Site } from "@/lib/site";
+import type { Course } from "@/types";
 import CourseCard from "./CourseCard";
 import Select from "./Select";
 export default function Catalog({
@@ -16,7 +17,40 @@ export default function Catalog({
   const search = params.get("q") ?? "";
   const kind = params.get("jenis") ?? "";
   const sort = params.get("urutan") ?? "";
-  const selected = categories.find((c) => c.slug === params.get("kategori"));
+  const badgeTabs = [
+    {
+      slug: "best-seller",
+      name: "Best Seller",
+      theme: "best-seller",
+      match: (course: Course) =>
+        course.badge?.trim().toLowerCase() === "best seller",
+    },
+    {
+      slug: "new",
+      name: "New",
+      theme: "new",
+      match: (course: Course) => course.badge?.trim().toLowerCase() === "new",
+    },
+    {
+      slug: "christmas",
+      name: "Christmas",
+      theme: "christmas",
+      match: (course: Course) =>
+        course.badge?.trim().toLowerCase().includes("christmas") ?? false,
+    },
+  ].filter(
+    (tab) =>
+      !categories.some((c) => c.slug === tab.slug) &&
+      courses.some(tab.match),
+  );
+  const categoryTabs = categories.map((c) => ({
+    slug: c.slug,
+    name: c.name,
+    theme: undefined as string | undefined,
+    match: (course: Course) => course.category === c.name,
+  }));
+  const filterTabs = [...badgeTabs, ...categoryTabs];
+  const selected = filterTabs.find((c) => c.slug === params.get("kategori"));
   function href(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
     next.delete("halaman");
@@ -38,12 +72,13 @@ export default function Catalog({
   const visible = courses.filter(
     (c) =>
       (!["class", "recipe"].includes(kind) || kind === c.kind) &&
-      (!selected || c.category === selected.name) &&
+      (!selected || selected.match(c)) &&
       [
         c.name,
         c.components,
         c.description,
         c.category,
+        c.badge ?? "",
         c.kind === "recipe" ? "resep recipe" : "kelas class",
       ]
         .join(" ")
@@ -118,20 +153,37 @@ export default function Catalog({
           />
         </div>
         <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
-          {[{ slug: "", name: en ? "All" : "Semua" }, ...categories].map(
-            (c) => (
-              <Link
-                scroll={false}
-                key={c.slug}
-                href={href({ kategori: c.slug })}
-                aria-current={
-                  (selected?.slug ?? "") === c.slug ? "page" : undefined
-                }
-              >
-                {c.name}
-              </Link>
-            ),
+          <Link
+            scroll={false}
+            href={href({ kategori: "" })}
+            aria-current={!selected ? "page" : undefined}
+          >
+            {en ? "All" : "Semua"}
+          </Link>
+          {badgeTabs.map((c) => (
+            <Link
+              scroll={false}
+              key={c.slug}
+              href={href({ kategori: c.slug })}
+              data-theme={c.theme}
+              aria-current={selected?.slug === c.slug ? "page" : undefined}
+            >
+              {c.name}
+            </Link>
+          ))}
+          {badgeTabs.length > 0 && categoryTabs.length > 0 && (
+            <span className="categories-divider" aria-hidden="true" />
           )}
+          {categoryTabs.map((c) => (
+            <Link
+              scroll={false}
+              key={c.slug}
+              href={href({ kategori: c.slug })}
+              aria-current={selected?.slug === c.slug ? "page" : undefined}
+            >
+              {c.name}
+            </Link>
+          ))}
         </nav>
       </div>
       <div className="catalog-results-heading" ref={results} tabIndex={-1}>
