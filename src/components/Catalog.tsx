@@ -16,6 +16,7 @@ export default function Catalog({
   const results = useRef<HTMLDivElement>(null);
   const search = params.get("q") ?? "";
   const kind = params.get("jenis") ?? "";
+  const tagFilter = params.get("kriteria") ?? "";
   const sort = params.get("urutan") ?? "";
   const badgeTabs = [
     {
@@ -69,9 +70,24 @@ export default function Catalog({
     if (key === "q") window.history.replaceState(null, "", url);
     else window.history.pushState(null, "", url);
   }
+  const tagOptions = [
+    { value: "gluten-free", label: "Gluten-Free" },
+    { value: "no-mixer", label: "No-Mixer" },
+    { value: "vegan", label: "Vegan / Eggless" },
+    {
+      value: "beginner",
+      label: en ? "Beginner Friendly" : "Cocok Pemula",
+    },
+  ].filter((opt) =>
+    courses.some((c) => c.tags?.some((t) => t.filter === opt.value)),
+  );
+  const validTag = tagOptions.some((o) => o.value === tagFilter)
+    ? tagFilter
+    : "";
   const visible = courses.filter(
     (c) =>
       (!["class", "recipe"].includes(kind) || kind === c.kind) &&
+      (!validTag || (c.tags?.some((t) => t.filter === validTag) ?? false)) &&
       (!selected || selected.match(c)) &&
       [
         c.name,
@@ -79,6 +95,7 @@ export default function Catalog({
         c.description,
         c.category,
         c.badge ?? "",
+        ...(c.tags ?? []).map((t) => t.label),
         c.kind === "recipe" ? "resep recipe" : "kelas class",
       ]
         .join(" ")
@@ -112,20 +129,20 @@ export default function Catalog({
           <p className="catalog-intro">
             {en
               ? "Peek inside each recipe, see what’s included, and add your favorites to cart."
-              : "Intip isi tiap resep, cek fasilitasnya, lalu masukkan pilihanmu ke keranjang."}
+              : "Cek isi resep dan fasilitas kelasnya, lalu masukkan pilihanmu ke keranjang."}
           </p>
         </div>
         <div className="filters">
           <label className="catalog-search">
             <span className="sr-only">
-              {en ? "Search by bake or ingredient" : "Cari nama atau bahan"}
+              {en ? "Search by bake or ingredient" : "Cari menu atau bahan"}
             </span>
             <Search size={18} />
             <input
               type="search"
               aria-label={en ? "Search" : "Cari"}
               placeholder={
-                en ? "Search by bake or ingredient" : "Cari nama atau bahan"
+                en ? "Search by bake or ingredient" : "Cari kue atau bahan"
               }
               value={search}
               onChange={(e) => updateFilter("q", e.target.value)}
@@ -133,13 +150,24 @@ export default function Catalog({
           </label>
           {courses.some((c) => c.kind === "recipe") && (
             <Select
-              label={en ? "Type" : "Jenis"}
+              label={en ? "Type" : "Tipe"}
               value={kind}
               onChange={(value) => updateFilter("jenis", value)}
               options={[
-                { value: "", label: en ? "All formats" : "Semua jenis" },
+                { value: "", label: en ? "All formats" : "Semua tipe" },
                 { value: "class", label: en ? "Video classes" : "Kelas video" },
-                { value: "recipe", label: en ? "Recipes only" : "Resep saja" },
+                { value: "recipe", label: en ? "Recipes only" : "Resep tertulis" },
+              ]}
+            />
+          )}
+          {tagOptions.length > 0 && (
+            <Select
+              label={en ? "Dietary & Level" : "Kriteria"}
+              value={validTag}
+              onChange={(value) => updateFilter("kriteria", value)}
+              options={[
+                { value: "", label: en ? "All options" : "Semua kriteria" },
+                ...tagOptions,
               ]}
             />
           )}
@@ -148,9 +176,9 @@ export default function Catalog({
             value={sort}
             onChange={(value) => updateFilter("urutan", value)}
             options={[
-              { value: "", label: en ? "Menu order" : "Urutan menu" },
-              { value: "asc", label: en ? "Lowest price" : "Termurah" },
-              { value: "desc", label: en ? "Highest price" : "Termahal" },
+              { value: "", label: en ? "Menu order" : "Urutan default" },
+              { value: "asc", label: en ? "Lowest price" : "Harga terendah" },
+              { value: "desc", label: en ? "Highest price" : "Harga tertinggi" },
             ]}
           />
         </div>
@@ -194,10 +222,10 @@ export default function Catalog({
           <p className="catalog-count" role="status" aria-atomic="true">
             {visible.length ? `${start + 1}–${start + paginated.length}` : "0"}
             {en ? " of " : " dari "}
-            {visible.length} {en ? "options" : "pilihan menu"}
+            {visible.length} {en ? "options" : "menu"}
           </p>
         </div>
-        {(search || kind || sort || selected) && (
+        {(search || kind || validTag || sort || selected) && (
           <Link href="/menu" scroll={false} className="reset-filters">
             <X size={16} aria-hidden="true" />
             {en ? "Reset filters" : "Reset filter"}
@@ -262,14 +290,14 @@ export default function Catalog({
       )}
       {!visible.length && (
         <div className="empty-results">
-          <h2>{en ? "No menus found" : "Menu tidak ditemukan"}</h2>
+          <h2>{en ? "No menus found" : "Menu yang dicari belum ada"}</h2>
           <p>
             {en
               ? "Try another word or category."
-              : "Coba kata lain atau ganti kategori."}
+              : "Coba kata kunci lain atau cek kategori lain."}
           </p>
           <Link className="link" href="/menu">
-            {en ? "Show all menus" : "Tampilkan semua menu"}
+            {en ? "Show all menus" : "Lihat semua menu"}
           </Link>
         </div>
       )}

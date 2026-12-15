@@ -5,18 +5,21 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { reviews } from "@/data/media";
 
-const COLLAGE_COLUMNS: [number, number][] = [
+const DEFAULT_COLUMNS: [number, number][] = [
   [0, 2],
   [1, 7],
   [4, 9],
   [3, 8],
   [11, 10],
-  [6, 13],
-  [12, 14],
-  [5, 15],
 ];
 
-export default function ReviewsSection({ en }: { en: boolean }) {
+export default function ReviewsSection({
+  en,
+  columns = DEFAULT_COLUMNS,
+}: {
+  en: boolean;
+  columns?: [number, number][];
+}) {
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -31,11 +34,11 @@ export default function ReviewsSection({ en }: { en: boolean }) {
       <div className="shell" data-reveal="">
         <div className="section-heading reviews-heading">
           <h2 id="reviews-title">
-            {en ? "What people said" : "Apa kata mereka"}
+            {en ? "What people said" : "Kata mereka"}
           </h2>
         </div>
         <div className="review-collage">
-          {COLLAGE_COLUMNS.map((pair, colIndex) => (
+          {columns.map((pair, colIndex) => (
             <div key={colIndex} className="review-col">
               {pair.map((index) => {
                 const entry = reviews[index];
@@ -53,7 +56,7 @@ export default function ReviewsSection({ en }: { en: boolean }) {
                       lang="id"
                       width={entry.width}
                       height={entry.height}
-                      sizes="(max-width: 720px) 62vw, 250px"
+                      sizes="(max-width: 720px) 46vw, (max-width: 1020px) 31vw, 250px"
                     />
                   </button>
                 );

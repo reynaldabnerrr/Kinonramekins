@@ -4,23 +4,24 @@ import { getSite } from "@/lib/site";
 import FAQ from "@/components/FAQ";
 export const metadata = { title: "Cara daftar" };
 export default async function Guide() {
-  const { steps, faq, en } = await getSite();
+  const { steps, faq, en, whatsapp } = await getSite();
+  const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
   return (
-    <main className="shell page split guide" id="konten">
-      <div>
-        <h1>{en ? "How to enroll" : "Cara Pendaftaran"}</h1>
-        <p className="guide-intro">
-          {en
-            ? "Order on WhatsApp. We’ll help with payment and access."
-            : "Pesan lewat WhatsApp. Admin akan membantu pembayaran dan akses materi."}
-        </p>
-        <Link href="/menu" className="button">
-          {en ? "Explore the menu" : "Lihat Pilihan Menu"}{" "}
-          <ArrowUpRight size={18} />
-        </Link>
-      </div>
-      <div>
-        <ol>
+    <main className="shell page guide" id="konten">
+      <section className="split guide-top">
+        <div>
+          <h1>{en ? "How to enroll" : "Cara Daftar"}</h1>
+          <p className="guide-intro">
+            {en
+              ? "Order on WhatsApp. We’ll help with payment and access."
+              : "Checkout lewat WhatsApp. Admin siap bantu proses bayar dan kirim akses kelasnya."}
+          </p>
+          <Link href="/menu" className="button">
+            {en ? "Explore the menu" : "Lihat Menu"}{" "}
+            <ArrowUpRight size={18} />
+          </Link>
+        </div>
+        <ol className="guide-steps">
           {steps.map((s, i) => (
             <li key={i}>
               <span>{i + 1}</span>
@@ -31,9 +32,31 @@ export default async function Guide() {
             </li>
           ))}
         </ol>
-        {faq.length > 0 && <h2>{en ? "Questions" : "Tanya jawab"}</h2>}
-        <FAQ faq={faq} />
-      </div>
+      </section>
+      {faq.length > 0 && (
+        <section className="guide-faq" aria-labelledby="faq-title">
+          <div className="guide-faq-aside">
+            <h2 id="faq-title">
+              {en ? "Questions" : "Yang sering ditanya"}
+            </h2>
+            <p>
+              {en
+                ? "Still unsure before joining? Reach out to us directly on WhatsApp."
+                : "Masih ada yang mau ditanyain sebelum daftar? Chat langsung ke WhatsApp kami."}
+            </p>
+            <a
+              className="link"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {whatsapp}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+          <FAQ faq={faq} />
+        </section>
+      )}
     </main>
   );
 }

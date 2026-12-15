@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { createClient } from "@sanity/client";
 import courses from "@/data/courses.json";
 import defaults from "@/data/site.json";
-import type { Course } from "@/types";
+import type { BundleDeal, Course } from "@/types";
+import { extractCourseTags } from "@/lib/catalog";
 
 import { query } from "@/data/query.mjs";
 
@@ -42,6 +43,7 @@ export const getSite = cache(async () => {
       ...c,
       description: (en && c.descriptionEn) || c.description,
       components: (en && c.componentsEn) || c.components,
+      tags: extractCourseTags(c, en),
       facilities: [
         ...((c.kind === "class"
           ? en && settings.facilitiesEn?.length
@@ -53,6 +55,7 @@ export const getSite = cache(async () => {
       ],
     }));
   const find = (id: string) => entries.find((c) => c.id === id);
+  const bundleDeals: BundleDeal[] = [];
   for (const b of bundles) {
     const a = find(b.first),
       z = find(b.second);
@@ -67,6 +70,14 @@ export const getSite = cache(async () => {
     ) {
       a.bundleWith = { courseId: z.id, bundlePrice: b.price, label: b.label };
       z.bundleWith = { courseId: a.id, bundlePrice: b.price, label: b.label };
+      bundleDeals.push({
+        label: b.label || `${a.name} + ${z.name}`,
+        first: a,
+        second: z,
+        normalPrice: a.price + z.price,
+        bundlePrice: b.price,
+        saving: a.price + z.price - b.price,
+      });
     }
   }
   function translate<
@@ -94,6 +105,7 @@ export const getSite = cache(async () => {
     en,
     categories,
     courses: entries,
+    bundles: bundleDeals,
     heroes,
     picks,
     steps: settings.steps.map(translate),

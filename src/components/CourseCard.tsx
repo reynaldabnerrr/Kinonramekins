@@ -207,16 +207,28 @@ export default function CourseCard({
           )}
         </div>
         <small>
-          {course.kind === "recipe"
-            ? en
-              ? "Recipe"
-              : "Resep"
-            : course.category}
+          {[
+            course.kind === "recipe"
+              ? en
+                ? "Recipe"
+                : "Resep"
+              : course.category,
+            ...(course.tags ?? []).slice(0, 2).map((t) => t.label),
+          ].join(" · ")}
         </small>
         <h3>{course.name}</h3>
       </Link>
       <div>
-        <strong>{formatPrice(course.price)}</strong>
+        <div className="card-price">
+          <strong>{formatPrice(course.price)}</strong>
+          {course.bundleWith && (
+            <span className="card-bundle-note">
+              {en
+                ? `Bundle ${formatPrice(course.bundleWith.bundlePrice)}`
+                : `Paket ${formatPrice(course.bundleWith.bundlePrice)}`}
+            </span>
+          )}
+        </div>
         <CatalogAddButton course={course} small />
       </div>
       {isChristmas && (

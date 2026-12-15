@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getSite } from "@/lib/site";
 import { formatPrice } from "@/lib/catalog";
 import CatalogAddButton from "@/components/CatalogAddButton";
+import BundleAddButton from "@/components/BundleAddButton";
 import Gallery from "@/components/Gallery";
 type Props = { params: Promise<{ id: string }> };
 async function detail({ params }: Props) {
@@ -48,21 +50,60 @@ export default async function Page(props: Props) {
           </p>
           <h1>{c.name}</h1>
           <p>{c.description}</p>
+          {!!c.tags?.length && (
+            <div className="detail-tags">
+              {c.tags.map((tag) => (
+                <Link
+                  key={tag.key}
+                  href={"/menu?kriteria=" + tag.filter}
+                  className="detail-tag"
+                >
+                  {tag.label}
+                </Link>
+              ))}
+            </div>
+          )}
           <div className="buy">
             <strong>{formatPrice(c.price)}</strong>
             <CatalogAddButton course={c} />
           </div>
           {partner && c.bundleWith && (
-            <p className="offer">
-              {en ? "Pair with " : "Paket dengan "}
-              <Link className="link" href={"/menu/" + partner.id}>
-                {partner.name}
-              </Link>{" "}
-              · {formatPrice(c.bundleWith.bundlePrice)}{" "}
-              {en ? "for both" : "untuk dua kelas"}
-            </p>
+            <div className="offer bundle-offer">
+              <div className="bundle-offer-top">
+                <Image
+                  className="bundle-offer-thumb"
+                  src={partner.gallery[0]}
+                  alt={partner.name}
+                  width={56}
+                  height={64}
+                />
+                <div className="bundle-offer-copy">
+                  <p>
+                    {en ? "Pair with " : "Beli paket bareng "}
+                    <Link className="link" href={"/menu/" + partner.id}>
+                      {partner.name}
+                    </Link>{" "}
+                    · <strong>{formatPrice(c.bundleWith.bundlePrice)}</strong>{" "}
+                    <span>
+                      (
+                      {en
+                        ? `${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)} off`
+                        : `potongan ${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)}`}
+                      )
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <BundleAddButton
+                first={c}
+                second={partner}
+                bundlePrice={c.bundleWith.bundlePrice}
+                en={en}
+                compact
+              />
+            </div>
           )}
-          <h2>{en ? "What you’ll make" : "Isi resep"}</h2>
+          <h2>{en ? "What you’ll make" : "Yang bakal kamu bikin"}</h2>
           <p>{c.components}</p>
           {!!c.facilities.length && (
             <>

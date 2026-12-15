@@ -34,11 +34,8 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
             <p>{text}</p>
             <div className="actions">
               <Link className="button" href="/menu">
-                {en ? "Explore the menu" : "Lihat Pilihan Menu"}
+                {en ? "Explore the menu" : "Jelajahi Menu"}
                 <ArrowUpRight size={19} />
-              </Link>
-              <Link className="link" href="/cara-pendaftaran">
-                {en ? "How to enroll" : "Cara Pendaftaran"}
               </Link>
             </div>
           </div>

@@ -9,17 +9,38 @@ import {
   ChristmasSnowfall,
 } from "@/components/ChristmasDecor";
 import VideoSection from "@/components/VideoSection";
+import BundleSection from "@/components/BundleSection";
 import ReviewsSection from "@/components/ReviewsSection";
 
+const TALL_REVIEWS = [0, 4, 11, 12, 13, 15, 7, 8];
+const SHORT_REVIEWS = [5, 1, 14, 6, 10, 3, 9, 2];
+
+function shuffle<T>(list: T[]): T[] {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pickRandomReviewColumns(): [number, number][] {
+  const tall = shuffle(TALL_REVIEWS);
+  const short = shuffle(SHORT_REVIEWS);
+  return Array.from({ length: 5 }, (_, i) =>
+    i % 2 === 0 ? [tall[i], short[i]] : [short[i], tall[i]],
+  );
+}
+
 export default async function Home() {
-  const { en, heroes, picks, courses } = await getSite();
+  const { en, heroes, picks, courses, bundles } = await getSite();
   const ordered = [
     ...picks,
     ...courses.filter((course) => !picks.some((pick) => pick.id === course.id)),
   ];
   const sections = [
-    { badge: "Best Seller", title: en ? "Crowd favorites" : "Favorit banyak orang" },
-    { badge: "New", title: en ? "Just added" : "Baru rilis" },
+    { badge: "Best Seller", title: en ? "Crowd favorites" : "Menu Favorit" },
+    { badge: "New", title: en ? "Just added" : "Baru Rilis" },
   ].map(({ badge, title }) => ({
     badge,
     title,
@@ -62,6 +83,7 @@ export default async function Home() {
         </section>
       )}
       <VideoSection en={en} />
+      <BundleSection bundles={bundles} en={en} />
       {sections
         .filter((section) => section.courses.length)
         .map((section) => (
@@ -89,7 +111,7 @@ export default async function Home() {
             </div>
           </section>
         ))}
-      <ReviewsSection en={en} />
+      <ReviewsSection en={en} columns={pickRandomReviewColumns()} />
     </main>
   );
 }

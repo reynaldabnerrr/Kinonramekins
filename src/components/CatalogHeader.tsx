@@ -12,8 +12,8 @@ export default function CatalogHeader({ en }: { en: boolean }) {
   const [open, setOpen] = useState(false);
   const links = [
     ["/", en ? "Home" : "Beranda"],
-    ["/menu", en ? "Explore the menu" : "Pilihan Menu"],
-    ["/cara-pendaftaran", en ? "How to enroll" : "Cara Pendaftaran"],
+    ["/menu", en ? "Explore the menu" : "Menu"],
+    ["/cara-pendaftaran", en ? "How to enroll" : "Cara Daftar"],
   ];
   return (
     <header className="top">

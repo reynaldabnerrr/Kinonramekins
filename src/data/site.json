@@ -55,7 +55,7 @@
         "course": "3",
         "title": "Welcome",
         "titleEn": "Welcome",
-        "text": "Belajar baking dari rumah dengan ritme sendiri—lewat video panduan detail, resep tertulis, dan konsultasi WhatsApp.",
+        "text": "Belajar baking dari rumah sesuai waktumu—lengkap dengan video panduan detail, resep tertulis, dan konsultasi via WhatsApp.",
         "textEn": "Bake from home at your own pace—with step-by-step videos, detailed written recipes, and WhatsApp support.",
         "photo": "/bakes/signature.webp",
         "style": "light"
@@ -66,19 +66,19 @@
       {
         "title": "Pilih menu",
         "titleEn": "Choose a menu",
-        "text": "Lihat detail kelas dan tambahkan ke keranjang.",
+        "text": "Cek detail kelas yang kamu suka, lalu masukkan ke keranjang.",
         "textEn": "View the class details and add it to your cart."
       },
       {
-        "title": "Periksa keranjang",
+        "title": "Cek keranjang",
         "titleEn": "Review your cart",
-        "text": "Cek pilihan dan total. Potongan paket berlaku otomatis.",
+        "text": "Pastikan pilihanmu sudah pas. Potongan paket langsung terhitung otomatis.",
         "textEn": "Check your items and total. Bundle discounts apply automatically."
       },
       {
-        "title": "Pesan lewat WhatsApp",
+        "title": "Checkout lewat WhatsApp",
         "titleEn": "Order on WhatsApp",
-        "text": "Kirim pesan pesanan. Admin akan membantu pembayaran dan akses materi.",
+        "text": "Kirim pesananmu ke WhatsApp, admin siap bantu proses bayar dan kirim akses materinya.",
         "textEn": "Send your order. We’ll help with payment and access."
       }
     ],
@@ -86,55 +86,55 @@
       {
         "title": "Sistemnya gimana?",
         "titleEn": "How does the class system work?",
-        "text": "Video resep berupa panduan lengkap step-by-step diunggah ke Google Drive dan dapat diakses melalui email kapan saja tanpa batas waktu. Konsultasi dilakukan lewat grup WhatsApp per menu, juga tanpa batas waktu.",
+        "text": "Video resep step-by-step diunggah ke Google Drive dan bisa kamu akses lewat email kapan saja tanpa batas waktu. Konsultasinya juga jalan terus di grup WhatsApp per menu, tanpa batas waktu.",
         "textEn": "Step-by-step recipe video guides are uploaded to Google Drive and accessible via email anytime with lifetime access. Consultation takes place in a per-menu WhatsApp group, also with no time limit."
       },
       {
         "title": "Fasilitasnya apa aja?",
         "titleEn": "What’s included in each class?",
-        "text": "Di dalam Google Drive tersedia video resep step-by-step dengan penjelasan audio yang bisa diputar sambil baking, panduan troubleshooting (masalah yang umum dihadapi), resep tertulis lengkap, serta daftar alat dan bahan beserta rekomendasi merek.",
+        "text": "Di Google Drive sudah ada video resep step-by-step lengkap dengan penjelasan audio yang bisa diputar sambil baking, panduan troubleshooting (solusi masalah yang sering muncul), resep tertulis lengkap, serta daftar alat dan bahan beserta rekomendasi mereknya.",
         "textEn": "Inside Google Drive you’ll get step-by-step recipe videos with audio explanations you can play while baking, a troubleshooting essay for common issues, complete written recipes, plus equipment and ingredient lists with suggested brands."
       },
       {
         "title": "Pendaftaran dibuka kapan?",
         "titleEn": "When is registration open?",
-        "text": "Dibuka setiap saat, bisa bergabung kapan pun. Semua materi tersedia online—setelah pembayaran selesai, Anda langsung diundang ke folder Google Drive sesuai menu dan dimasukkan ke grup WhatsApp untuk konsultasi tanpa batas.",
+        "text": "Buka setiap saat, jadi kamu bisa gabung kapan aja. Semua materinya online—begitu pembayaran beres, kamu langsung diundang ke folder Google Drive sesuai menu dan masuk grup WhatsApp untuk konsultasi tanpa batas.",
         "textEn": "Registration is open anytime. All materials are delivered online—once payment is confirmed, you’re immediately invited to your menu’s Google Drive folder and added to the WhatsApp group for unlimited consultation."
       },
       {
         "title": "Bakingnya kapan?",
         "titleEn": "When do we bake?",
-        "text": "Bebas dan fleksibel sesuai jadwal masing-masing. Seluruh panduan sudah lengkap di folder Google Drive dan dapat diakses kapan pun.",
+        "text": "Bebas dan fleksibel sesuai jadwalmu sendiri. Semua panduannya sudah lengkap di Google Drive dan bisa kamu buka kapan aja.",
         "textEn": "Bake flexibly on your own schedule. All guides are already complete inside Google Drive and available whenever you’re ready."
       },
       {
         "title": "Alat dan bahannya gimana?",
         "titleEn": "Are equipment and ingredients provided?",
-        "text": "Alat dan bahan disiapkan sendiri oleh masing-masing peserta mengikuti panduan lengkap di resep (sudah mencakup daftar alat yang dibutuhkan dan merek bahan).",
+        "text": "Alat dan bahannya disiapkan sendiri sesuai panduan di resep—sudah lengkap dengan daftar alat yang dibutuhkan dan rekomendasi merek bahannya.",
         "textEn": "Participants prepare their own equipment and ingredients using the full guide in the recipe (including required tools and ingredient brands)."
       },
       {
         "title": "Daftarnya gimana?",
         "titleEn": "How do I enroll?",
-        "text": "Semua pendaftaran melalui WhatsApp Business @kinonramekins di +62 895-2245-3978 (atau lewat keranjang di website ini / link bio Instagram @kinonramekins). Admin akan mengarahkan pembayaran dan memberikan video panduan cara mengakses Google Drive setelah selesai mendaftar.",
+        "text": "Semua pendaftaran lewat WhatsApp Business @kinonramekins di +62 895-2245-3978 (bisa langsung dari keranjang di website ini atau link bio Instagram @kinonramekins). Admin bakal bantu proses pembayaran dan kirim video panduan cara akses Google Drive setelah kamu daftar.",
         "textEn": "All enrollments go through WhatsApp Business @kinonramekins at +62 895-2245-3978 (or via the cart on this site / @kinonramekins Instagram bio link). Payment details and a video guide on accessing Google Drive are sent right after registration."
       },
       {
         "title": "Menu yang available apa aja?",
         "titleEn": "Which menus are available?",
-        "text": "Seluruh pilihan menu bisa dilihat langsung di halaman Pilihan Menu website ini, di Menu Book, atau highlight \"Menu\" di Instagram @kinonramekins. Penambahan menu baru selalu diumumkan lewat Instagram Story.",
+        "text": "Semua menu yang tersedia bisa kamu cek langsung di halaman Menu website ini, di Menu Book, atau highlight \"Menu\" di Instagram @kinonramekins. Kalau ada menu baru, selalu diumumkan lewat Instagram Story.",
         "textEn": "You can browse all available menus on the Menu page here, in our Menu Book, or in the \"Menu\" highlight on Instagram @kinonramekins. New menu releases are announced on Instagram Stories."
       },
       {
         "title": "Ada zoom session / live demo?",
         "titleEn": "Are there Zoom sessions or live demos?",
-        "text": "Untuk saat ini tidak ada jadwal live demo atau Zoom session karena video panduan sudah dibuat sedetail mungkin. Tanya jawab dan konsultasi sambil baking berlangsung fleksibel di grup WhatsApp tanpa batas waktu (fast response selama jam kerja) tanpa perlu mencocokkan jadwal.",
+        "text": "Saat ini belum ada jadwal live demo atau Zoom karena video panduannya sudah dibuat sedetail mungkin. Kalau mau tanya-tanya sambil baking, bisa langsung chat di grup WhatsApp tanpa batas waktu (fast response di jam kerja)—nggak perlu repot cocokin jadwal.",
         "textEn": "There are currently no scheduled live demos or Zoom sessions, as the recorded video guides already explain every detail step-by-step. Q&A while baking takes place flexibly in the WhatsApp group with unlimited access (fast response during business hours)."
       },
       {
         "title": "Selama baking jika ada yang membingungkan saat praktik, apakah bisa dibantu?",
         "titleEn": "Can I get help if I’m confused while baking?",
-        "text": "Bisa. Peserta sangat dianjurkan mengirim live update ke grup WhatsApp—cukup kirim foto atau video adonan yang sedang dibuat agar progresnya bisa langsung kami bantu cek.",
+        "text": "Bisa banget! Justru disarankan buat kirim live update ke grup WhatsApp—tinggal kirim foto atau video adonan yang lagi kamu bikin, nanti langsung kami bantu cek progresnya.",
         "textEn": "Yes! You’re encouraged to share live updates in the WhatsApp group—send photos or videos of your batter or dough as you bake so we can check your progress and help right away."
       }
     ]

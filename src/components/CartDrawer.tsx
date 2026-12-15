@@ -2,23 +2,40 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ShoppingBag, Trash2, X } from "lucide-react";
+import { ArrowUpRight, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { formatPrice as price } from "@/lib/catalog";
 import { useCart } from "./CartContext";
 
 export default function CartDrawer() {
   const {
     items,
+    courses,
     subtotal,
     total,
     discount,
     bundles,
+    add,
     remove,
     en,
     whatsapp,
     open,
     setOpen,
   } = useCart();
+  const upsells = items.flatMap((item) => {
+    const deal = item.bundleWith;
+    if (!deal || items.some((other) => other.id === deal.courseId)) return [];
+    const partner = courses.find((c) => c.id === deal.courseId);
+    if (!partner) return [];
+    const saving = item.price + partner.price - deal.bundlePrice;
+    return saving > 0
+      ? [{ partner, bundlePrice: deal.bundlePrice, saving }]
+      : [];
+  });
+  const uniqueUpsells = upsells.filter(
+    (entry, index, list) =>
+      list.findIndex((other) => other.partner.id === entry.partner.id) ===
+      index,
+  );
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (open) dialog.current?.showModal();
@@ -28,7 +45,7 @@ export default function CartDrawer() {
   const message = [
     en
       ? "Hi Kinonramekins! I’d like to order the following."
-      : "Halo Kinonramekins, saya mau pesan menu berikut.",
+      : "Halo Kinonramekins, saya mau daftar menu berikut:",
     "",
     ...items.map((c, i) => i + 1 + ". " + c.name + " — " + price(c.price)),
     "",
@@ -43,7 +60,7 @@ export default function CartDrawer() {
     "",
     en
       ? "How can I pay and access the materials? Thank you!"
-      : "Boleh minta info cara bayar dan akses materinya? Terima kasih!",
+      : "Boleh info cara bayar dan akses materinya ya? Terima kasih!",
   ].join("\n");
   return (
     <>
@@ -91,13 +108,13 @@ export default function CartDrawer() {
                 width={128}
                 height={128}
               />
-              <p>{en ? "Your cart is empty." : "Keranjangmu masih kosong."}</p>
+              <p>{en ? "Your cart is empty." : "Keranjangmu masih kosong nih."}</p>
               <Link
                 href="/menu"
                 className="button"
                 onClick={() => setOpen(false)}
               >
-                {en ? "Browse the menu" : "Lihat pilihan menu"}
+                {en ? "Browse the menu" : "Lihat menu"}
               </Link>
             </div>
           ) : (
@@ -127,6 +144,36 @@ export default function CartDrawer() {
                   </li>
                 ))}
               </ul>
+              {uniqueUpsells.length > 0 && (
+                <div className="cart-upsells">
+                  {uniqueUpsells.map(({ partner, bundlePrice, saving }) => (
+                    <div key={partner.id} className="cart-upsell">
+                      <Image
+                        className="cart-upsell-photo"
+                        src={partner.gallery[0]}
+                        alt=""
+                        width={48}
+                        height={54}
+                      />
+                      <div className="cart-upsell-copy">
+                        <p>
+                          {en
+                            ? `Pair with ${partner.name} for ${price(bundlePrice)} total (save ${price(saving)})`
+                            : `Tambah ${partner.name} jadi ${price(bundlePrice)} berdua (potongan ${price(saving)})`}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="cart-upsell-add"
+                        onClick={() => add(partner)}
+                      >
+                        <Plus size={15} aria-hidden="true" />
+                        <span>{en ? "Add" : "Tambah"}</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
               <div className="cart-summary">
                 <dl>
                   {discount > 0 && (
@@ -138,7 +185,7 @@ export default function CartDrawer() {
                       {bundles.map((b) => (
                         <div key={b.courses[0].id}>
                           <dt>
-                            {en ? "Bundle savings" : "Hemat paket"} · {b.label}
+                            {en ? "Bundle discount" : "Potongan paket"} · {b.label}
                           </dt>
                           <dd>−{price(b.saving)}</dd>
                         </div>
@@ -153,7 +200,7 @@ export default function CartDrawer() {
                 <p className="checkout-note">
                   {en
                     ? "Review and send your order in WhatsApp."
-                    : "Periksa dan kirim pesananmu di WhatsApp."}
+                    : "Tinggal cek lagi, lalu kirim pesananmu ke WhatsApp."}
                 </p>
                 <a
                   className="button"
@@ -173,14 +220,14 @@ export default function CartDrawer() {
                     )
                   }
                 >
-                  {en ? "Order on WhatsApp" : "Pesan lewat WhatsApp"}
+                  {en ? "Order on WhatsApp" : "Checkout lewat WhatsApp"}
                   <ArrowUpRight size={18} />
                 </a>
                 <button
                   className="cart-continue"
                   onClick={() => setOpen(false)}
                 >
-                  {en ? "Keep browsing" : "Lanjut pilih menu"}
+                  {en ? "Keep browsing" : "Tambah menu lain"}
                 </button>
               </div>
             </>
