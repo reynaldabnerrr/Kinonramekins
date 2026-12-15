@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
 import Spotlight from "@/components/Spotlight";
 import CourseCard from "@/components/CourseCard";
+import VideoSection from "@/components/VideoSection";
+import ReviewsSection from "@/components/ReviewsSection";
 
 export default async function Home() {
   const { en, heroes, picks, courses } = await getSite();
@@ -20,6 +22,7 @@ export default async function Home() {
   return (
     <main id="konten">
       <Spotlight heroes={heroes} en={en} />
+      <VideoSection en={en} />
       {sections
         .filter((section) => section.courses.length)
         .map((section) => (
@@ -31,13 +34,14 @@ export default async function Home() {
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <div className="cards">
+            <div className={section.title === "Best Seller" ? "cards course-rail" : "cards"} tabIndex={section.title === "Best Seller" ? 0 : undefined} role={section.title === "Best Seller" ? "region" : undefined} aria-label={section.title === "Best Seller" ? "Best Seller" : undefined}>
               {section.courses.map((course) => (
                 <CourseCard course={course} en={en} key={course.id} />
               ))}
             </div>
           </section>
         ))}
+      <ReviewsSection en={en} />
     </main>
   );
 }

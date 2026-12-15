@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 import { Instagram, MessageCircle } from "lucide-react";
 import "@fontsource-variable/quicksand";
 import "./globals.css";
 import { CartProvider } from "@/components/CartContext";
 import CatalogHeader from "@/components/CatalogHeader";
+import LanguagePrompt from "@/components/LanguagePrompt";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
 import { getSite } from "@/lib/site";
@@ -24,6 +26,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const { en, courses, instagram, whatsapp } = await getSite();
+  const needsLanguage = !(await cookies()).has("language-chosen");
   const instagramHandle = instagram.trim().replace(/^@/, "");
   const instagramHref = /^https?:\/\//i.test(instagramHandle)
     ? instagramHandle
@@ -32,6 +35,7 @@ export default async function RootLayout({
   return (
     <html lang={en ? "en" : "id"}>
       <body suppressHydrationWarning>
+        <LanguagePrompt required={needsLanguage} />
         <a href="#konten" className="skip">
           {en ? "Skip to content" : "Lewati ke konten"}
         </a>

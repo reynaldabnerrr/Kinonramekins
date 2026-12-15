@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import CartDrawer from "./CartDrawer";
 import Select from "./Select";
+import { chooseLanguage } from "@/lib/language";
 export default function CatalogHeader({ en }: { en: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -58,11 +59,7 @@ export default function CatalogHeader({ en }: { en: boolean }) {
               { value: "id", label: "Bahasa Indonesia", shortLabel: "ID" },
               { value: "en", label: "English", shortLabel: "EN" },
             ]}
-            onChange={(value) => {
-              document.cookie =
-                "lang=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax";
-              location.reload();
-            }}
+            onChange={chooseLanguage}
           />
           <CartDrawer />
           <button
