@@ -12,10 +12,14 @@ export default async function Home() {
     ...picks,
     ...courses.filter((course) => !picks.some((pick) => pick.id === course.id)),
   ];
-  const sections = ["Best Seller", "New"].map((title) => ({
+  const sections = [
+    { badge: "Best Seller", title: en ? "Most popular" : "Paling diminati" },
+    { badge: "New", title: en ? "Latest menus" : "Menu terbaru" },
+  ].map(({ badge, title }) => ({
+    badge,
     title,
     courses: ordered.filter(
-      (course) => course.badge?.trim().toLowerCase() === title.toLowerCase(),
+      (course) => course.badge?.trim().toLowerCase() === badge.toLowerCase(),
     ),
   }));
 
@@ -34,7 +38,16 @@ export default async function Home() {
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <div className={section.title === "Best Seller" ? "cards course-rail" : "cards"} tabIndex={section.title === "Best Seller" ? 0 : undefined} role={section.title === "Best Seller" ? "region" : undefined} aria-label={section.title === "Best Seller" ? "Best Seller" : undefined}>
+            <div
+              className={
+                section.badge === "Best Seller" ? "cards course-rail" : "cards"
+              }
+              tabIndex={section.badge === "Best Seller" ? 0 : undefined}
+              role={section.badge === "Best Seller" ? "region" : undefined}
+              aria-label={
+                section.badge === "Best Seller" ? section.title : undefined
+              }
+            >
               {section.courses.map((course) => (
                 <CourseCard course={course} en={en} key={course.id} />
               ))}

@@ -11,20 +11,36 @@ export default function LanguagePrompt({ required }: { required: boolean }) {
   }, [required]);
 
   return (
-    <dialog ref={dialog} className="language-modal" aria-labelledby="language-title" aria-describedby="language-description" onCancel={(event) => event.preventDefault()}>
+    <dialog
+      ref={dialog}
+      className="language-modal"
+      aria-labelledby="language-title"
+      aria-describedby="language-description"
+      onCancel={(event) => event.preventDefault()}
+    >
       <Globe className="language-modal-icon" size={28} aria-hidden="true" />
-      <h2 id="language-title">Pilih bahasa</h2>
-      <p id="language-description">Choose your language</p>
+      <h2 id="language-title" lang="id">
+        Pilih bahasa
+      </h2>
+      <p id="language-description" lang="en">
+        Choose your language
+      </p>
       <div className="language-choices">
         {[
           { value: "id", label: "Bahasa Indonesia", code: "ID" },
           { value: "en", label: "English", code: "EN" },
         ].map((language) => (
-          <button key={language.value} lang={language.value} onClick={() => {
-            chooseLanguage(language.value);
-            dialog.current?.close();
-          }}>
-            <span className="language-code" aria-hidden="true">{language.code}</span>
+          <button
+            key={language.value}
+            lang={language.value}
+            onClick={() => {
+              chooseLanguage(language.value);
+              dialog.current?.close();
+            }}
+          >
+            <span className="language-code" aria-hidden="true">
+              {language.code}
+            </span>
             <span>{language.label}</span>
             <ArrowUpRight size={19} aria-hidden="true" />
           </button>

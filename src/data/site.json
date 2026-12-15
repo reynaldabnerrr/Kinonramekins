@@ -53,8 +53,8 @@
     "heroes": [
       {
         "course": "3",
-        "title": "Kelas baking\nonline",
-        "titleEn": "Online baking\nclasses",
+        "title": "Welcome",
+        "titleEn": "Welcome",
         "text": "Video, resep tertulis, dan konsultasi WhatsApp.",
         "textEn": "Videos, written recipes, and WhatsApp consultation.",
         "photo": "/bakes/signature.webp",

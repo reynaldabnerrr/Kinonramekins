@@ -5,7 +5,13 @@ import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { videos } from "@/data/media";
 
-function VideoCard({ item, en }: { item: (typeof videos)[number]; en: boolean }) {
+function VideoCard({
+  item,
+  en,
+}: {
+  item: (typeof videos)[number];
+  en: boolean;
+}) {
   const player = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -21,10 +27,13 @@ function VideoCard({ item, en }: { item: (typeof videos)[number]; en: boolean })
         void video.play().catch(() => {});
       } else video.pause();
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncPlayback();
-    }, { threshold: 0.2 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        syncPlayback();
+      },
+      { threshold: 0.2 },
+    );
     observer.observe(video);
     document.addEventListener("visibilitychange", syncPlayback);
     return () => {
@@ -37,24 +46,41 @@ function VideoCard({ item, en }: { item: (typeof videos)[number]; en: boolean })
   return (
     <article className="video-card">
       <div className="video-frame">
-        <video ref={player} poster={`/videos/${item.slug}.jpg`} autoPlay muted loop playsInline preload="none" aria-label={item.title} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-        <button className="video-toggle" aria-label={`${playing ? (en ? "Pause" : "Jeda") : (en ? "Play" : "Putar")} ${item.title}`} onClick={() => {
-          const video = player.current;
-          if (!video) return;
-          if (video.paused) {
-            pausedByUser.current = false;
-            if (!video.getAttribute("src")) video.src = `/videos/${item.slug}.mp4`;
-            void video.play().catch(() => {});
-          } else {
-            pausedByUser.current = true;
-            video.pause();
-          }
-        }}>
+        <video
+          ref={player}
+          poster={`/videos/${item.slug}.jpg`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={item.title}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        />
+        <button
+          className="video-toggle"
+          aria-label={`${playing ? (en ? "Pause" : "Jeda") : en ? "Play" : "Putar"} ${item.title}`}
+          onClick={() => {
+            const video = player.current;
+            if (!video) return;
+            if (video.paused) {
+              pausedByUser.current = false;
+              if (!video.getAttribute("src"))
+                video.src = `/videos/${item.slug}.mp4`;
+              void video.play().catch(() => {});
+            } else {
+              pausedByUser.current = true;
+              video.pause();
+            }
+          }}
+        >
           {playing ? <Pause size={18} /> : <Play size={18} />}
         </button>
       </div>
       <Link href={`/menu/${item.course}`} className="video-caption">
-        <h3>{item.title}</h3><ArrowUpRight size={18} aria-hidden="true" />
+        <h3>{item.title}</h3>
+        <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
     </article>
   );
@@ -63,9 +89,18 @@ function VideoCard({ item, en }: { item: (typeof videos)[number]; en: boolean })
 export default function VideoSection({ en }: { en: boolean }) {
   return (
     <section className="shell video-section" aria-labelledby="video-title">
-      <div className="section-heading"><h2 id="video-title">{en ? "Menu videos" : "Video menu"}</h2></div>
-      <div className="video-rail" tabIndex={0} role="region" aria-label={en ? "Menu videos" : "Video menu"}>
-        {videos.map((item) => <VideoCard key={item.slug} item={item} en={en} />)}
+      <div className="section-heading">
+        <h2 id="video-title">{en ? "Menu videos" : "Video menu"}</h2>
+      </div>
+      <div
+        className="video-rail"
+        tabIndex={0}
+        role="region"
+        aria-label={en ? "Menu videos" : "Video menu"}
+      >
+        {videos.map((item) => (
+          <VideoCard key={item.slug} item={item} en={en} />
+        ))}
       </div>
     </section>
   );

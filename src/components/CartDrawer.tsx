@@ -67,7 +67,13 @@ export default function CartDrawer() {
       >
         <div className="drawer-inner">
           <header className="drawer-header">
-            <h2 id="cart-title">{title}</h2>
+            <div className="cart-heading">
+              <h2 id="cart-title">{title}</h2>
+              <span aria-live="polite">
+                {items.length}{" "}
+                {en ? (items.length === 1 ? "item" : "items") : "menu"}
+              </span>
+            </div>
             <button
               className="icon-button"
               aria-label={en ? "Close" : "Tutup"}
@@ -78,14 +84,20 @@ export default function CartDrawer() {
           </header>
           {!items.length ? (
             <div className="cart-empty">
-              <ShoppingBag />
+              <Image
+                className="cart-empty-photo"
+                src="/bakes/21.webp"
+                alt=""
+                width={128}
+                height={128}
+              />
               <p>{en ? "Your cart is empty." : "Keranjangmu masih kosong."}</p>
               <Link
                 href="/menu"
                 className="button"
                 onClick={() => setOpen(false)}
               >
-                {en ? "Browse classes" : "Lihat kelas"}
+                {en ? "Browse the menu" : "Lihat pilihan menu"}
               </Link>
             </div>
           ) : (
@@ -97,10 +109,11 @@ export default function CartDrawer() {
                       className="cart-photo"
                       src={c.gallery[0]}
                       alt=""
-                      width={68}
-                      height={76}
+                      width={84}
+                      height={96}
                     />
                     <div className="cart-item-copy">
+                      <small>{c.category}</small>
                       <p>{c.name}</p>
                       <span>{price(c.price)}</span>
                     </div>
@@ -124,7 +137,9 @@ export default function CartDrawer() {
                       </div>
                       {bundles.map((b) => (
                         <div key={b.courses[0].id}>
-                          <dt>{b.label}</dt>
+                          <dt>
+                            {en ? "Bundle savings" : "Hemat paket"} · {b.label}
+                          </dt>
                           <dd>−{price(b.saving)}</dd>
                         </div>
                       ))}
@@ -137,12 +152,9 @@ export default function CartDrawer() {
                 </dl>
                 <p className="checkout-note">
                   {en
-                    ? "Review your order in WhatsApp, then send the message. Payment is arranged with the admin."
-                    : "Rekap akan terbuka di WhatsApp. Kirim pesannya untuk melanjutkan pembayaran dengan admin."}
+                    ? "Review and send your order in WhatsApp."
+                    : "Periksa dan kirim pesananmu di WhatsApp."}
                 </p>
-                <button className="link" onClick={() => setOpen(false)}>
-                  {en ? "Keep browsing" : "Lanjut pilih menu"}
-                </button>
                 <a
                   className="button"
                   href={
@@ -164,6 +176,12 @@ export default function CartDrawer() {
                   {en ? "Order on WhatsApp" : "Pesan lewat WhatsApp"}
                   <ArrowUpRight size={18} />
                 </a>
+                <button
+                  className="cart-continue"
+                  onClick={() => setOpen(false)}
+                >
+                  {en ? "Keep browsing" : "Lanjut pilih menu"}
+                </button>
               </div>
             </>
           )}

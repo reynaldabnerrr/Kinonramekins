@@ -10,6 +10,7 @@ export default function CourseCard({
   course: Course;
   en: boolean;
 }) {
+  const badge = course.badge?.trim().toLowerCase();
   return (
     <article className="card">
       <Link href={"/menu/" + course.id}>
@@ -20,7 +21,20 @@ export default function CourseCard({
             src={course.gallery[0]}
             sizes="(max-width: 720px) 46vw, 24vw"
           />
-          {course.badge && <span>{course.badge}</span>}
+          {course.badge && (
+            <span
+              className="product-badge"
+              data-badge={
+                badge === "best seller"
+                  ? "best-seller"
+                  : badge === "new"
+                    ? "new"
+                    : undefined
+              }
+            >
+              {course.badge}
+            </span>
+          )}
         </div>
         <small>
           {course.kind === "recipe"
