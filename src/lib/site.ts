@@ -27,10 +27,17 @@ async function readContent(): Promise<Content> {
     {},
     { next: { revalidate: 60 } },
   );
-  if (!data.settings)
+  if (!data?.settings) {
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        "Sanity storefront document not found yet; using local fallback data until `npm run studio:seed` is run.",
+      );
+      return local;
+    }
     throw new Error(
       "Publish the storefront document or run the Studio seed before connecting Sanity.",
     );
+  }
   return data;
 }
 

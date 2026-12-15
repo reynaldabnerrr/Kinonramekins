@@ -124,23 +124,43 @@ summary {
   height: auto;
 }
 .header nav {
-  gap: clamp(24px, 4vw, 80px);
-  margin-left: 4%;
-  font-size: 17px;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--hover);
+  font-size: 14.5px;
 }
 .header nav a {
-  padding: 6px 0;
-  border-bottom: 2px solid transparent;
+  padding: 8px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    color 0.18s;
 }
-.header nav a[aria-current],
 .header nav a:hover {
-  border-color: currentColor;
+  background: #eadbc2;
 }
 .header nav a[aria-current] {
-  font-weight: bold;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 700;
 }
 .tools {
-  gap: clamp(12px, 2vw, 38px);
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--foreground);
+  transition: background 0.18s;
+}
+.header-search:hover {
+  background: var(--hover);
 }
 .language,
 .cart-toggle {
@@ -304,9 +324,9 @@ summary {
 }
 .caption a {
   display: grid;
-  gap: 5px;
-  font-size: clamp(15px, 1.26vw, 21px);
-  max-width: 70%;
+  gap: 4px;
+  font-size: clamp(13.5px, 1.05vw, 17px);
+  max-width: 72%;
 }
 .caption strong {
   letter-spacing: -0.025em;
@@ -418,7 +438,8 @@ footer {
 }
 .card small {
   display: block;
-  margin: 18px 0 6px;
+  margin: 14px 0 5px;
+  font-size: 13px;
   color: var(--ink-soft);
 }
 .card h3,
@@ -427,7 +448,7 @@ footer {
   line-height: 1.1;
 }
 .card h3 {
-  font-size: clamp(18px, 1.5vw, 22px);
+  font-size: clamp(15.5px, 1.2vw, 18px);
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -0.015em;
@@ -435,8 +456,8 @@ footer {
   overflow-wrap: anywhere;
 }
 .card > div {
-  margin-top: 18px;
-  font-size: 18px;
+  margin-top: 14px;
+  font-size: 16px;
 }
 .card-price {
   display: flex;
@@ -613,9 +634,10 @@ footer a:hover {
   aspect-ratio: 1;
 }
 .detail h1 {
-  font-size: clamp(38px, 4.2vw, 76px);
-  margin: 15px 0 22px;
-  letter-spacing: -0.04em;
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.12;
+  margin: 15px 0 20px;
+  letter-spacing: -0.03em;
 }
 .detail p,
 .guide p {
@@ -731,6 +753,12 @@ summary svg {
   place-items: center;
   border-radius: 50%;
 }
+#bundle-title,
+#christmas-title,
+#reviews-title,
+#faq-title {
+  scroll-margin-top: 28px;
+}
 .guide-faq {
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
@@ -791,9 +819,12 @@ details[open] svg {
 }
 @media (max-width: 1020px) {
   .header nav {
-    margin-left: 0;
-    gap: 20px;
-    font-size: 15px;
+    gap: 2px;
+    padding: 4px;
+    font-size: 13.5px;
+  }
+  .header nav a {
+    padding: 7px 11px;
   }
   .cart-toggle {
     padding: 9px 14px;
@@ -842,6 +873,9 @@ details[open] svg {
   }
   .header nav {
     display: none;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
   }
   .header nav.visible {
     display: flex;
@@ -850,9 +884,17 @@ details[open] svg {
     left: 0;
     width: 100%;
     flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
     background: var(--background);
-    padding: 22px;
+    padding: 14px 20px 20px;
+    border-bottom: 1px solid var(--line);
     box-shadow: 0 16px 22px #0001;
+  }
+  .header nav.visible a {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
   }
   .mobile-toggle {
     display: block;
@@ -931,9 +973,9 @@ details[open] svg {
     padding-top: 10px;
   }
   .caption a {
-    font-size: 15px;
+    font-size: 13.5px;
     gap: 3px;
-    max-width: 66%;
+    max-width: 68%;
   }
   .dark .hero {
     min-height: clamp(640px, 88svh, 780px);
@@ -960,14 +1002,15 @@ details[open] svg {
     gap: 30px 14px;
   }
   .card h3 {
-    font-size: 17px;
+    font-size: 15px;
   }
   .card small {
-    margin: 11px 0 4px;
+    margin: 10px 0 4px;
+    font-size: 12px;
   }
   .card > div {
-    margin-top: 12px;
-    font-size: 16px;
+    margin-top: 10px;
+    font-size: 15px;
   }
   .photo {
     border-radius: 12px;
@@ -1017,9 +1060,9 @@ details[open] svg {
   .filters select,
   .filters .select-trigger,
   .filters label {
-    padding: 10px;
+    padding: 10px 14px;
     font-size: 14px;
-    gap: 5px;
+    gap: 6px;
   }
   .filters input {
     min-width: 0;
@@ -1074,7 +1117,7 @@ details[open] svg {
     grid-template-columns: 1fr;
   }
   .caption a {
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 .cart-drawer {
@@ -1183,7 +1226,7 @@ body:has(.cart-drawer[open]) {
 }
 .cart-items p {
   font:
-    400 19px/1.25 Kollektif,
+    400 16px/1.3 Kollektif,
     sans-serif;
   overflow-wrap: anywhere;
   margin-block: 4px 8px;
@@ -1469,8 +1512,35 @@ body:has(.cart-drawer[open]) {
   flex-wrap: wrap;
 }
 .catalog-top .filters {
-  flex: 1 1 360px;
-  max-width: 540px;
+  flex: 1 1 380px;
+  max-width: 500px;
+}
+.catalog-page .filters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.catalog-page .filters label {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+}
+.filters-selects {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.filters-selects .select-trigger {
+  width: 100%;
+  min-width: 0;
+}
+.filters-selects .select-trigger > span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .catalog-page {
   padding-top: clamp(18px, 2.4vw, 32px);
@@ -1671,15 +1741,7 @@ body:has(.cart-drawer[open]) {
     flex-basis: 100%;
     max-width: none;
   }
-  .catalog-page .filters {
-    align-items: stretch;
-  }
-  .catalog-page .filters label {
-    max-width: none;
-    flex-basis: 100%;
-  }
   .catalog-page .filters .select-trigger {
-    flex: 1;
     min-height: 44px;
   }
   .catalog-results-heading h2 {
@@ -1862,7 +1924,7 @@ body:has(.cart-drawer[open]) {
   padding-top: 16px;
 }
 .video-caption h3 {
-  font-size: 18px;
+  font-size: clamp(15px, 1.15vw, 17px);
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -1910,8 +1972,10 @@ body:has(.cart-drawer[open]) {
   color: var(--ink-soft);
 }
 .bundle-card h3 {
-  font-size: clamp(18px, 1.45vw, 22px);
-  line-height: 1.15;
+  font-size: clamp(15.5px, 1.2vw, 18px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 .bundle-single-price {
   display: block;
@@ -2387,7 +2451,7 @@ html {
     font-size: 12px;
   }
   .bundle-card h3 {
-    font-size: 16px;
+    font-size: 15px;
   }
   .bundle-single-price {
     font-size: 14px;
@@ -2431,6 +2495,109 @@ html {
     width: 50%;
     max-width: 106px;
   }
+}
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.skeleton,
+.photo,
+.gallery > div:first-child,
+.bundle-photo-card,
+.video-frame {
+  background-color: var(--hover);
+  background-image: linear-gradient(
+    90deg,
+    var(--hover) 0%,
+    #faf4e8 48%,
+    var(--hover) 100%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+.skeleton {
+  display: block;
+}
+.skeleton-card > div:first-child {
+  display: block;
+  margin-top: 0;
+}
+.sk-mt-xs {
+  margin-top: 8px;
+}
+.sk-mt-sm {
+  margin-top: 14px;
+}
+.sk-mt-md {
+  margin-top: 22px;
+}
+.sk-mb-md {
+  margin-bottom: 24px;
+}
+.sk-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.sk-round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sk-hero-photo {
+  width: 100%;
+  aspect-ratio: 1178 / 987;
+  border-radius: 24px;
+}
+.sk-pills {
+  display: flex;
+  flex-wrap: wrap;
+}
+.sk-detail-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1.07;
+  border-radius: 22px;
+}
+.sk-thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+.sk-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.sk-step {
+  display: flex;
+  gap: 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sk-step:first-child {
+  padding-top: 6px;
+}
+.sk-step:last-child {
+  border-bottom: 0;
+}
+.sk-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sk-step-body {
+  flex: 1;
+}
+.sk-faq-row {
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
 }
 @media (prefers-reduced-motion: reduce) {
   *,

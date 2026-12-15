@@ -148,39 +148,47 @@ export default function Catalog({
               onChange={(e) => updateFilter("q", e.target.value)}
             />
           </label>
-          {courses.some((c) => c.kind === "recipe") && (
+          <div className="filters-selects">
+            {courses.some((c) => c.kind === "recipe") && (
+              <Select
+                label={en ? "Type" : "Tipe"}
+                value={kind}
+                onChange={(value) => updateFilter("jenis", value)}
+                options={[
+                  { value: "", label: en ? "All formats" : "Semua tipe" },
+                  { value: "class", label: en ? "Video classes" : "Kelas video" },
+                  {
+                    value: "recipe",
+                    label: en ? "Recipes only" : "Resep tertulis",
+                  },
+                ]}
+              />
+            )}
+            {tagOptions.length > 0 && (
+              <Select
+                label={en ? "Dietary & Level" : "Kriteria"}
+                value={validTag}
+                onChange={(value) => updateFilter("kriteria", value)}
+                options={[
+                  { value: "", label: en ? "All options" : "Semua kriteria" },
+                  ...tagOptions,
+                ]}
+              />
+            )}
             <Select
-              label={en ? "Type" : "Tipe"}
-              value={kind}
-              onChange={(value) => updateFilter("jenis", value)}
+              label={en ? "Sort" : "Urutkan"}
+              value={sort}
+              onChange={(value) => updateFilter("urutan", value)}
               options={[
-                { value: "", label: en ? "All formats" : "Semua tipe" },
-                { value: "class", label: en ? "Video classes" : "Kelas video" },
-                { value: "recipe", label: en ? "Recipes only" : "Resep tertulis" },
+                { value: "", label: en ? "Menu order" : "Urutan default" },
+                { value: "asc", label: en ? "Lowest price" : "Harga terendah" },
+                {
+                  value: "desc",
+                  label: en ? "Highest price" : "Harga tertinggi",
+                },
               ]}
             />
-          )}
-          {tagOptions.length > 0 && (
-            <Select
-              label={en ? "Dietary & Level" : "Kriteria"}
-              value={validTag}
-              onChange={(value) => updateFilter("kriteria", value)}
-              options={[
-                { value: "", label: en ? "All options" : "Semua kriteria" },
-                ...tagOptions,
-              ]}
-            />
-          )}
-          <Select
-            label={en ? "Sort" : "Urutkan"}
-            value={sort}
-            onChange={(value) => updateFilter("urutan", value)}
-            options={[
-              { value: "", label: en ? "Menu order" : "Urutan default" },
-              { value: "asc", label: en ? "Lowest price" : "Harga terendah" },
-              { value: "desc", label: en ? "Highest price" : "Harga tertinggi" },
-            ]}
-          />
+          </div>
         </div>
       </div>
       <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
