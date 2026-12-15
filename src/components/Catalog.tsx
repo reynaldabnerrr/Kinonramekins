@@ -106,19 +106,21 @@ export default function Catalog({
   }
   return (
     <>
-      <h1>{en ? "Classes & recipes" : "Kelas & resep"}</h1>
-      <p className="catalog-intro">
-        {en
-          ? "Choose a menu, view the details, and add it to your cart."
-          : "Pilih menu, lihat detail, lalu tambahkan ke keranjang."}
-      </p>
-      <div className="catalog-controls">
+      <div className="catalog-top">
+        <div>
+          <h1>{en ? "Classes & recipes" : "Kelas & resep"}</h1>
+          <p className="catalog-intro">
+            {en
+              ? "Choose a menu, view the details, and add it to your cart."
+              : "Pilih menu, lihat detail, lalu tambahkan ke keranjang."}
+          </p>
+        </div>
         <div className="filters">
           <label className="catalog-search">
             <span className="sr-only">
               {en ? "Search by bake or ingredient" : "Cari nama atau bahan"}
             </span>
-            <Search size={19} />
+            <Search size={18} />
             <input
               type="search"
               aria-label={en ? "Search" : "Cari"}
@@ -152,40 +154,40 @@ export default function Catalog({
             ]}
           />
         </div>
-        <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
+      </div>
+      <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
+        <Link
+          scroll={false}
+          href={href({ kategori: "" })}
+          aria-current={!selected ? "page" : undefined}
+        >
+          {en ? "All" : "Semua"}
+        </Link>
+        {badgeTabs.map((c) => (
           <Link
             scroll={false}
-            href={href({ kategori: "" })}
-            aria-current={!selected ? "page" : undefined}
+            key={c.slug}
+            href={href({ kategori: c.slug })}
+            data-theme={c.theme}
+            aria-current={selected?.slug === c.slug ? "page" : undefined}
           >
-            {en ? "All" : "Semua"}
+            {c.name}
           </Link>
-          {badgeTabs.map((c) => (
-            <Link
-              scroll={false}
-              key={c.slug}
-              href={href({ kategori: c.slug })}
-              data-theme={c.theme}
-              aria-current={selected?.slug === c.slug ? "page" : undefined}
-            >
-              {c.name}
-            </Link>
-          ))}
-          {badgeTabs.length > 0 && categoryTabs.length > 0 && (
-            <span className="categories-divider" aria-hidden="true" />
-          )}
-          {categoryTabs.map((c) => (
-            <Link
-              scroll={false}
-              key={c.slug}
-              href={href({ kategori: c.slug })}
-              aria-current={selected?.slug === c.slug ? "page" : undefined}
-            >
-              {c.name}
-            </Link>
-          ))}
-        </nav>
-      </div>
+        ))}
+        {badgeTabs.length > 0 && categoryTabs.length > 0 && (
+          <span className="categories-divider" aria-hidden="true" />
+        )}
+        {categoryTabs.map((c) => (
+          <Link
+            scroll={false}
+            key={c.slug}
+            href={href({ kategori: c.slug })}
+            aria-current={selected?.slug === c.slug ? "page" : undefined}
+          >
+            {c.name}
+          </Link>
+        ))}
+      </nav>
       <div className="catalog-results-heading" ref={results} tabIndex={-1}>
         <div>
           <h2>{selected?.name ?? (en ? "All menus" : "Semua menu")}</h2>
