@@ -1,92 +1,156 @@
 "use client";
-
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ShoppingBag, Trash2, X } from "lucide-react";
-import { formatPrice, whatsappNumber } from "@/lib/catalog";
-import { PAYDAY_RATE } from "@/lib/promo";
+import { formatPrice as price } from "@/lib/catalog";
 import { useCart } from "./CartContext";
 
 export default function CartDrawer() {
+  const {
+    items,
+    subtotal,
+    total,
+    discount,
+    bundles,
+    remove,
+    en,
+    whatsapp,
+    open,
+    setOpen,
+  } = useCart();
   const dialog = useRef<HTMLDialogElement>(null);
-  const { items, removeItem, subtotal, appliedBundles, appliedPromo, discount, total } = useCart();
-  const discountLabel = appliedPromo === "payday" ? `Diskon Payday ${PAYDAY_RATE * 100}%` : "Diskon bundle";
-  const orderLines = items.map((course, index) => `${index + 1}. ${course.name.replace(/\s+/g, " ")} – ${formatPrice(course.price)}`);
-  const bundleLines = appliedPromo === "bundle"
-    ? appliedBundles.map((bundle) => `${bundle.label} ${bundle.courses.map((course) => course.name).join(" + ")} – ${formatPrice(bundle.bundlePrice)}`)
-    : [];
-  const totals = discount > 0
-    ? [`Subtotal: ${formatPrice(subtotal)}`, `${discountLabel}: -${formatPrice(discount)}`]
-    : [];
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [open]);
+  const title = en ? "Cart" : "Keranjang";
   const message = [
-    "Halo kak, saya mau daftar kelas berikut:",
+    en
+      ? "Hi Kinonramekins! I’d like to order the following."
+      : "Halo Kinonramekins, saya mau pesan menu berikut.",
     "",
-    ...orderLines,
-    ...bundleLines,
+    ...items.map((c, i) => i + 1 + ". " + c.name + " — " + price(c.price)),
     "",
-    ...totals,
-    `*Total: ${formatPrice(total)}*`,
+    ...bundles.map((b) => b.label + " — " + price(b.bundlePrice)),
+    ...(discount
+      ? [
+          "Subtotal " + price(subtotal),
+          (en ? "Bundle discount" : "Potongan paket") + " −" + price(discount),
+        ]
+      : []),
+    "*Total " + price(total) + "*",
     "",
-    "Mohon info selanjutnya, ya. Terima kasih!",
+    en
+      ? "How can I pay and access the materials? Thank you!"
+      : "Boleh minta info cara bayar dan akses materinya? Terima kasih!",
   ].join("\n");
-  const checkoutUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-  function trackCheckout() {
-    void import("@/lib/fpixel").then((pixel) => {
-      pixel.track("InitiateCheckout", {
-        num_items: items.length,
-        value: total,
-        currency: "IDR",
-        content_ids: items.map((course) => course.id),
-      });
-    });
-  }
-
   return (
     <>
-      <button type="button" className="cart-toggle" aria-label={`Keranjang, ${items.length} kelas`} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        <ShoppingBag size={19} strokeWidth={1.6} aria-hidden="true" />
-        <span>Keranjang</span>
-        <span className="cart-count" aria-live="polite">{items.length}</span>
+      <button
+        className="cart-toggle"
+        aria-haspopup="dialog"
+        aria-label={title + " (" + items.length + ")"}
+        onClick={() => setOpen(true)}
+      >
+        <ShoppingBag size={18} />
+        <span>{title}</span> ({items.length})
       </button>
-
-      <dialog ref={dialog} className="cart-drawer" aria-labelledby="cart-title" onClick={(event) => {
-        if (event.target === event.currentTarget) dialog.current?.close();
-      }}>
+      <dialog
+        ref={dialog}
+        className="cart-drawer"
+        aria-labelledby="cart-title"
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(false);
+        }}
+      >
         <div className="drawer-inner">
           <header className="drawer-header">
-            <h2 id="cart-title">Keranjang</h2>
-            <button type="button" className="icon-button" aria-label="Tutup keranjang" onClick={() => dialog.current?.close()}><X size={24} aria-hidden="true" /></button>
+            <h2 id="cart-title">{title}</h2>
+            <button
+              className="icon-button"
+              aria-label={en ? "Close" : "Tutup"}
+              onClick={() => setOpen(false)}
+            >
+              <X />
+            </button>
           </header>
-
-          {items.length === 0 ? (
+          {!items.length ? (
             <div className="cart-empty">
-              <ShoppingBag size={32} strokeWidth={1.35} aria-hidden="true" />
-              <p>Belum ada kelas di keranjang.</p>
-              <Link href="/menu" className="button button-dark" onClick={() => dialog.current?.close()}>Lihat Pilihan Menu</Link>
+              <ShoppingBag />
+              <p>{en ? "Your cart is empty." : "Keranjangmu masih kosong."}</p>
+              <Link
+                href="/menu"
+                className="button"
+                onClick={() => setOpen(false)}
+              >
+                {en ? "Browse classes" : "Lihat kelas"}
+              </Link>
             </div>
           ) : (
             <>
-              <ul className="cart-items" aria-label="Kelas yang dipilih">
-                {items.map((course) => (
-                  <li key={course.id}>
-                    <div><p>{course.name}</p><span>{formatPrice(course.price)}</span></div>
-                    <button type="button" className="icon-button" aria-label={`Hapus ${course.name}`} onClick={() => removeItem(course.id)}><Trash2 size={18} aria-hidden="true" /></button>
+              <ul className="cart-items">
+                {items.map((c) => (
+                  <li key={c.id}>
+                    <div>
+                      <p>{c.name}</p>
+                      <span>{price(c.price)}</span>
+                    </div>
+                    <button
+                      className="icon-button"
+                      aria-label={(en ? "Remove " : "Hapus ") + c.name}
+                      onClick={() => remove(c.id)}
+                    >
+                      <Trash2 size={18} />
+                    </button>
                   </li>
                 ))}
               </ul>
-
               <div className="cart-summary">
                 <dl>
                   {discount > 0 && (
                     <>
-                      <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
-                      <div><dt>{discountLabel}</dt><dd>−{formatPrice(discount)}</dd></div>
+                      <div>
+                        <dt>Subtotal</dt>
+                        <dd>{price(subtotal)}</dd>
+                      </div>
+                      {bundles.map((b) => (
+                        <div key={b.courses[0].id}>
+                          <dt>{b.label}</dt>
+                          <dd>−{price(b.saving)}</dd>
+                        </div>
+                      ))}
                     </>
                   )}
-                  <div className="cart-total"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
+                  <div className="cart-total">
+                    <dt>Total</dt>
+                    <dd>{price(total)}</dd>
+                  </div>
                 </dl>
-                <a className="button button-dark" href={checkoutUrl} onClick={trackCheckout}>Checkout via WhatsApp <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <button className="link" onClick={() => setOpen(false)}>
+                  {en ? "Keep browsing" : "Lanjut pilih menu"}
+                </button>
+                <a
+                  className="button"
+                  href={
+                    "https://wa.me/" +
+                    whatsapp.replace(/\D/g, "") +
+                    "?text=" +
+                    encodeURIComponent(message)
+                  }
+                  onClick={() =>
+                    void import("@/lib/fpixel").then((p) =>
+                      p.track("InitiateCheckout", {
+                        num_items: items.length,
+                        value: total,
+                        currency: "IDR",
+                      }),
+                    )
+                  }
+                >
+                  {en ? "Order on WhatsApp" : "Pesan lewat WhatsApp"}
+                  <ArrowUpRight size={18} />
+                </a>
               </div>
             </>
           )}

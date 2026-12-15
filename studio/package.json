@@ -1,0 +1,20 @@
+{
+  "name": "kinonramekins-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity dev",
+    "build": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity build",
+    "login": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity login",
+    "seed": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity exec ./seed.mjs --with-user-token",
+    "check": "node seed.mjs --dry-run"
+  },
+  "dependencies": {
+    "@sanity/client": "7.28.0",
+    "groq-js": "^1.30.3",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sanity": "5.29.0",
+    "styled-components": "^6.1.15"
+  }
+}

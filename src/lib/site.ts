@@ -1,0 +1,105 @@
+import { cache } from "react";
+import { cookies } from "next/headers";
+import { createClient } from "@sanity/client";
+import courses from "@/data/courses.json";
+import defaults from "@/data/site.json";
+import type { Course } from "@/types";
+
+import { query } from "@/data/query.mjs";
+
+type Content = typeof defaults & { courses: typeof courses };
+const local = { ...defaults, courses };
+
+async function readContent(): Promise<Content> {
+  const projectId = process.env.SANITY_STUDIO_PROJECT_ID;
+  if (!projectId) return local;
+  const client = createClient({
+    projectId,
+    dataset: process.env.SANITY_STUDIO_DATASET || "production",
+    apiVersion: "2025-02-19",
+    useCdn: false,
+    perspective: "published",
+    token: process.env.SANITY_READ_TOKEN,
+  });
+  const data = await client.fetch<Content>(
+    query,
+    {},
+    { next: { revalidate: 60 } },
+  );
+  if (!data.settings)
+    throw new Error(
+      "Publish the storefront document or run the Studio seed before connecting Sanity.",
+    );
+  return data;
+}
+
+export const getSite = cache(async () => {
+  const en = (await cookies()).get("lang")?.value === "en";
+  const { settings, categories, courses: raw, bundles } = await readContent();
+  const entries: Course[] = raw
+    .filter((c) => c.category && c.id && c.gallery?.length)
+    .map((c) => ({
+      ...c,
+      description: (en && c.descriptionEn) || c.description,
+      components: (en && c.componentsEn) || c.components,
+      facilities: [
+        ...((c.kind === "class"
+          ? en && settings.facilitiesEn?.length
+            ? settings.facilitiesEn
+            : settings.facilities
+          : []) ?? []),
+        ...((en && c.facilitiesEn?.length ? c.facilitiesEn : c.facilities) ??
+          []),
+      ],
+    }));
+  const find = (id: string) => entries.find((c) => c.id === id);
+  for (const b of bundles) {
+    const a = find(b.first),
+      z = find(b.second);
+    if (
+      a &&
+      z &&
+      a !== z &&
+      b.price > 0 &&
+      b.price < a.price + z.price &&
+      !a.bundleWith &&
+      !z.bundleWith
+    ) {
+      a.bundleWith = { courseId: z.id, bundlePrice: b.price, label: b.label };
+      z.bundleWith = { courseId: a.id, bundlePrice: b.price, label: b.label };
+    }
+  }
+  function translate<
+    T extends {
+      title: string;
+      titleEn?: string;
+      text: string;
+      textEn?: string;
+    },
+  >(row: T) {
+    return {
+      ...row,
+      title: (en && row.titleEn) || row.title,
+      text: (en && row.textEn) || row.text,
+    };
+  }
+  const heroes = (settings.heroes ?? []).flatMap((row) => {
+    const item = find(row.course);
+    return item
+      ? [{ ...translate(row), item, photo: row.photo || item.gallery[0] }]
+      : [];
+  });
+  const picks = (settings.picks ?? []).flatMap((id) => find(id) ?? []);
+  return {
+    en,
+    categories,
+    courses: entries,
+    heroes,
+    picks,
+    steps: settings.steps.map(translate),
+    faq: (settings.faq ?? []).map(translate),
+    instagram: settings.instagram,
+    whatsapp: settings.whatsapp,
+  };
+});
+export type Site = Awaited<ReturnType<typeof getSite>>;

@@ -1,25 +1,33 @@
 "use client";
-
-import { Check, Plus } from "lucide-react";
+import { Plus, Check } from "lucide-react";
 import type { Course } from "@/types";
 import { useCart } from "./CartContext";
-
-export default function CatalogAddButton({ course }: { course: Course }) {
-  const { addItem, isInCart } = useCart();
-  const added = isInCart(course.id);
-  const label = added ? "Ditambahkan" : "Tambah ke Keranjang";
+export default function CatalogAddButton({
+  course,
+  small = false,
+}: {
+  course: Course;
+  small?: boolean;
+}) {
+  const { items, en, add } = useCart();
+  const added = items.some((i) => i.id === course.id);
+  const label = added
+    ? en
+      ? "View cart"
+      : "Lihat keranjang"
+    : en
+      ? "Add to cart"
+      : "Tambah ke keranjang";
   const Icon = added ? Check : Plus;
-
   return (
     <button
-      type="button"
-      className={`button ${added ? "button-outline" : "button-dark"}`}
-      onClick={() => addItem(course)}
-      disabled={added}
-      aria-label={`${label}: ${course.name}`}
+      className={small ? "round add" : "button"}
+      aria-label={label + " " + course.name}
+      title={label}
+      onClick={() => add(course)}
     >
-      <Icon size={16} aria-hidden="true" />
-      {label}
+      <Icon size={19} />
+      {!small && label}
     </button>
   );
 }

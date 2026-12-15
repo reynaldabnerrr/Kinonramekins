@@ -1,0 +1,114 @@
+{
+  "categories": [
+    {
+      "name": "Cookies",
+      "slug": "cookies"
+    },
+    {
+      "name": "Bars & Brownies",
+      "slug": "bars-brownies"
+    },
+    {
+      "name": "Breads",
+      "slug": "breads"
+    },
+    {
+      "name": "Pastries",
+      "slug": "pastries"
+    },
+    {
+      "name": "Cakes & Desserts",
+      "slug": "cakes-desserts"
+    },
+    {
+      "name": "Others",
+      "slug": "others"
+    }
+  ],
+  "bundles": [
+    {
+      "first": "31",
+      "second": "32",
+      "price": 275000,
+      "label": "Matilda + London"
+    }
+  ],
+  "settings": {
+    "whatsapp": "+62 895-2245-3978",
+    "instagram": "@kinonramekins",
+    "facilities": [
+      "Video langkah demi langkah",
+      "Resep tertulis",
+      "Daftar alat, bahan, dan rekomendasi merek",
+      "Panduan mengatasi masalah saat baking",
+      "Konsultasi di grup WhatsApp"
+    ],
+    "facilitiesEn": [
+      "Step-by-step videos",
+      "Written recipes",
+      "Equipment, ingredients and suggested brands",
+      "Troubleshooting guide",
+      "Group Q&A on WhatsApp"
+    ],
+    "heroes": [
+      {
+        "course": "3",
+        "title": "Chewy atau\nrenyah?",
+        "titleEn": "Chewy or\ncrispy?",
+        "text": "Coba keduanya. Ikuti video dan resep tertulis untuk membuat brown butter cookie dalam dua versi.",
+        "textEn": "One brown butter cookie, two textures. Watch the technique, then bake along with the written recipe.",
+        "photo": "/bakes/signature.webp",
+        "style": "light"
+      },
+      {
+        "course": "32",
+        "title": "Sepuluh\nlapisan.",
+        "titleEn": "Layer by\nlayer.",
+        "text": "Pelajari cara menyusun cake cokelat, whipped salted caramel, dan fudge dalam sepuluh lapisan rapi.",
+        "textEn": "Learn to stack ten even layers of chocolate cake, whipped salted caramel and dark chocolate fudge.",
+        "photo": "/bakes/47.webp",
+        "style": "dark"
+      }
+    ],
+    "picks": [
+      "2",
+      "29",
+      "33",
+      "20"
+    ],
+    "steps": [
+      {
+        "title": "Pilih yang mau kamu buat",
+        "titleEn": "Choose a bake",
+        "text": "Buka detail kelas untuk melihat isi resep, fasilitas, dan harga. Tambahkan pilihanmu ke keranjang.",
+        "textEn": "Open a class to check the recipes, materials and price. Add your picks to the cart."
+      },
+      {
+        "title": "Periksa keranjang",
+        "titleEn": "Review your cart",
+        "text": "Kalau kamu memilih dua kelas dalam satu paket, potongannya langsung masuk ke total.",
+        "textEn": "If your classes qualify for a bundle, the discount appears in your total automatically."
+      },
+      {
+        "title": "Kirim pesanan ke WhatsApp",
+        "titleEn": "Send your order on WhatsApp",
+        "text": "Klik tombol WhatsApp dan kirim pesan yang sudah terisi. Admin akan membalas dengan petunjuk pembayaran dan akses materi.",
+        "textEn": "Open WhatsApp and send the prefilled message. We’ll reply with payment and access instructions."
+      }
+    ],
+    "faq": [
+      {
+        "title": "Apa saja yang saya dapat di kelas online?",
+        "titleEn": "What comes with an online class?",
+        "text": "Kamu dapat video panduan, resep tertulis, daftar alat dan bahan, serta panduan mengatasi masalah saat baking. Rincian tiap kelas ada di halaman kelasnya.",
+        "textEn": "Each class includes videos, written recipes, equipment and ingredient lists, and troubleshooting notes. Check the class page for extras."
+      },
+      {
+        "title": "Kalau adonan saya bermasalah, bisa tanya ke siapa?",
+        "titleEn": "Where can I ask about my bake?",
+        "text": "Kamu bisa bertanya di grup WhatsApp kelas. Ceritakan bahan yang kamu pakai dan apa yang terjadi pada adonanmu.",
+        "textEn": "Ask in the class WhatsApp group. Include the ingredients you used and what happened to your dough or batter."
+      }
+    ]
+  }
+}

@@ -31,3 +31,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/client-originals/
+/studio/node_modules/
+/studio/dist/
+/studio/.sanity/
+.env
+.env.*
+!.env.example

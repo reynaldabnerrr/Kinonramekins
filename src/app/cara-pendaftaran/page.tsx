@@ -1,34 +1,41 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "Cara Pendaftaran",
-  description: "Cara memilih kelas baking Kinonramekins dan mendaftar lewat WhatsApp.",
-};
-
-const steps = [
-  { title: "Pilih menu kelas", description: "Buka Pilihan Menu, pilih kategori yang kamu suka, lalu cek harga, komponen resep, dan fasilitas kelasnya." },
-  { title: "Cek keranjang", description: "Tambahkan kelas yang kamu inginkan. Buka Keranjang di header untuk meninjau pilihan dan totalnya." },
-  { title: "Daftar lewat WhatsApp", description: "Klik Checkout via WhatsApp. Daftar kelas dan harga akan terisi otomatis. Kirim pesannya untuk mendapatkan petunjuk pembayaran dan akses kelas dari admin." },
-];
-
-export default function RegistrationPage() {
+import { ArrowUpRight, Plus } from "lucide-react";
+import { getSite } from "@/lib/site";
+export const metadata = { title: "Cara daftar" };
+export default async function Guide() {
+  const { steps, faq, en } = await getSite();
   return (
-    <main id="konten" className="shell guide">
+    <main className="shell page split guide" id="konten">
       <div>
-        <h1>Cara Pendaftaran</h1>
-        <p className="page-intro">Dari memilih resep sampai mendapatkan akses kelas, semuanya dimulai di sini.</p>
-        <Link href="/menu" className="button button-dark">Lihat Pilihan Menu <ArrowRight size={17} aria-hidden="true" /></Link>
+        <h1>{en ? "How to order" : "Cara daftar"}</h1>
+        <Link href="/menu" className="button">
+          {en ? "Explore classes" : "Lihat semua kelas"}{" "}
+          <ArrowUpRight size={18} />
+        </Link>
       </div>
-      <ol className="guide-steps">
-        {steps.map((step, index) => (
-          <li key={step.title}>
-            <span className="guide-number" aria-hidden="true">{index + 1}</span>
-            <div><h2>{step.title}</h2><p>{step.description}</p></div>
-          </li>
+      <div>
+        <ol>
+          {steps.map((s, i) => (
+            <li key={i}>
+              <span>{i + 1}</span>
+              <div>
+                <h2>{s.title}</h2>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {faq.length > 0 && <h2>{en ? "Questions" : "Tanya jawab"}</h2>}
+        {faq.map((q, i) => (
+          <details key={i}>
+            <summary>
+              {q.title}
+              <Plus size={18} />
+            </summary>
+            <p>{q.text}</p>
+          </details>
         ))}
-      </ol>
+      </div>
     </main>
   );
 }

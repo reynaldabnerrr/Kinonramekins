@@ -1,40 +1,55 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpenText, MessageCircle, Video } from "lucide-react";
-
-const classIncludes = [
-  { icon: Video, label: "Video panduan" },
-  { icon: BookOpenText, label: "Resep tertulis" },
-  { icon: MessageCircle, label: "Grup konsultasi" },
-];
-
-export default function Home() {
+import { ArrowUpRight, BookOpen, Video, MessagesSquare } from "lucide-react";
+import { getSite } from "@/lib/site";
+import Spotlight from "@/components/Spotlight";
+import CourseCard from "@/components/CourseCard";
+export default async function Home() {
+  const { en, heroes, picks, courses } = await getSite();
   return (
-    <main id="konten" className="shell home">
-      <section className="hero" aria-labelledby="welcome-title">
-        <div className="hero-copy">
-          <p className="eyebrow">Kelas baking online</p>
-          <h1 id="welcome-title">Selamat datang di <em>Kinonramekins.</em></h1>
-          <p className="hero-description">
-            Belajar bikin cookies, roti, dan cake dari dapur sendiri. Pilih resep yang ingin kamu kuasai dan ikuti kelasnya sesuai ritmemu.
-          </p>
-          <div className="hero-actions">
-            <Link href="/menu" className="button button-dark">Lihat Pilihan Menu <ArrowRight size={17} aria-hidden="true" /></Link>
-            <Link href="/cara-pendaftaran" className="button button-outline">Cara Pendaftaran</Link>
-          </div>
+    <main id="konten">
+      <Spotlight heroes={heroes} en={en} />
+      <section className="shell picks">
+        <div className="section-heading">
+          <h2>{en ? "Class picks" : "Pilihan kelas"}</h2>
+          <Link className="link" href="/menu">
+            {en ? "See all" : "Lihat semua"} <ArrowUpRight size={18} />
+          </Link>
         </div>
-
-        <Link href="/menu/29" className="hero-photo" aria-label="Lihat kelas Basque Cheesecake">
-          <Image src="/videos/basque-cheesecake.jpg" alt="Potongan Basque Cheesecake dengan topping biskuit" fill sizes="(max-width: 720px) 92vw, 50vw" preload />
-          <span className="hero-caption">Basque Cheesecake <ArrowUpRight size={19} aria-hidden="true" /></span>
-        </Link>
+        <div className="cards">
+          {(picks.length ? picks : courses.slice(0, 4)).map((c) => (
+            <CourseCard course={c} en={en} key={c.id} />
+          ))}
+        </div>
       </section>
-
-      <ul className="home-includes" aria-label="Fasilitas kelas">
-        {classIncludes.map(({ icon: Icon, label }) => (
-          <li key={label}><Icon size={21} strokeWidth={1.5} aria-hidden="true" /> {label}</li>
-        ))}
-      </ul>
+      <section className="shell benefits">
+        <div>
+          <Video />
+          <h3>{en ? "Watch the technique" : "Lihat caranya"}</h3>
+          <p>
+            {en
+              ? "Pause the video and compare your dough with the one on screen."
+              : "Jeda videonya untuk membandingkan adonanmu dengan yang ada di layar."}
+          </p>
+        </div>
+        <div>
+          <BookOpen />
+          <h3>{en ? "Bake from the recipe" : "Siapkan bahan"}</h3>
+          <p>
+            {en
+              ? "Check the equipment, ingredient list and brand suggestions before you shop."
+              : "Cek resep tertulis, daftar alat, dan rekomendasi merek sebelum belanja."}
+          </p>
+        </div>
+        <div>
+          <MessagesSquare />
+          <h3>{en ? "Ask in the group" : "Tanya di grup"}</h3>
+          <p>
+            {en
+              ? "If your cookies spread too far, ask about your batch in the class WhatsApp group."
+              : "Cookie melebar saat dipanggang? Tanyakan di grup WhatsApp kelasmu."}
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
