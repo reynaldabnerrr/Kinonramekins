@@ -36,6 +36,10 @@ export default function CartDrawer() {
       list.findIndex((other) => other.partner.id === entry.partner.id) ===
       index,
   );
+  const emptyPhoto =
+    courses.find((c) => c.id === "3")?.gallery[1] ??
+    courses.find((c) => c.id === "3")?.gallery[0] ??
+    courses[0]?.gallery[0];
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (open) dialog.current?.showModal();
@@ -101,13 +105,15 @@ export default function CartDrawer() {
           </header>
           {!items.length ? (
             <div className="cart-empty">
-              <Image
-                className="cart-empty-photo"
-                src="/bakes/21.webp"
-                alt=""
-                width={128}
-                height={128}
-              />
+              {emptyPhoto && (
+                <Image
+                  className="cart-empty-photo"
+                  src={emptyPhoto}
+                  alt=""
+                  width={128}
+                  height={128}
+                />
+              )}
               <p>{en ? "Your cart is empty." : "Keranjangmu masih kosong nih."}</p>
               <Link
                 href="/menu"

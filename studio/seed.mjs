@@ -22,12 +22,15 @@ const keys = (rows) => rows.map((row, i) => ({ ...row, _key: "item" + i }));
 const assets = new Map();
 async function photo(path) {
   if (!assets.has(path)) {
-    const file = readFileSync(resolve("../public", path.slice(1)));
     const asset = dry
       ? { _id: "dry-" + path }
-      : await client.assets.upload("image", file, {
-          filename: path.split("/").pop(),
-        });
+      : await client.assets.upload(
+          "image",
+          readFileSync(resolve("../public", path.slice(1))),
+          {
+            filename: path.split("/").pop(),
+          },
+        );
     assets.set(path, asset._id);
   }
   return { _type: "image", asset: ref(assets.get(path)) };
