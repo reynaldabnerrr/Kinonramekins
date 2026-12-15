@@ -2,6 +2,10 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
 	"name": "kinonramekins",
+"vars": {
+    "SANITY_STUDIO_PROJECT_ID": "2oz5bxaq",
+    "SANITY_STUDIO_DATASET": "production"
+},
 	"compatibility_date": "2026-12-14",
 	"compatibility_flags": [
 		"nodejs_compat",
