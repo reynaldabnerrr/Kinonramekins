@@ -94,7 +94,16 @@ export default function VideoSection({ en }: { en: boolean }) {
       data-reveal=""
     >
       <div className="section-heading">
-        <h2 id="video-title">{en ? "Menu videos" : "Video menu"}</h2>
+        <div>
+          <h2 id="video-title">
+            {en ? "Peek inside the kitchen" : "Intip hasil jadinya"}
+          </h2>
+          <p className="section-sub">
+            {en
+              ? "A quick look at the bakes you’ll make step by step."
+              : "Sekilas tekstur dan hasil akhir menu yang bakal kamu buat."}
+          </p>
+        </div>
       </div>
       <div
         className="video-rail"

@@ -363,6 +363,11 @@ footer {
   align-items: center;
   gap: 8px;
 }
+.section-sub {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
 .cards {
   display: grid;
   gap: 42px 22px;
@@ -1705,20 +1710,35 @@ body:has(.cart-drawer[open]) {
 }
 .reviews-section {
   background: var(--hover);
-  padding-block: clamp(32px, 4.5vw, 60px);
+  padding-block: clamp(24px, 3vw, 38px);
   overflow-x: clip;
 }
+.reviews-heading {
+  margin-bottom: 18px;
+}
 .review-collage {
-  columns: 4;
-  column-gap: clamp(10px, 1.3vw, 16px);
-  padding-block: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+  padding: 6px 4px 12px;
+  margin-inline: -4px;
+}
+.review-col {
+  flex: 0 0 clamp(210px, 19vw, 250px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-snap-align: start;
 }
 .review-shot {
   position: relative;
   display: block;
   width: 100%;
-  margin-bottom: clamp(8px, 1vw, 12px);
-  break-inside: avoid;
   border: 0;
   padding: 0;
   background: transparent;
@@ -1734,31 +1754,22 @@ body:has(.cart-drawer[open]) {
   height: auto;
   border-radius: 12px;
 }
-.review-shot:nth-child(6n + 1) {
-  transform: rotate(-1.4deg) translateX(-3px);
+.review-col:nth-child(odd) .review-shot:first-child {
+  transform: rotate(-1.3deg) translateX(-2px);
 }
-.review-shot:nth-child(6n + 2) {
-  transform: rotate(1.2deg) translateX(4px);
-  margin-top: -3px;
+.review-col:nth-child(odd) .review-shot:last-child {
+  transform: rotate(1.1deg) translateX(3px);
 }
-.review-shot:nth-child(6n + 3) {
-  transform: rotate(-0.8deg) translateX(2px);
+.review-col:nth-child(even) .review-shot:first-child {
+  transform: rotate(1.2deg) translateX(3px);
 }
-.review-shot:nth-child(6n + 4) {
-  transform: rotate(1.5deg) translateX(-3px);
-  margin-top: -4px;
-}
-.review-shot:nth-child(6n + 5) {
-  transform: rotate(-1.1deg) translateX(3px);
-  margin-top: -2px;
-}
-.review-shot:nth-child(6n) {
-  transform: rotate(0.9deg) translateX(-2px);
+.review-col:nth-child(even) .review-shot:last-child {
+  transform: rotate(-1deg) translateX(-2px);
 }
 .review-shot:hover,
 .review-shot:focus-visible {
   z-index: 6;
-  transform: rotate(0deg) translateY(-3px) scale(1.04);
+  transform: rotate(0deg) translateY(-3px) scale(1.04) !important;
   filter: drop-shadow(0 12px 24px #24120d26);
 }
 .review-expanded img {
@@ -2106,8 +2117,8 @@ html {
   transition-delay: 220ms;
 }
 @media (max-width: 1020px) {
-  .review-collage {
-    columns: 3;
+  .review-col {
+    flex-basis: 230px;
   }
   .christmas-grid {
     grid-template-columns: 1fr;
@@ -2115,15 +2126,11 @@ html {
 }
 @media (max-width: 720px) {
   .review-collage {
-    columns: 2;
-    column-gap: 10px;
+    gap: 10px;
   }
-  .review-shot:nth-child(odd) {
-    transform: rotate(-1deg) translateX(-2px);
-  }
-  .review-shot:nth-child(even) {
-    transform: rotate(1deg) translateX(2px);
-    margin-top: -2px;
+  .review-col {
+    flex-basis: 62vw;
+    gap: 8px;
   }
   .card-stamp {
     top: 8px;

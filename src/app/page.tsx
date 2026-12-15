@@ -18,8 +18,8 @@ export default async function Home() {
     ...courses.filter((course) => !picks.some((pick) => pick.id === course.id)),
   ];
   const sections = [
-    { badge: "Best Seller", title: en ? "Most popular" : "Paling diminati" },
-    { badge: "New", title: en ? "Latest menus" : "Menu terbaru" },
+    { badge: "Best Seller", title: en ? "Crowd favorites" : "Favorit banyak orang" },
+    { badge: "New", title: en ? "Just added" : "Baru rilis" },
   ].map(({ badge, title }) => ({
     badge,
     title,
@@ -45,11 +45,11 @@ export default async function Home() {
                 Special Event · Christmas Flavors
               </p>
               <h2 id="christmas-title">
-                {en ? "Christmas Special Event" : "Special Event Natal"}
+                {en ? "Baked for Christmas" : "Edisi Spesial Natal"}
               </h2>
               <ChristmasScene />
-              <Link className="link" href="/menu">
-                {en ? "See all menus" : "Lihat semua menu"}
+              <Link className="link" href="/menu?kategori=christmas">
+                {en ? "See holiday cookies" : "Lihat menu Natal"}
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>

@@ -108,11 +108,11 @@ export default function Catalog({
     <>
       <div className="catalog-top">
         <div>
-          <h1>{en ? "Classes & recipes" : "Kelas & resep"}</h1>
+          <h1>{en ? "Pick your next bake" : "Pilih menu favoritmu"}</h1>
           <p className="catalog-intro">
             {en
-              ? "Choose a menu, view the details, and add it to your cart."
-              : "Pilih menu, lihat detail, lalu tambahkan ke keranjang."}
+              ? "Peek inside each recipe, see what’s included, and add your favorites to cart."
+              : "Intip isi tiap resep, cek fasilitasnya, lalu masukkan pilihanmu ke keranjang."}
           </p>
         </div>
         <div className="filters">

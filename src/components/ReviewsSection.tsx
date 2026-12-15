@@ -5,8 +5,15 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { reviews } from "@/data/media";
 
-const COLLAGE_ORDER = [
-  0, 4, 11, 2, 7, 13, 5, 1, 14, 12, 8, 6, 15, 3, 9, 10,
+const COLLAGE_COLUMNS: [number, number][] = [
+  [0, 2],
+  [1, 7],
+  [4, 9],
+  [3, 8],
+  [11, 10],
+  [6, 13],
+  [12, 14],
+  [5, 15],
 ];
 
 export default function ReviewsSection({ en }: { en: boolean }) {
@@ -23,30 +30,36 @@ export default function ReviewsSection({ en }: { en: boolean }) {
     <section className="reviews-section" aria-labelledby="reviews-title">
       <div className="shell" data-reveal="">
         <div className="section-heading reviews-heading">
-          <h2 id="reviews-title">{en ? "Testimonials" : "Testimoni"}</h2>
+          <h2 id="reviews-title">
+            {en ? "What people said" : "Apa kata mereka"}
+          </h2>
         </div>
         <div className="review-collage">
-          {COLLAGE_ORDER.map((index) => {
-            const entry = reviews[index];
-            return (
-              <button
-                key={entry.src}
-                type="button"
-                className="review-shot"
-                onClick={() => setSelected(index)}
-                aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${entry.number}`}
-              >
-                <Image
-                  src={entry.src}
-                  alt={entry.text}
-                  lang="id"
-                  width={entry.width}
-                  height={entry.height}
-                  sizes="(max-width: 720px) 46vw, (max-width: 1020px) 31vw, 23vw"
-                />
-              </button>
-            );
-          })}
+          {COLLAGE_COLUMNS.map((pair, colIndex) => (
+            <div key={colIndex} className="review-col">
+              {pair.map((index) => {
+                const entry = reviews[index];
+                return (
+                  <button
+                    key={entry.src}
+                    type="button"
+                    className="review-shot"
+                    onClick={() => setSelected(index)}
+                    aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${entry.number}`}
+                  >
+                    <Image
+                      src={entry.src}
+                      alt={entry.text}
+                      lang="id"
+                      width={entry.width}
+                      height={entry.height}
+                      sizes="(max-width: 720px) 62vw, 250px"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
       <dialog
