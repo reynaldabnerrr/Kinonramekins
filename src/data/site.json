@@ -53,10 +53,10 @@
     "heroes": [
       {
         "course": "3",
-        "title": "Chewy atau\nrenyah?",
-        "titleEn": "Chewy or\ncrispy?",
-        "text": "Coba keduanya. Ikuti video dan resep tertulis untuk membuat brown butter cookie dalam dua versi.",
-        "textEn": "One brown butter cookie, two textures. Watch the technique, then bake along with the written recipe.",
+        "title": "Love at\nfirst bite.",
+        "titleEn": "Love at\nfirst bite.",
+        "text": "Belajar baking dari rumah, lewat video langkah demi langkah dan resep tertulis. Mulai dari cookie favoritmu.",
+        "textEn": "Learn to bake at home with step-by-step videos and written recipes. Start with your favourite cookie.",
         "photo": "/bakes/signature.webp",
         "style": "light"
       },
@@ -70,12 +70,7 @@
         "style": "dark"
       }
     ],
-    "picks": [
-      "2",
-      "29",
-      "33",
-      "20"
-    ],
+    "picks": ["2", "29", "33", "20"],
     "steps": [
       {
         "title": "Pilih yang mau kamu buat",
@@ -98,16 +93,34 @@
     ],
     "faq": [
       {
-        "title": "Apa saja yang saya dapat di kelas online?",
-        "titleEn": "What comes with an online class?",
-        "text": "Kamu dapat video panduan, resep tertulis, daftar alat dan bahan, serta panduan mengatasi masalah saat baking. Rincian tiap kelas ada di halaman kelasnya.",
-        "textEn": "Each class includes videos, written recipes, equipment and ingredient lists, and troubleshooting notes. Check the class page for extras."
+        "title": "Sistem kelasnya seperti apa?",
+        "titleEn": "How do the classes work?",
+        "text": "Kelas berupa video rekaman dengan panduan langkah demi langkah, bukan sesi live atau Zoom. Materi video dan resep tertulis diberikan melalui Google Drive. Kamu bisa belajar dan baking sesuai jadwalmu sendiri.",
+        "textEn": "Classes use recorded step-by-step videos rather than live or Zoom sessions. Videos and written recipes are shared through Google Drive, so you can learn and bake on your own schedule."
       },
       {
-        "title": "Kalau adonan saya bermasalah, bisa tanya ke siapa?",
-        "titleEn": "Where can I ask about my bake?",
-        "text": "Kamu bisa bertanya di grup WhatsApp kelas. Ceritakan bahan yang kamu pakai dan apa yang terjadi pada adonanmu.",
-        "textEn": "Ask in the class WhatsApp group. Include the ingredients you used and what happened to your dough or batter."
+        "title": "Apa saja yang saya dapat?",
+        "titleEn": "What’s included in a class?",
+        "text": "Video dengan penjelasan audio, resep tertulis, daftar alat dan bahan beserta rekomendasi merek, panduan troubleshooting, serta konsultasi di grup WhatsApp per menu. Periksa halaman masing-masing kelas untuk rincian fasilitasnya.",
+        "textEn": "Videos with audio instructions, written recipes, equipment and ingredient lists with brand suggestions, troubleshooting notes, and a WhatsApp consultation group for each menu. Check each class page for the full details."
+      },
+      {
+        "title": "Kapan bisa daftar dan berapa lama aksesnya?",
+        "titleEn": "When can I enroll and how long does access last?",
+        "text": "Pendaftaran dibuka kapan saja. Setelah pembayaran selesai, admin akan mengundang emailmu ke folder Google Drive sesuai menu dan memasukkanmu ke grup WhatsApp. Akses materi dan konsultasi tidak memiliki batas waktu keberlakuan.",
+        "textEn": "Enrollment is open at any time. After payment, we’ll invite your email to the relevant Google Drive folder and add you to the WhatsApp group. Access to materials and group consultation has no expiry date."
+      },
+      {
+        "title": "Apakah alat dan bahan disediakan?",
+        "titleEn": "Are equipment and ingredients provided?",
+        "text": "Alat dan bahan disiapkan sendiri oleh peserta. Daftar lengkap alat, bahan, dan merek yang digunakan tersedia di materi resep untuk membantu persiapanmu.",
+        "textEn": "You provide your own equipment and ingredients. The recipe materials include the equipment list, ingredients, and brands used to help you prepare."
+      },
+      {
+        "title": "Kalau bingung saat praktik, bisa bertanya?",
+        "titleEn": "Can I ask for help while baking?",
+        "text": "Bisa. Kirim pertanyaan, foto, atau video progres adonan ke grup WhatsApp sesuai menu. Admin membantu memeriksa proses baking dan membalas selama jam kerja.",
+        "textEn": "Yes. Share questions, photos, or videos of your dough or batter in the WhatsApp group for your class. We’ll help review your progress and reply during business hours."
       }
     ]
   }

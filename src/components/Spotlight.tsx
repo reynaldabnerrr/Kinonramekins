@@ -30,6 +30,11 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
       )}
       <div className="shell hero" key={item.id + index} aria-live="polite">
         <div className="heading">
+          <span className="welcome">
+            {en
+              ? "Welcome to Kinonramekins"
+              : "Selamat datang di Kinonramekins"}
+          </span>
           <p>
             {item.kind === "recipe"
               ? en
@@ -58,11 +63,11 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
           <p>{text}</p>
           <div className="actions">
             <Link className="button" href="/menu">
-              {en ? "Explore classes" : "Lihat semua kelas"}
+              {en ? "Explore the menu" : "Lihat Pilihan Menu"}
               <ArrowUpRight size={19} />
             </Link>
             <Link className="link" href="/cara-pendaftaran">
-              {en ? "How to order" : "Cara daftar"}
+              {en ? "How to enroll" : "Cara Pendaftaran"}
             </Link>
           </div>
         </div>

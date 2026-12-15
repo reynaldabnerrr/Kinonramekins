@@ -2,16 +2,14 @@
   {
     "id": "1",
     "kind": "class",
-    "name": "Cookie Monster",
+    "name": "Cookie-Dough-Filled Soft Baked Cookie Monster",
     "category": "Cookies",
     "price": 125000,
-    "description": "Sembunyikan isian cookie dough di dalam adonan biru beraroma vanila. Pelajari cara menjaga bentuknya tetap bulat saat dipanggang.",
-    "descriptionEn": "Wrap chocolate chip cookie dough in a blue vanilla cookie and keep it round as it bakes.",
+    "description": "Soft cookie dengan wangi manis vanila, tekstur bagian luar lebih kering dan bagian tengah soft.",
+    "descriptionEn": "A vanilla-scented soft cookie with a drier outside and a soft centre.",
     "components": "Edible chocolate chip cookie dough filling, blue cookie dough, baking perfectly round cookies",
     "componentsEn": "Edible chocolate chip cookie dough, blue vanilla dough and shaping.",
-    "gallery": [
-      "/bakes/14.webp"
-    ],
+    "gallery": ["/bakes/14.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -19,16 +17,14 @@
   {
     "id": "2",
     "kind": "class",
-    "name": "Levain Walnut Chocolate Chip Cookie",
+    "name": "Levain Bakery Style Classic Walnut-Chocolate Chip Cookie",
     "category": "Cookies",
     "price": 125000,
-    "description": "Bagaimana caranya supaya cookie sebesar ini garing di luar tapi masih lembut di tengah? Coba versi klasik atau bebas gluten dengan walnut dan cokelat.",
-    "descriptionEn": "Bake an oversized walnut cookie with a crisp crust and a soft chocolate centre. Choose regular or gluten-free flour.",
+    "description": "Giant soft cookie, crunchy crust, gooey centers. Cokelat premium dengan tekstur dari walnut. Lengkap dengan opsi Gluten Free & Regular.",
+    "descriptionEn": "Giant soft cookies with a crunchy crust, gooey centres, premium chocolate and walnuts. Includes gluten-free and regular options.",
     "components": "Soft cookie ala Levain dengan chocolate chip premium dan walnut. Materi mencakup versi gluten-free.",
     "componentsEn": "Walnut and chocolate chip dough, regular and gluten-free versions.",
-    "gallery": [
-      "/bakes/19.webp"
-    ],
+    "gallery": ["/bakes/19.webp"],
     "badge": "Best Seller",
     "facilities": [],
     "facilitiesEn": []
@@ -36,41 +32,29 @@
   {
     "id": "3",
     "kind": "class",
-    "name": "OG Brown Butter Chocolate Chunk Cookie",
+    "name": "OG Brown Butter Chocolate Chunk Cookie 2 Ways: Classic Chewy & Thin-Crinkly",
     "category": "Cookies",
     "price": 175000,
-    "description": "Suka bagian tengah yang chewy atau pinggiran yang tipis dan renyah? Bandingkan dua cara membuat cookie dengan brown butter dan potongan cokelat.",
-    "descriptionEn": "A chewy middle or a thin, crinkly edge? Compare two ways to make brown butter cookies with chunks of chocolate.",
+    "description": "Chewy, nutty, sweet and savory. Satu rasa yang dapat dibuat menjadi dua bentuk: classic chewy cookie atau thin-crinkly cookie.",
+    "descriptionEn": "Chewy, nutty, sweet and savoury. One flavour in two forms: classic chewy or thin-crinkly cookies.",
     "components": "Adonan brown butter dengan potongan cokelat, dibuat dalam dua versi: classic chewy dan thin-crinkly.",
     "componentsEn": "Brown butter, chocolate chunks, classic chewy and thin-crinkly cookies.",
-    "gallery": [
-      "/bakes/04.webp",
-      "/bakes/21.webp",
-      "/bakes/61.webp"
-    ],
+    "gallery": ["/bakes/04.webp", "/bakes/21.webp", "/bakes/61.webp"],
     "badge": "Best Seller",
-    "facilities": [
-      "Tabel perbandingan resep"
-    ],
-    "facilitiesEn": [
-      "Recipe comparison chart"
-    ]
+    "facilities": ["Tabel perbandingan resep"],
+    "facilitiesEn": ["Recipe comparison chart"]
   },
   {
     "id": "4",
     "kind": "class",
-    "name": "Bite-Sized Chocolate Chip Cookies",
+    "name": "Crunchy Bite-Sized Chocolate Chip Cookies: Classic & Double-Chocolate-Salted-Caramel",
     "category": "Cookies",
     "price": 125000,
-    "description": "Bikin dua macam cookie untuk mengisi stoples. Untuk versi double chocolate, kamu juga akan membuat saus salted caramel.",
-    "descriptionEn": "Fill a jar with two kinds of crunchy cookies. Make your own salted caramel for the double chocolate version.",
-    "components": "Cookie dough 2 versi: Classic & Double Chocolate, Salted Caramel Sauce (versatile). Lengkap dengan materi Gluten Free",
+    "description": "Light, crunchy, brittle. Tahan lama untuk penyimpanan jangka panjang, dengan opsi Gluten Free & Regular.",
+    "descriptionEn": "Light, crunchy, brittle cookies for longer storage. Includes gluten-free and regular options.",
+    "components": "Cookie dough 2 versi: Classic & Double Chocolate, Salted Caramel Sauce (versatile). Lengkap dengan opsi Gluten Free & Regular.",
     "componentsEn": "Classic and double chocolate dough, salted caramel sauce, regular and gluten-free options.",
-    "gallery": [
-      "/bakes/57.webp",
-      "/bakes/64.webp",
-      "/bakes/25.webp"
-    ],
+    "gallery": ["/bakes/57.webp", "/bakes/64.webp", "/bakes/25.webp"],
     "badge": "Best Seller",
     "facilities": [],
     "facilitiesEn": []
@@ -78,17 +62,14 @@
   {
     "id": "5",
     "kind": "class",
-    "name": "Red Velvet Crinkle Cookie",
+    "name": "Cream-Cheese-Filled Red Velvet Crinkle Cookie",
     "category": "Cookies",
     "price": 125000,
-    "description": "Balut cream cheese dengan adonan red velvet tanpa pasta atau perisa. Coba juga versi polos dengan permukaan retak yang sama.",
-    "descriptionEn": "Wrap tangy cream cheese in red velvet dough or leave the centre plain. Both versions have a crisp, crinkled shell.",
+    "description": "Tangy, tender crumbs, red velvet cake in a cookie dengan crunchy crinkle crust. Bisa dibuat polos tanpa filling.",
+    "descriptionEn": "Tangy, tender red velvet cake in a cookie, with a crunchy crinkle crust. Can also be made without filling.",
     "components": "Red velvet cookie dough (tanpa perisa/pasta), cream cheese filling",
     "componentsEn": "Red velvet dough without added flavouring and cream cheese filling.",
-    "gallery": [
-      "/bakes/53.webp",
-      "/bakes/54.webp"
-    ],
+    "gallery": ["/bakes/53.webp", "/bakes/54.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -96,17 +77,14 @@
   {
     "id": "6",
     "kind": "class",
-    "name": "Caramelized White Chocolate Cookie",
+    "name": "Caramelized White Chocolate Cookie: Matcha & Cocoa",
     "category": "Cookies",
     "price": 125000,
-    "description": "Mulai dari cokelat putih biasa, lalu karamelkan sendiri. Padukan dengan adonan matcha atau kakao tanpa mixer.",
-    "descriptionEn": "Caramelise white chocolate, then fold it into matcha or deep cocoa cookie dough. All you need for mixing is a bowl and a spoon.",
+    "description": "No-mixer recipe. Soft baked cookie dengan moist chewy centers dan crunchy crust. Base adonan dapat dimodifikasi dengan mengganti topping.",
+    "descriptionEn": "A no-mixer, soft-baked cookie with moist chewy centres and a crunchy crust. Change the toppings to adapt the base dough.",
     "components": "Caramelized white chocolate (dari white chocolate biasa, versatile), adonan base rasa matcha & deep cocoa",
     "componentsEn": "Caramelised white chocolate, matcha and cocoa dough.",
-    "gallery": [
-      "/bakes/50.webp",
-      "/bakes/49.webp"
-    ],
+    "gallery": ["/bakes/50.webp", "/bakes/49.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -117,13 +95,11 @@
     "name": "Chocolate Peppermint Marshmallow Cookie",
     "category": "Cookies",
     "price": 125000,
-    "description": "Di balik permukaan cokelat yang retak ada isian marshmallow. Teksturnya mirip brownie dengan sentuhan peppermint.",
-    "descriptionEn": "Break open the brownie-like peppermint cookie to find a marshmallow centre.",
+    "description": "Chewy, minty flavor, brownie-like crumbs dengan isian marshmallow.",
+    "descriptionEn": "Chewy, mint-flavoured, brownie-like cookies with marshmallow filling.",
     "components": "Cookie cokelat peppermint bertekstur seperti brownie dengan isian marshmallow.",
     "componentsEn": "Chocolate peppermint cookie dough and marshmallow filling.",
-    "gallery": [
-      "/bakes/29.webp"
-    ],
+    "gallery": ["/bakes/29.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -134,13 +110,11 @@
     "name": "Maple-Glazed Gingerbread Crinkle Cookie",
     "category": "Cookies",
     "price": 125000,
-    "description": "Buat gingerbread selembut cake, lalu celupkan satu sisinya ke dalam maple glaze.",
-    "descriptionEn": "Dip one side of a soft, spiced gingerbread cookie into maple glaze.",
+    "description": "Soft, cakey, warm, dan wangi rempah, dengan maple glaze.",
+    "descriptionEn": "Soft, cakey gingerbread cookies with warm spices and maple glaze.",
     "components": "Gingerbread cookie dough, maple glaze",
     "componentsEn": "Gingerbread dough and maple glaze.",
-    "gallery": [
-      "/bakes/05.webp"
-    ],
+    "gallery": ["/bakes/05.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -148,17 +122,14 @@
   {
     "id": "9",
     "kind": "class",
-    "name": "Chewy Oatmeal Chocolate Chip Cookie",
+    "name": "Classic Chocolate Chip Chewy Oatmeal Cookie",
     "category": "Cookies",
     "price": 125000,
-    "description": "Tambahkan rolled oats di atas adonan supaya setiap gigitan punya tekstur. Ada takaran untuk tepung biasa dan bebas gluten.",
-    "descriptionEn": "Finish chewy chocolate chip cookies with rolled oats for extra texture. Includes regular and gluten-free measurements.",
+    "description": "Chewy, gluten-free, bertekstur dengan topping rolled oats. Bisa dikreasikan dengan topping lain. Tersedia takaran tepung terigu biasa.",
+    "descriptionEn": "Chewy gluten-free cookies topped with rolled oats. Adapt with other toppings; regular flour measurements are also included.",
     "components": "Chewy oatmeal cookie dengan chocolate chip dan topping rolled oats. Ada takaran untuk versi gluten-free dan tepung terigu biasa.",
     "componentsEn": "Oatmeal dough, chocolate chips and rolled oats.",
-    "gallery": [
-      "/bakes/00.webp",
-      "/bakes/01.webp"
-    ],
+    "gallery": ["/bakes/00.webp", "/bakes/01.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -166,17 +137,14 @@
   {
     "id": "10",
     "kind": "class",
-    "name": "Dark Chocolate Almond Oatmeal Brittle",
+    "name": "Dark Chocolate Almond Oatmeal Bark & Brittle Cracker",
     "category": "Cookies",
     "price": 150000,
-    "description": "Dengan bahan dasar yang sama, buat bark yang chewy, brittle yang renyah, atau cracker cetak.",
-    "descriptionEn": "Take oats, almonds and dark chocolate in three directions, from chewy bark to crisp brittle and cut-out crackers.",
+    "description": "Gluten-free. Dapat dibuat menjadi chewy bark, crunchy brittle, atau kue kering cut-out cracker. Tersedia takaran tepung terigu biasa.",
+    "descriptionEn": "Gluten-free chewy bark, crunchy brittle, or cut-out crackers. Regular flour measurements are also included.",
     "components": "Dark chocolate, almond, dan oatmeal dalam bentuk chewy bark, crunchy brittle, atau cut-out cracker.",
     "componentsEn": "Oatmeal bark, almond brittle and cut-out crackers with regular and gluten-free options.",
-    "gallery": [
-      "/bakes/03.webp",
-      "/bakes/33.webp"
-    ],
+    "gallery": ["/bakes/03.webp", "/bakes/33.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -187,14 +155,11 @@
     "name": "Assorted Peanut Butter Cookies",
     "category": "Cookies",
     "price": 175000,
-    "description": "Bagi adonan kacang jadi tiga. Cetak motif garpu, isi bagian tengahnya dengan selai, atau buat bars berlapis cokelat.",
-    "descriptionEn": "Use one peanut butter dough for fork-pressed cookies, jam thumbprints and chilled chocolate bars.",
+    "description": "Gluten-free. Thumbprint dan crisscross bertekstur crunchy untuk penyimpanan dalam toples; bars bertekstur fudgy dan disimpan dingin. Tersedia takaran tepung terigu biasa.",
+    "descriptionEn": "Gluten-free crunchy thumbprints and crisscross cookies for jar storage, plus fudgy bars stored chilled. Regular flour measurements are included.",
     "components": "Gluten-free Peanut Butter Cookie Dough, dapat dibuat menjadi 3 jenis cookie: Thumbprint Peanut Butter & Jelly, Classic Crisscross, dan Peanut Butter & Jelly Chocolate Bars",
     "componentsEn": "Peanut butter thumbprints, crisscross cookies and chocolate PB&J bars.",
-    "gallery": [
-      "/bakes/63.webp",
-      "/bakes/62.webp"
-    ],
+    "gallery": ["/bakes/63.webp", "/bakes/62.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -205,8 +170,8 @@
     "name": "Assorted Savory Cookies",
     "category": "Cookies",
     "price": 150000,
-    "description": "Isi stoples kuemu dengan tiga rasa gurih, dari butter sampai parmesan dan bawang putih. Semua dibuat tanpa telur.",
-    "descriptionEn": "Make three eggless savoury cookies with butter, cheese, green onion, garlic and herbs.",
+    "description": "Gluten-free, eggless recipe. Renyah dan gurih, tahan lama untuk penyimpanan dalam toples. Tersedia takaran tepung terigu biasa.",
+    "descriptionEn": "Gluten-free, eggless, crisp savoury cookies for jar storage. Regular flour measurements are included.",
     "components": "Better Butter, 3 Cheese & Green Onion, Parmesan Garlic & Herbs Cookie",
     "componentsEn": "Better Butter, Three Cheese & Green Onion and Parmesan Garlic & Herbs.",
     "gallery": [
@@ -222,11 +187,11 @@
   {
     "id": "13",
     "kind": "class",
-    "name": "Chewy Banana Cookie & Banana Bread",
+    "name": "Chewy Banana Cookie & Classic Banana Bread",
     "category": "Cookies",
     "price": 125000,
-    "description": "Pisang matang bisa jadi dua camilan tanpa mixer. Panggang banana bread yang lembap atau cookie dengan topping cheesecake brûlée.",
-    "descriptionEn": "Mix ripe bananas by hand for a moist loaf and chewy cookies topped with cheesecake brûlée.",
+    "description": "Gluten-free, no-mixer recipe. Cookie padat dan chewy dengan crunchy crust; banana bread padat dan moist. Cookie dengan topping cheesecake disimpan dingin. Tersedia takaran tepung terigu biasa.",
+    "descriptionEn": "Gluten-free, no-mixer chewy cookies with a crunchy crust, plus dense moist banana bread. Chill cookies with cheesecake topping. Regular flour measurements are included.",
     "components": "Chewy banana cookie, cheesecake brûlée topping, classic banana bread",
     "componentsEn": "Chewy banana cookies, cheesecake brûlée and banana bread.",
     "gallery": [
@@ -245,14 +210,11 @@
     "name": "Assorted Cookie Sandwiches",
     "category": "Cookies",
     "price": 125000,
-    "description": "Pasangkan dua keping cookie renyah dengan isian yang berbeda untuk tiap rasa, dari cokelat jeruk sampai hojicha.",
-    "descriptionEn": "Pair crisp cookies with three fillings, from orange and dark chocolate to hojicha and white chocolate.",
+    "description": "No-mixer recipe. Crunchy dan tahan lama untuk penyimpanan jangka panjang. Bisa dimodifikasi dengan rasa dan filling lain. Lengkap dengan opsi Gluten-Free & Regular.",
+    "descriptionEn": "No-mixer crunchy cookies for longer storage, adaptable with other flavours and fillings. Includes gluten-free and regular options.",
     "components": "Dark Chocolate Orange Sandwich Cookie, Matcha Black Sesame Sandwich Cookie, Hojicha White Chocolate Sandwich Cookie",
     "componentsEn": "Dark chocolate orange, matcha black sesame and hojicha white chocolate sandwiches.",
-    "gallery": [
-      "/bakes/11.webp",
-      "/bakes/10.webp"
-    ],
+    "gallery": ["/bakes/11.webp", "/bakes/10.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -263,14 +225,11 @@
     "name": "Dark Chocolate Mint Cream Cookie",
     "category": "Cookies",
     "price": 125000,
-    "description": "Susun krim mint di atas biskuit cokelat renyah, lalu lapisi semuanya dengan dark chocolate.",
-    "descriptionEn": "Top a buttery chocolate biscuit with mint cream, then coat it in dark chocolate.",
+    "description": "Chocolate cookie yang buttery dan crunchy, dengan mint cream filling dan dark chocolate coating. Lengkap dengan opsi Gluten-Free & Regular.",
+    "descriptionEn": "Buttery, crunchy chocolate cookies with mint cream filling and a dark chocolate coating. Includes gluten-free and regular options.",
     "components": "Buttery & crunchy chocolate cookie base, mint cream filling, dark chocolate coating",
     "componentsEn": "Chocolate biscuit, mint cream and dark chocolate coating.",
-    "gallery": [
-      "/bakes/26.webp",
-      "/bakes/28.webp"
-    ],
+    "gallery": ["/bakes/26.webp", "/bakes/28.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -278,16 +237,14 @@
   {
     "id": "16",
     "kind": "class",
-    "name": "Sea Salt Fudge Brownie",
+    "name": "Classic Dark Chocolate Sea Salt Fudge Brownie",
     "category": "Bars & Brownies",
     "price": 75000,
-    "description": "Panggang brownie cokelat yang padat dengan lapisan atas renyah. Sedikit sea salt menyeimbangkan rasa cokelatnya.",
-    "descriptionEn": "Bake a dense dark chocolate brownie with a crisp top and a scattering of sea salt.",
+    "description": "Padat, fudge-like, deep chocolate, moist, dengan crunchy top crust.",
+    "descriptionEn": "Dense, fudge-like, deeply chocolatey and moist, with a crunchy top crust.",
     "components": "Fudge brownie berbahan dark chocolate dan sea salt, dengan bagian tengah padat dan lapisan atas renyah.",
     "componentsEn": "Dark chocolate fudge brownie with sea salt.",
-    "gallery": [
-      "/bakes/65.webp"
-    ],
+    "gallery": ["/bakes/65.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -295,16 +252,14 @@
   {
     "id": "17",
     "kind": "class",
-    "name": "Red Velvet Cheesecake Fudge Bars",
+    "name": "Red Velvet Cheesecake Marbled Fudge Bars",
     "category": "Bars & Brownies",
     "price": 125000,
-    "description": "Tarik adonan cheesecake di atas red velvet untuk membuat pola marmer. Dinginkan sebelum dipotong.",
-    "descriptionEn": "Swirl cheesecake through a red velvet base to create a marble pattern. Chill the bars before slicing.",
+    "description": "Padat dan fudgy, manis dan asam dari baked cheesecake. Disajikan dalam keadaan dingin.",
+    "descriptionEn": "Dense, fudgy bars with sweet and tangy baked cheesecake. Served chilled.",
     "components": "Adonan Red Velvet fudge base (tanpa perisa/ pasta red velvet), cheesecake topping, marbling method",
     "componentsEn": "Red velvet fudge base, baked cheesecake and marbling.",
-    "gallery": [
-      "/bakes/09.webp"
-    ],
+    "gallery": ["/bakes/09.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -312,18 +267,14 @@
   {
     "id": "18",
     "kind": "class",
-    "name": "Shiny Crust Brownies & Brittle",
+    "name": "Shiny Crusted Brownie: Chewy Matcha White Chocolate & Dark Chocolate Brownie + Crunchy Brownie Brittle",
     "category": "Bars & Brownies",
     "price": 125000,
-    "description": "Coba dua rasa brownie dengan permukaan mengilap. Lalu buat versi brittle yang patah saat digigit, semuanya tanpa mixer.",
-    "descriptionEn": "Bake glossy matcha and dark chocolate brownies by hand, then try a thin brittle that snaps.",
+    "description": "Gluten-free chewy brownie dengan shiny crust, padat dan lembap. Versi brittle crunchy dan kering. No-mixer recipe, tersedia takaran tepung terigu biasa.",
+    "descriptionEn": "Dense, moist gluten-free chewy brownies with a shiny crust, plus a crisp dry brittle version. No mixer needed; regular flour measurements are included.",
     "components": "Chewy brownie matcha–white chocolate dan dark chocolate, serta crunchy brownie brittle. Ada takaran untuk versi gluten-free dan tepung terigu biasa.",
     "componentsEn": "Matcha white chocolate, dark chocolate brownies and brownie brittle. Includes gluten-free measurements.",
-    "gallery": [
-      "/bakes/52.webp",
-      "/bakes/51.webp",
-      "/bakes/48.webp"
-    ],
+    "gallery": ["/bakes/52.webp", "/bakes/51.webp", "/bakes/48.webp"],
     "badge": "Best Seller",
     "facilities": [],
     "facilitiesEn": []
@@ -331,24 +282,17 @@
   {
     "id": "19",
     "kind": "class",
-    "name": "Roti Bloeder Poolish",
+    "name": "Classic Roti Bloeder (Poolish Method)",
     "category": "Breads",
     "price": 150000,
-    "description": "Mulai dari biang poolish sampai mengisi adonan yang lembek. Ikuti jadwal per jam untuk mengatur waktu fermentasi.",
-    "descriptionEn": "Start with a poolish and follow an hourly schedule for kneading, fermenting and filling a soft dough.",
+    "description": "Pelajari poolish starter, windowpane kneading, handling high hydration dough, dan cara mengisi adonan dengan filling basah dan kering.",
+    "descriptionEn": "Learn poolish starter, windowpane kneading, handling high-hydration dough, and adding wet and dry fillings.",
     "components": "Poolish starter, windowpane kneading, cara handling high hydration dough, filling keju susu, cara mengisi adonan dengan filling basah dan kering",
     "componentsEn": "Poolish, windowpane test, high hydration dough, cheese and milk filling, wet and dry fillings.",
-    "gallery": [
-      "/bakes/32.webp",
-      "/bakes/31.webp"
-    ],
-    "badge": "Best Seller",
-    "facilities": [
-      "Jadwal pembuatan per jam"
-    ],
-    "facilitiesEn": [
-      "Hourly baking schedule"
-    ]
+    "gallery": ["/bakes/32.webp", "/bakes/31.webp"],
+    "badge": null,
+    "facilities": ["Jadwal pembuatan per jam"],
+    "facilitiesEn": ["Hourly baking schedule"]
   },
   {
     "id": "20",
@@ -356,20 +300,14 @@
     "name": "Milk Bread 101",
     "category": "Breads",
     "price": 250000,
-    "description": "Pelajari cara mengecek adonan yang sudah kalis, lalu bentuk menjadi lima macam roti. Ada tabel untuk menyesuaikan ukuran loyang.",
-    "descriptionEn": "Learn the windowpane test, shape one dough five ways and scale each batch to fit your tin.",
+    "description": "Dasar-dasar pembuatan roti. Satu adonan yang dapat dibentuk menjadi berbagai jenis roti. Cocok untuk pemula.",
+    "descriptionEn": "Bread-making basics with one dough shaped into several types of bread. Suitable for beginners.",
     "components": "Adonan milk bread (windowpane kneading dengan mixer), rounding adonan, shaping dan pemanggangan untuk 5 macam roti (Roti manis, Kasur, Sisir, Bread bowl, Cinnamon Rolls) dan cream cheese frosting",
     "componentsEn": "Sweet buns, pull-apart bread, roti sisir, bread bowls and cinnamon rolls with cream cheese frosting.",
-    "gallery": [
-      "/bakes/66.webp"
-    ],
-    "badge": null,
-    "facilities": [
-      "Tabel berat adonan untuk berbagai ukuran loyang"
-    ],
-    "facilitiesEn": [
-      "Dough weight chart for different tin sizes"
-    ]
+    "gallery": ["/bakes/66.webp"],
+    "badge": "Best Seller",
+    "facilities": ["Tabel berat adonan untuk berbagai ukuran loyang"],
+    "facilitiesEn": ["Dough weight chart for different tin sizes"]
   },
   {
     "id": "21",
@@ -377,104 +315,11 @@
     "name": "Brioche Seaweed Floss Buns",
     "category": "Breads",
     "price": 150000,
-    "description": "Isi roti brioche dengan mayones susu, lalu tutup bagian atasnya dengan abon dan nori.",
-    "descriptionEn": "Fill buttery brioche buns with milky mayonnaise and finish with nori and floss.",
+    "description": "Soft dan buttery, kombinasi asin dan manis. Adonan brioche dapat digunakan untuk bentuk roti lain, dengan topping atau filling sesuai selera.",
+    "descriptionEn": "Soft, buttery buns with sweet and savoury flavours. Adapt the brioche dough into other shapes and change the toppings or fillings.",
     "components": "Express brioche dough, milky mayonnaise filling, nori floss topping",
     "componentsEn": "Express brioche dough, milky mayonnaise and nori floss.",
-    "gallery": [
-      "/bakes/27.webp",
-      "/bakes/36.webp"
-    ],
-    "badge": null,
-    "facilities": [],
-    "facilitiesEn": []
-  },
-  {
-    "id": "22",
-    "kind": "class",
-    "name": "Assorted Scones",
-    "category": "Pastries",
-    "price": 150000,
-    "description": "Aduk adonan dengan tangan supaya lapisannya tetap terlihat. Ada empat rasa dan pilihan adonan vegan.",
-    "descriptionEn": "Mix by hand for flaky layers and a tender middle. Try four flavours and a vegan option.",
-    "components": "Plain Scones, Earl Grey Scones + Vanilla Glaze, Triple Chocolate Sea Salt Scones, Bacon & Cheddar Scones",
-    "componentsEn": "Plain, Earl Grey with vanilla glaze, triple chocolate sea salt and bacon cheddar.",
-    "gallery": [
-      "/bakes/56.webp",
-      "/bakes/55.webp"
-    ],
-    "badge": null,
-    "facilities": [],
-    "facilitiesEn": []
-  },
-  {
-    "id": "23",
-    "kind": "class",
-    "name": "Crunchy Cream Puffs",
-    "category": "Pastries",
-    "price": 150000,
-    "description": "Letakkan keping adonan cookie di atas choux sebelum dipanggang. Isi kulit sus yang renyah dengan vla, cokelat, atau matcha.",
-    "descriptionEn": "Top each cream puff with a disc of cookie dough before baking. Fill the crisp shells with pastry cream, chocolate or matcha.",
-    "components": "Basic choux pastry, cookie topping, pastry cream/ vla (versatile), cream puff filling + variasi Deluxe Chocolate & Matcha",
-    "componentsEn": "Choux pastry, craquelin and three pastry cream fillings.",
-    "gallery": [
-      "/bakes/39.webp",
-      "/bakes/40.webp"
-    ],
-    "badge": null,
-    "facilities": [],
-    "facilitiesEn": []
-  },
-  {
-    "id": "24",
-    "kind": "class",
-    "name": "Portuguese Egg Tarts",
-    "category": "Pastries",
-    "price": 150000,
-    "description": "Buat kulit berlapis tanpa mixer, lalu isi dengan custard telur yang lembut.",
-    "descriptionEn": "Make rough puff pastry by hand, shape it into tart shells and fill them with silky egg custard.",
-    "components": "Rough puff pastry dough (versatile), egg custard filling",
-    "componentsEn": "Rough puff pastry and egg custard.",
-    "gallery": [
-      "/bakes/16.webp",
-      "/bakes/15.webp"
-    ],
-    "badge": null,
-    "facilities": [],
-    "facilitiesEn": []
-  },
-  {
-    "id": "25",
-    "kind": "class",
-    "name": "Red Velvet Cheesecake Pie",
-    "category": "Others",
-    "price": 200000,
-    "description": "Tuangkan cheesecake tanpa panggang ke dalam kulit pie red velvet. Taburan nougat memberi lapisan renyah di atasnya.",
-    "descriptionEn": "Fill a red velvet crust with no-bake cheesecake and scatter crunchy nougat on top.",
-    "components": "Red Velvet pie crust, no-bake cheesecake filling, nougat topping",
-    "componentsEn": "Red velvet pie crust, no-bake cheesecake and nougat.",
-    "gallery": [
-      "/bakes/59.webp",
-      "/bakes/02.webp"
-    ],
-    "badge": null,
-    "facilities": [],
-    "facilitiesEn": []
-  },
-  {
-    "id": "26",
-    "kind": "class",
-    "name": "Brown Butter Cookie Cake + Cookie Bars",
-    "category": "Others",
-    "price": 200000,
-    "description": "Buat cookie cake untuk ulang tahun dan hias dengan ganache kocok. Kelas ini juga mencakup cookie bars.",
-    "descriptionEn": "Decorate a birthday cookie cake with whipped dark chocolate ganache and bake a tray of cookie bars.",
-    "components": "Brown butter, brown butter cookie dough, whipped dark chocolate ganache (versatile), decoration cookie cake",
-    "componentsEn": "Brown butter dough, whipped ganache, cake decoration and cookie bars.",
-    "gallery": [
-      "/bakes/30.webp",
-      "/bakes/67.webp"
-    ],
+    "gallery": ["/bakes/27.webp", "/bakes/36.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -485,14 +330,56 @@
     "name": "Bagels",
     "category": "Breads",
     "price": 300000,
-    "description": "Mulai dengan hand mixer dan bagel polos ala New York, lalu coba enam variasi rasa, termasuk salted butter.",
-    "descriptionEn": "Start with a hand mixer and a plain New York bagel. Move on to six variations including salted butter.",
+    "description": "Beginner level, dibuat dengan hand mixer. Tanpa butter, susu, dan telur. Vegan-Friendly Recipe.",
+    "descriptionEn": "Beginner-level bagels made with a hand mixer. Without butter, milk or eggs. Vegan-friendly recipe.",
     "components": "Classic NY-Style Plain Bagel, Everything Bagel, Smoked Beef & Cheddar Bagel, Matcha Cranberry White Chocolate Bagel, Double Chocolate Bagel, Blueberry Cream Cheese Bagel, Salted Butter Bagel",
     "componentsEn": "Plain, everything, smoked beef cheddar, matcha cranberry white chocolate, double chocolate, blueberry cream cheese and salted butter.",
-    "gallery": [
-      "/bakes/13.webp",
-      "/bakes/12.webp"
-    ],
+    "gallery": ["/bakes/13.webp", "/bakes/12.webp"],
+    "badge": null,
+    "facilities": [],
+    "facilitiesEn": []
+  },
+  {
+    "id": "22",
+    "kind": "class",
+    "name": "Assorted Scones",
+    "category": "Pastries",
+    "price": 150000,
+    "description": "Buttery, flaky, moist & doughy centers, crunchy crust. No-mixer recipe, tersedia opsi vegan. Bisa dimodifikasi dengan rasa dan topping lain.",
+    "descriptionEn": "Buttery, flaky scones with moist doughy centres and a crunchy crust. No mixer needed; a vegan option is included. Adapt with other flavours or toppings.",
+    "components": "Plain Scones, Earl Grey Scones + Vanilla Glaze, Triple Chocolate Sea Salt Scones, Bacon & Cheddar Scones",
+    "componentsEn": "Plain, Earl Grey with vanilla glaze, triple chocolate sea salt and bacon cheddar.",
+    "gallery": ["/bakes/56.webp", "/bakes/55.webp"],
+    "badge": null,
+    "facilities": [],
+    "facilitiesEn": []
+  },
+  {
+    "id": "23",
+    "kind": "class",
+    "name": "Crunchy Cream Puffs",
+    "category": "Pastries",
+    "price": 150000,
+    "description": "Choux au Craquelin dengan cookie topping dan variasi cream puff filling. Lengkap dengan opsi Gluten-Free & Regular.",
+    "descriptionEn": "Choux au craquelin with a cookie topping and cream filling variations. Includes gluten-free and regular options.",
+    "components": "Basic choux pastry, cookie topping, pastry cream/ vla (versatile), cream puff filling + variasi Deluxe Chocolate & Matcha",
+    "componentsEn": "Choux pastry, craquelin and three pastry cream fillings.",
+    "gallery": ["/bakes/39.webp", "/bakes/40.webp"],
+    "badge": null,
+    "facilities": [],
+    "facilitiesEn": []
+  },
+  {
+    "id": "24",
+    "kind": "class",
+    "name": "Flaky Egg Tarts (Portuguese Egg Tart)",
+    "category": "Pastries",
+    "price": 150000,
+    "description": "Flaky, crispy, kulit berlapis-lapis dan renyah dengan filling egg custard lembut dan creamy. No-mixer recipe. Adonan puff pastry bisa digunakan untuk bentuk lain.",
+    "descriptionEn": "Flaky, crisp pastry layers with soft creamy egg custard. No mixer needed. Adapt the puff pastry into other shapes.",
+    "components": "Rough puff pastry dough (versatile), egg custard filling",
+    "componentsEn": "Rough puff pastry and egg custard.",
+    "gallery": ["/bakes/16.webp", "/bakes/15.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -503,14 +390,11 @@
     "name": "Classic Carrot Cake",
     "category": "Cakes & Desserts",
     "price": 125000,
-    "description": "Padukan cake wortel dengan frosting cream cheese dari brown butter. Taburkan almond crumble sebelum disajikan.",
-    "descriptionEn": "Finish carrot cake with brown butter cream cheese frosting and a layer of almond crumble.",
+    "description": "Classic Carrot Cake dengan almond crumble dan brown butter cream cheese frosting. Lengkap dengan opsi Gluten-Free & Regular.",
+    "descriptionEn": "Classic carrot cake with almond crumble and brown butter cream cheese frosting. Includes gluten-free and regular options.",
     "components": "Classic Carrot Cake, almond crumble topping, brown butter cream cheese frosting",
     "componentsEn": "Carrot cake, almond crumble and brown butter cream cheese frosting.",
-    "gallery": [
-      "/bakes/60.webp",
-      "/bakes/58.webp"
-    ],
+    "gallery": ["/bakes/60.webp", "/bakes/58.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -521,15 +405,12 @@
     "name": "Basque Cheesecake",
     "category": "Cakes & Desserts",
     "price": 125000,
-    "description": "Buat cheesecake tanpa tepung dan tanpa mixer. Mulai dari versi klasik dan Lotus Biscoff, lalu coba variasi rasa lain.",
-    "descriptionEn": "Make classic and Lotus Biscoff cheesecakes without flour or a mixer. Includes tips for four more flavours.",
-    "components": "Classic Basque Cheesecake, Lotus Biscoff Basque Cheesecake",
+    "description": "Naturally gluten-free, tidak menggunakan tepung. No-mixer recipe, dengan tips modifikasi matcha, cookies & cream, dark chocolate, dan ube.",
+    "descriptionEn": "Naturally gluten-free, flourless, no-mixer cheesecake. Includes tips for matcha, cookies & cream, dark chocolate, and ube variations.",
+    "components": "Classic Basque Cheesecake, Lotus Biscoff Basque Cheesecake. Tips modifikasi: Matcha Cheesecake, Cookies & Cream Cheesecake, Dark Chocolate Cheesecake, Ube Cheesecake.",
     "componentsEn": "Classic and Biscoff cheesecakes with tips for matcha, cookies and cream, dark chocolate and ube.",
-    "gallery": [
-      "/bakes/18.webp",
-      "/bakes/17.webp"
-    ],
-    "badge": null,
+    "gallery": ["/bakes/18.webp", "/bakes/17.webp"],
+    "badge": "Best Seller",
     "facilities": [],
     "facilitiesEn": []
   },
@@ -539,15 +420,11 @@
     "name": "Classic Tiramisu & Matchamisu",
     "category": "Cakes & Desserts",
     "price": 150000,
-    "description": "Panggang ladyfingers sendiri, siapkan krim mascarpone, lalu susun versi kopi dan matcha.",
-    "descriptionEn": "Bake your own ladyfingers, whip up mascarpone cream and layer both coffee and matcha versions.",
+    "description": "Ladyfingers from scratch dengan mascarpone cream filling. Lengkap dengan opsi Gluten-Free & Regular.",
+    "descriptionEn": "Ladyfingers from scratch with mascarpone cream filling. Includes gluten-free and regular options.",
     "components": "Ladyfingers from scratch, mascarpone cream filling, assembly",
     "componentsEn": "Homemade ladyfingers, mascarpone cream and assembly.",
-    "gallery": [
-      "/bakes/08.webp",
-      "/bakes/06.webp",
-      "/bakes/07.webp"
-    ],
+    "gallery": ["/bakes/08.webp", "/bakes/06.webp", "/bakes/07.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -555,17 +432,14 @@
   {
     "id": "31",
     "kind": "class",
-    "name": "Matilda Dark Chocolate Fudge Layer Cake",
+    "name": "Matilda-Inspired Dark Chocolate Fudge Layer Cake",
     "category": "Cakes & Desserts",
     "price": 175000,
-    "description": "Olesi butter cake cokelat dengan sirup kakao dan fudge, lalu susun hingga sebelas lapis.",
-    "descriptionEn": "Brush dark chocolate butter cake with cocoa syrup and spread on the fudge as you build eleven layers.",
+    "description": "Moist dark chocolate butter cake dengan dark chocolate fudge filling, dark cocoa syrup, dan penyusunan 11 lapis.",
+    "descriptionEn": "Moist dark chocolate butter cake, dark chocolate fudge filling, dark cocoa syrup, and eleven-layer assembly.",
     "components": "Moist Dark Chocolate Butter Cake, Dark Chocolate Fudge Filling, Dark Cocoa Syrup, 11 Layers Assembly",
     "componentsEn": "Dark chocolate butter cake, fudge filling, dark cocoa syrup and eleven-layer assembly.",
-    "gallery": [
-      "/bakes/34.webp",
-      "/bakes/35.webp"
-    ],
+    "gallery": ["/bakes/34.webp", "/bakes/35.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -576,15 +450,11 @@
     "name": "Whipped Caramel Dark Chocolate Layer Cake",
     "category": "Cakes & Desserts",
     "price": 175000,
-    "description": "Di kelas London Chocolate Cake ini, susun sepuluh lapis cake, salted caramel kocok, dan fudge. Tutup dengan ganache cokelat.",
-    "descriptionEn": "Build the London Chocolate Cake with ten layers of chocolate cake, whipped salted caramel and fudge. Finish with ganache.",
+    "description": "London Chocolate Cake: dark chocolate butter cake, whipped salted caramel, extra dark chocolate fudge, dan chocolate ganache cover dalam 10 lapis.",
+    "descriptionEn": "London Chocolate Cake: ten layers of dark chocolate butter cake, whipped salted caramel, extra dark chocolate fudge, and a chocolate ganache cover.",
     "components": "Moist Dark Chocolate Butter Cake, Whipped Salted Caramel, Extra Dark Chocolate Fudge Filling, Dark Cocoa Syrup, 10 Layers Assembly, Chocolate Ganache Cover",
     "componentsEn": "Chocolate butter cake, whipped salted caramel, extra dark fudge, cocoa syrup, assembly and ganache.",
-    "gallery": [
-      "/bakes/47.webp",
-      "/bakes/46.webp",
-      "/bakes/45.webp"
-    ],
+    "gallery": ["/bakes/47.webp", "/bakes/46.webp", "/bakes/45.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []
@@ -595,31 +465,56 @@
     "name": "Mint Chocolate Layer Cake",
     "category": "Cakes & Desserts",
     "price": 175000,
-    "description": "Buat sponge cokelat dengan metode chiffon. Susun dengan krim mint dan sirup cokelat, lalu hias dengan ganache.",
-    "descriptionEn": "Make chocolate sponge using the chiffon method. Layer it with mint cream and chocolate syrup, then decorate with ganache.",
+    "description": "Dark chocolate sponge cake metode chiffon, mint chocolate cream, chocolate ganache, chocolate syrup, serta assembly dan decoration.",
+    "descriptionEn": "Chiffon-method dark chocolate sponge, mint chocolate cream, chocolate ganache, chocolate syrup, assembly and decoration.",
     "components": "Sponge cokelat metode chiffon, krim mint, ganache, sirup cokelat, penyusunan dan dekorasi.",
     "componentsEn": "Chiffon-method chocolate sponge, mint cream, ganache, syrup and decoration.",
-    "gallery": [
-      "/bakes/38.webp",
-      "/bakes/37.webp"
-    ],
+    "gallery": ["/bakes/38.webp", "/bakes/37.webp"],
     "badge": "New",
+    "facilities": [],
+    "facilitiesEn": []
+  },
+  {
+    "id": "25",
+    "kind": "class",
+    "name": "Red Velvet Cheesecake Pie",
+    "category": "Others",
+    "price": 200000,
+    "description": "Sweet dan tangy, tanpa menggunakan perisa atau pasta red velvet.",
+    "descriptionEn": "Sweet and tangy, without red velvet flavouring or paste.",
+    "components": "Red Velvet pie crust, no-bake cheesecake filling, nougat topping",
+    "componentsEn": "Red velvet pie crust, no-bake cheesecake and nougat.",
+    "gallery": ["/bakes/59.webp", "/bakes/02.webp"],
+    "badge": null,
+    "facilities": [],
+    "facilitiesEn": []
+  },
+  {
+    "id": "26",
+    "kind": "class",
+    "name": "Brown Butter Chocolate Cookie Birthday Cake + Cookie Bars",
+    "category": "Others",
+    "price": 200000,
+    "description": "Bundling dua menu: Brown Butter Chocolate Cookie Birthday Cake dan Cookie Bars.",
+    "descriptionEn": "A two-menu bundle: Brown Butter Chocolate Cookie Birthday Cake and Cookie Bars.",
+    "components": "Brown butter, brown butter cookie dough, whipped dark chocolate ganache (versatile), decoration cookie cake",
+    "componentsEn": "Brown butter dough, whipped ganache, cake decoration and cookie bars.",
+    "gallery": ["/bakes/30.webp", "/bakes/67.webp"],
+    "badge": null,
     "facilities": [],
     "facilitiesEn": []
   },
   {
     "id": "34",
     "kind": "class",
-    "name": "Brown Butter Cookie Bars",
+    "name": "Brown Butter Cookie Bars (Cookie Bars only)",
     "category": "Others",
     "price": 125000,
-    "description": "Buat brown butter cookie dalam loyang, lalu potong menjadi bars. Pilihan ini hanya mencakup cookie bars.",
-    "descriptionEn": "Bake brown butter cookie dough in a tray and cut it into bars. This option covers the bars only.",
+    "description": "Pilihan Cookie Bars saja dari menu Brown Butter Chocolate Cookie Birthday Cake + Cookie Bars.",
+    "descriptionEn": "The Cookie Bars-only option from Brown Butter Chocolate Cookie Birthday Cake + Cookie Bars.",
     "components": "Brown butter chocolate cookie bars.",
     "componentsEn": "Brown butter chocolate cookie bars.",
-    "gallery": [
-      "/bakes/67.webp"
-    ],
+    "gallery": ["/bakes/67.webp"],
     "badge": null,
     "facilities": [],
     "facilitiesEn": []

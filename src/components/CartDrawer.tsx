@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, ShoppingBag, Trash2, X } from "lucide-react";
 import { formatPrice as price } from "@/lib/catalog";
 import { useCart } from "./CartContext";
@@ -92,7 +93,14 @@ export default function CartDrawer() {
               <ul className="cart-items">
                 {items.map((c) => (
                   <li key={c.id}>
-                    <div>
+                    <Image
+                      className="cart-photo"
+                      src={c.gallery[0]}
+                      alt=""
+                      width={68}
+                      height={76}
+                    />
+                    <div className="cart-item-copy">
                       <p>{c.name}</p>
                       <span>{price(c.price)}</span>
                     </div>
@@ -127,6 +135,11 @@ export default function CartDrawer() {
                     <dd>{price(total)}</dd>
                   </div>
                 </dl>
+                <p className="checkout-note">
+                  {en
+                    ? "Review your order in WhatsApp, then send the message. Payment is arranged with the admin."
+                    : "Rekap akan terbuka di WhatsApp. Kirim pesannya untuk melanjutkan pembayaran dengan admin."}
+                </p>
                 <button className="link" onClick={() => setOpen(false)}>
                   {en ? "Keep browsing" : "Lanjut pilih menu"}
                 </button>

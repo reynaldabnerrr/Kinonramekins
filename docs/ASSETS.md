@@ -1,6 +1,8 @@
 # Indeks foto katalog
 
-Nama sumber mengikuti file klien. Nomor mengacu pada WebP di `public/bakes`. Nomor membedakan beberapa file yang namanya sama. Gambar 05 menampilkan cookie dengan glaze meski nama sumber menyebut tiramisu. Periksa lagi bersama klien.
+Nama sumber mengikuti file klien. Nomor mengacu pada WebP di `public/bakes`. Nomor membedakan beberapa file yang namanya sama. Semua 68 nama sumber sudah dicocokkan dengan daftar folder Drive dan seluruh file lokal dipakai dalam galeri katalog. Tidak ada foto galeri yang hilang.
+
+Gambar 05 bernama sumber “Classic Tiramisu 3”, tetapi secara visual sama dengan foto Maple-Glazed Gingerbread Crinkle Cookie di halaman 7 Menu Book 8 Desember 2026. Pasangan ini sudah diverifikasi melalui PDF, bukan berdasarkan nama file. `signature.webp` adalah visual hero opsi A, dan `brand.png` adalah logo lokal. Aset lama di `public/images/products/` tidak dipakai oleh katalog terbaru.
 
 | WebP | Nama sumber | ID menu |
 | --- | --- | --- |

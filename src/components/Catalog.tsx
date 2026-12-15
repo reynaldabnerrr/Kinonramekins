@@ -36,6 +36,11 @@ export default function Catalog({
   return (
     <>
       <h1>{en ? "Classes & recipes" : "Kelas & resep"}</h1>
+      <p className="catalog-intro">
+        {en
+          ? "Find your next bake. Open a menu to see its recipe components, class materials and price."
+          : "Temukan menu yang ingin kamu buat. Buka detailnya untuk melihat komponen resep, fasilitas kelas, dan harga."}
+      </p>
       <div className="filters">
         <label>
           <Search size={19} />
@@ -86,17 +91,35 @@ export default function Catalog({
           </Link>
         ))}
       </nav>
+      <p className="catalog-count" role="status">
+        {visible.length} {en ? "options" : "pilihan menu"}
+        {selected ? " · " + selected.name : ""}
+      </p>
       <div className="cards">
         {visible.map((course) => (
           <CourseCard key={course.id} course={course} en={en} />
         ))}
       </div>
       {!visible.length && (
-        <p>
-          {en
-            ? "No matches. Try another word or category."
-            : "Belum ketemu. Coba kata lain atau ganti kategori."}
-        </p>
+        <div className="empty-results">
+          <h2>{en ? "No matches yet." : "Menu belum ketemu."}</h2>
+          <p>
+            {en
+              ? "No matches. Try another word or category."
+              : "Belum ketemu. Coba kata lain atau ganti kategori."}
+          </p>
+          <Link
+            className="link"
+            href="/menu"
+            onClick={() => {
+              setSearch("");
+              setKind("");
+              setSort("");
+            }}
+          >
+            {en ? "Show all menus" : "Tampilkan semua menu"}
+          </Link>
+        </div>
       )}
     </>
   );
