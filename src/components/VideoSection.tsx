@@ -44,7 +44,7 @@ function VideoCard({
   }, [item.slug]);
 
   return (
-    <article className="video-card">
+    <article className="video-card" data-reveal-item="">
       <div className="video-frame">
         <video
           ref={player}
@@ -88,7 +88,11 @@ function VideoCard({
 
 export default function VideoSection({ en }: { en: boolean }) {
   return (
-    <section className="shell video-section" aria-labelledby="video-title">
+    <section
+      className="shell video-section"
+      aria-labelledby="video-title"
+      data-reveal=""
+    >
       <div className="section-heading">
         <h2 id="video-title">{en ? "Menu videos" : "Video menu"}</h2>
       </div>

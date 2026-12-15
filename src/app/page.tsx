@@ -3,7 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
 import Spotlight from "@/components/Spotlight";
 import CourseCard from "@/components/CourseCard";
-import { ChristmasScene } from "@/components/ChristmasDecor";
+import {
+  ChristmasBackdrop,
+  ChristmasScene,
+  ChristmasSnowfall,
+} from "@/components/ChristmasDecor";
 import VideoSection from "@/components/VideoSection";
 import ReviewsSection from "@/components/ReviewsSection";
 
@@ -33,7 +37,9 @@ export default async function Home() {
       <Spotlight heroes={heroes} en={en} />
       {christmasCourses.length > 0 && (
         <section className="christmas-section" aria-labelledby="christmas-title">
-          <div className="shell christmas-grid">
+          <ChristmasBackdrop />
+          <ChristmasSnowfall />
+          <div className="shell christmas-grid" data-reveal="">
             <div className="christmas-intro">
               <p className="christmas-eyebrow">
                 Special Event · Christmas Flavors
@@ -59,7 +65,7 @@ export default async function Home() {
       {sections
         .filter((section) => section.courses.length)
         .map((section) => (
-          <section className="shell picks" key={section.title}>
+          <section className="shell picks" key={section.title} data-reveal="">
             <div className="section-heading">
               <h2>{section.title}</h2>
               <Link className="link" href="/menu">

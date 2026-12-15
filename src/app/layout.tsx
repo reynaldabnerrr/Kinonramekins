@@ -9,6 +9,7 @@ import CatalogHeader from "@/components/CatalogHeader";
 import LanguagePrompt from "@/components/LanguagePrompt";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
+import ScrollReveal from "@/components/ScrollReveal";
 import { getSite } from "@/lib/site";
 export const viewport: Viewport = { themeColor: "#fff9ee" };
 export const metadata: Metadata = {
@@ -57,6 +58,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>
+        <ScrollReveal />
         <GoogleAnalytics />
       </body>
     </html>
