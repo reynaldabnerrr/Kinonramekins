@@ -18,7 +18,7 @@ async function readContent(): Promise<Content> {
     projectId,
     dataset: process.env.SANITY_STUDIO_DATASET || "production",
     apiVersion: "2025-02-19",
-    useCdn: false,
+    useCdn: true,
     perspective: "published",
     token: process.env.SANITY_READ_TOKEN,
   });
