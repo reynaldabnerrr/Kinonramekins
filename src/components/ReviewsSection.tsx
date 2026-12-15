@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { reviews } from "@/data/media";
+import { LoadOrderProvider, OrderedImage } from "./LoadOrder";
+import Reveal from "./Reveal";
 
 const DEFAULT_COLUMNS: [number, number][] = [
   [0, 2],
@@ -31,40 +33,43 @@ export default function ReviewsSection({
 
   return (
     <section className="reviews-section" aria-labelledby="reviews-title">
-      <div className="shell" data-reveal="">
+      <Reveal className="shell">
         <div className="section-heading reviews-heading">
           <h2 id="reviews-title">
             {en ? "What people said" : "Kata mereka"}
           </h2>
         </div>
-        <div className="review-collage">
-          {columns.map((pair, colIndex) => (
-            <div key={colIndex} className="review-col">
-              {pair.map((index) => {
-                const entry = reviews[index];
-                return (
-                  <button
-                    key={entry.src}
-                    type="button"
-                    className="review-shot"
-                    onClick={() => setSelected(index)}
-                    aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${entry.number}`}
-                  >
-                    <Image
-                      src={entry.src}
-                      alt={entry.text}
-                      lang="id"
-                      width={entry.width}
-                      height={entry.height}
-                      sizes="(max-width: 720px) 46vw, (max-width: 1020px) 31vw, 250px"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </div>
+        <LoadOrderProvider>
+          <div className="review-collage">
+            {columns.map((pair, colIndex) => (
+              <div key={colIndex} className="review-col">
+                {pair.map((index, rowIndex) => {
+                  const entry = reviews[index];
+                  return (
+                    <button
+                      key={entry.src}
+                      type="button"
+                      className="review-shot"
+                      onClick={() => setSelected(index)}
+                      aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${entry.number}`}
+                    >
+                      <OrderedImage
+                        order={colIndex * 2 + rowIndex}
+                        src={entry.src}
+                        alt={entry.text}
+                        lang="id"
+                        width={entry.width}
+                        height={entry.height}
+                        sizes="(max-width: 720px) 46vw, (max-width: 1020px) 31vw, 250px"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </LoadOrderProvider>
+      </Reveal>
       <dialog
         ref={dialog}
         className="review-dialog"

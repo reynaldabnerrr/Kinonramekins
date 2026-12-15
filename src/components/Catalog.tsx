@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import type { Site } from "@/lib/site";
 import type { Course } from "@/types";
 import CourseCard from "./CourseCard";
+import { LoadOrderProvider } from "./LoadOrder";
 import Select from "./Select";
 export default function Catalog({
   en,
@@ -240,11 +241,21 @@ export default function Catalog({
           </Link>
         )}
       </div>
-      <div className="cards">
-        {paginated.map((course) => (
-          <CourseCard key={course.id} course={course} en={en} />
-        ))}
-      </div>
+      <LoadOrderProvider
+        key={`${selected?.slug ?? "all"}-${kind}-${validTag}-${sort}-${search}-${page}`}
+      >
+        <div className="cards">
+          {paginated.map((course, index) => (
+            <CourseCard
+              key={course.id}
+              course={course}
+              en={en}
+              order={index}
+              eager={index < 4}
+            />
+          ))}
+        </div>
+      </LoadOrderProvider>
       {pages > 1 && (
         <nav
           className="pagination"

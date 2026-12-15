@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { videos } from "@/data/media";
+import Reveal from "./Reveal";
 
 function VideoCard({
   item,
@@ -88,10 +89,10 @@ function VideoCard({
 
 export default function VideoSection({ en }: { en: boolean }) {
   return (
-    <section
+    <Reveal
+      as="section"
       className="shell video-section"
       aria-labelledby="video-title"
-      data-reveal=""
     >
       <div className="section-heading">
         <div>
@@ -115,6 +116,6 @@ export default function VideoSection({ en }: { en: boolean }) {
           <VideoCard key={item.slug} item={item} en={en} />
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }

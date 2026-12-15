@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/catalog";
 import type { BundleDeal } from "@/types";
 import BundleAddButton from "./BundleAddButton";
+import { LoadOrderProvider, OrderedImage } from "./LoadOrder";
+import Reveal from "./Reveal";
 
 export default function BundleSection({
   bundles,
@@ -14,10 +15,10 @@ export default function BundleSection({
   if (!bundles.length) return null;
 
   return (
-    <section
+    <Reveal
+      as="section"
       className="shell bundle-section"
       aria-labelledby="bundle-title"
-      data-reveal=""
     >
       <div className="section-heading">
         <h2 id="bundle-title">{en ? "Bundle Package" : "Paket Bundling"}</h2>
@@ -27,29 +28,32 @@ export default function BundleSection({
           const pair = [bundle.first, bundle.second];
           return (
             <article className="bundle-row" key={bundle.label}>
-              <div className="bundle-pair">
-                {pair.map((course) => (
-                  <Link
-                    key={course.id}
-                    href={"/menu/" + course.id}
-                    className="bundle-card"
-                  >
-                    <div className="photo">
-                      <Image
-                        fill
-                        src={course.gallery[0]}
-                        alt={course.name}
-                        sizes="(max-width: 720px) 44vw, 24vw"
-                      />
-                    </div>
-                    <small>{course.category}</small>
-                    <h3>{course.name}</h3>
-                    <span className="bundle-single-price">
-                      {formatPrice(course.price)}
-                    </span>
-                  </Link>
-                ))}
-              </div>
+              <LoadOrderProvider>
+                <div className="bundle-pair">
+                  {pair.map((course, index) => (
+                    <Link
+                      key={course.id}
+                      href={"/menu/" + course.id}
+                      className="bundle-card"
+                    >
+                      <div className="photo">
+                        <OrderedImage
+                          order={index}
+                          fill
+                          src={course.gallery[0]}
+                          alt={course.name}
+                          sizes="(max-width: 720px) 44vw, 24vw"
+                        />
+                      </div>
+                      <small>{course.category}</small>
+                      <h3>{course.name}</h3>
+                      <span className="bundle-single-price">
+                        {formatPrice(course.price)}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </LoadOrderProvider>
               <div className="bundle-summary">
                 <h3>{bundle.label}</h3>
                 <p className="bundle-desc">
@@ -72,6 +76,6 @@ export default function BundleSection({
           );
         })}
       </div>
-    </section>
+    </Reveal>
   );
 }

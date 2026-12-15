@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Course } from "@/types";
 import CatalogAddButton from "./CatalogAddButton";
+import { OrderedImage } from "./LoadOrder";
 import { formatPrice } from "@/lib/catalog";
 
 function BestSellerStamp() {
@@ -172,9 +172,13 @@ function ChristmasStamp() {
 export default function CourseCard({
   course,
   en,
+  order = 0,
+  eager = false,
 }: {
   course: Course;
   en: boolean;
+  order?: number;
+  eager?: boolean;
 }) {
   const badge = course.badge?.trim().toLowerCase();
   const isBestSeller = badge === "best seller";
@@ -188,10 +192,12 @@ export default function CourseCard({
     >
       <Link href={"/menu/" + course.id}>
         <div className="photo">
-          <Image
+          <OrderedImage
+            order={order}
             fill
             alt=""
             src={course.gallery[0]}
+            loading={eager ? "eager" : undefined}
             sizes="(max-width: 720px) 46vw, 24vw"
           />
           {isBestSeller ? (

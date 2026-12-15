@@ -147,20 +147,7 @@ summary {
   font-weight: 700;
 }
 .tools {
-  gap: clamp(10px, 1.4vw, 18px);
-}
-.header-search {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  color: var(--foreground);
-  transition: background 0.18s;
-}
-.header-search:hover {
-  background: var(--hover);
+  gap: clamp(12px, 1.8vw, 26px);
 }
 .language,
 .cart-toggle {
@@ -2521,6 +2508,42 @@ html {
 }
 .skeleton {
   display: block;
+}
+.seq-img {
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.seq-img[data-ready="true"] {
+  opacity: 1;
+}
+.photo:has(.seq-img[data-ready="true"]),
+.bundle-photo-card:has(.seq-img[data-ready="true"]) {
+  animation: none;
+  background-image: none;
+}
+.skeleton-card:nth-child(2) .skeleton,
+.video-card:nth-child(2) .skeleton,
+.sk-faq-row:nth-child(2) .skeleton {
+  animation-delay: 80ms;
+}
+.skeleton-card:nth-child(3) .skeleton,
+.video-card:nth-child(3) .skeleton,
+.sk-faq-row:nth-child(3) .skeleton {
+  animation-delay: 160ms;
+}
+.skeleton-card:nth-child(4) .skeleton,
+.video-card:nth-child(4) .skeleton,
+.sk-faq-row:nth-child(4) .skeleton {
+  animation-delay: 240ms;
+}
+.skeleton-card:nth-child(5) .skeleton,
+.video-card:nth-child(5) .skeleton,
+.sk-faq-row:nth-child(5) .skeleton {
+  animation-delay: 320ms;
+}
+.skeleton-card:nth-child(n + 6) .skeleton,
+.sk-faq-row:nth-child(n + 6) .skeleton {
+  animation-delay: 400ms;
 }
 .skeleton-card > div:first-child {
   display: block;

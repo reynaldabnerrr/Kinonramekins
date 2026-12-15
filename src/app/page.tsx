@@ -11,6 +11,8 @@ import {
 import VideoSection from "@/components/VideoSection";
 import BundleSection from "@/components/BundleSection";
 import ReviewsSection from "@/components/ReviewsSection";
+import { LoadOrderProvider } from "@/components/LoadOrder";
+import Reveal from "@/components/Reveal";
 
 const TALL_REVIEWS = [0, 4, 11, 12, 13, 15, 7, 8];
 const SHORT_REVIEWS = [5, 1, 14, 6, 10, 3, 9, 2];
@@ -60,7 +62,7 @@ export default async function Home() {
         <section className="christmas-section" aria-labelledby="christmas-title">
           <ChristmasBackdrop />
           <ChristmasSnowfall />
-          <div className="shell christmas-grid" data-reveal="">
+          <Reveal className="shell christmas-grid">
             <div className="christmas-intro">
               <p className="christmas-eyebrow">
                 Special Event · Christmas Flavors
@@ -74,12 +76,20 @@ export default async function Home() {
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <div className="christmas-cards">
-              {christmasCourses.map((course) => (
-                <CourseCard course={course} en={en} key={course.id} />
-              ))}
-            </div>
-          </div>
+            <LoadOrderProvider>
+              <div className="christmas-cards">
+                {christmasCourses.map((course, index) => (
+                  <CourseCard
+                    course={course}
+                    en={en}
+                    key={course.id}
+                    order={index}
+                    eager
+                  />
+                ))}
+              </div>
+            </LoadOrderProvider>
+          </Reveal>
         </section>
       )}
       <VideoSection en={en} />
@@ -87,7 +97,7 @@ export default async function Home() {
       {sections
         .filter((section) => section.courses.length)
         .map((section) => (
-          <section className="shell picks" key={section.title} data-reveal="">
+          <Reveal as="section" className="shell picks" key={section.title}>
             <div className="section-heading">
               <h2>{section.title}</h2>
               <Link className="link" href="/menu">
@@ -95,21 +105,28 @@ export default async function Home() {
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <div
-              className={
-                section.badge === "Best Seller" ? "cards course-rail" : "cards"
-              }
-              tabIndex={section.badge === "Best Seller" ? 0 : undefined}
-              role={section.badge === "Best Seller" ? "region" : undefined}
-              aria-label={
-                section.badge === "Best Seller" ? section.title : undefined
-              }
-            >
-              {section.courses.map((course) => (
-                <CourseCard course={course} en={en} key={course.id} />
-              ))}
-            </div>
-          </section>
+            <LoadOrderProvider>
+              <div
+                className={
+                  section.badge === "Best Seller" ? "cards course-rail" : "cards"
+                }
+                tabIndex={section.badge === "Best Seller" ? 0 : undefined}
+                role={section.badge === "Best Seller" ? "region" : undefined}
+                aria-label={
+                  section.badge === "Best Seller" ? section.title : undefined
+                }
+              >
+                {section.courses.map((course, index) => (
+                  <CourseCard
+                    course={course}
+                    en={en}
+                    key={course.id}
+                    order={index}
+                  />
+                ))}
+              </div>
+            </LoadOrderProvider>
+          </Reveal>
         ))}
       <ReviewsSection en={en} columns={pickRandomReviewColumns()} />
     </main>

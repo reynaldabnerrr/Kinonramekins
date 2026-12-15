@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Globe, Menu, Search, X } from "lucide-react";
+import { Globe, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import CartDrawer from "./CartDrawer";
@@ -11,10 +11,9 @@ export default function CatalogHeader({ en }: { en: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const links = [
-    ["/menu?kategori=best-seller", en ? "Best Sellers" : "Best Seller"],
-    ["/menu?kategori=christmas", en ? "Christmas" : "Edisi Natal"],
-    ["/#bundle-title", en ? "Bundles" : "Paket Bundling"],
-    ["/cara-pendaftaran#faq-title", en ? "FAQ" : "Tanya Jawab"],
+    ["/", en ? "Home" : "Beranda"],
+    ["/menu", "Menu"],
+    ["/cara-pendaftaran", "FAQ"],
   ];
   return (
     <header className="top">
@@ -37,17 +36,20 @@ export default function CatalogHeader({ en }: { en: boolean }) {
         <nav
           id="navigation"
           className={open ? "visible" : ""}
-          aria-label={en ? "Quick navigation" : "Navigasi utama"}
+          aria-label={en ? "Main navigation" : "Navigasi utama"}
         >
           {links.map(([url, label]) => (
             <Link
               href={url}
               key={url}
               aria-current={
-                url === "/cara-pendaftaran#faq-title" &&
-                pathname === "/cara-pendaftaran"
-                  ? "page"
-                  : undefined
+                url === "/"
+                  ? pathname === "/"
+                    ? "page"
+                    : undefined
+                  : pathname === url || pathname.startsWith(url + "/")
+                    ? "page"
+                    : undefined
               }
               onClick={() => setOpen(false)}
             >
@@ -56,15 +58,6 @@ export default function CatalogHeader({ en }: { en: boolean }) {
           ))}
         </nav>
         <div className="tools">
-          <Link
-            href="/menu"
-            className="header-search"
-            aria-label={en ? "Search menu" : "Cari menu"}
-            title={en ? "Search menu" : "Cari menu"}
-            onClick={() => setOpen(false)}
-          >
-            <Search size={17} aria-hidden="true" />
-          </Link>
           <Select
             label={en ? "Language" : "Bahasa"}
             value={en ? "en" : "id"}
