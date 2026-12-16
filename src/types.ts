@@ -17,6 +17,20 @@ export interface CourseTag {
   label: string;
 }
 
+export interface SeoMetadata {
+  title?: string | null;
+  description?: string | null;
+  image?: string | null;
+  noIndex?: boolean | null;
+}
+
+export interface Category {
+  name: string;
+  slug: string;
+  updatedAt?: string;
+  seo?: SeoMetadata | null;
+}
+
 export interface Course {
   id: string;
   category: string;
@@ -27,9 +41,23 @@ export interface Course {
   components: string;
   facilities: string[];
   gallery: string[];
+  galleryAlts?: (string | null)[];
   badge: string | null;
   tags?: CourseTag[];
   preview?: { src: string; poster?: string };
+  bundleWith?: { courseId: string; bundlePrice: number; label?: string };
+  seo?: SeoMetadata | null;
+  updatedAt?: string;
+}
+
+export interface CartCourse {
+  id: string;
+  category: string;
+  name: string;
+  price: number;
+  kind: string;
+  gallery: string[];
+  badge: string | null;
   bundleWith?: { courseId: string; bundlePrice: number; label?: string };
 }
 

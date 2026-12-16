@@ -12,6 +12,7 @@ export default function TrackedCourseLink({
   index,
   className,
   ariaLabel,
+  onClick,
   children,
 }: {
   course: TrackableCourse;
@@ -21,6 +22,7 @@ export default function TrackedCourseLink({
   index?: number;
   className?: string;
   ariaLabel?: string;
+  onClick?: () => void;
   children: ReactNode;
 }) {
   return (
@@ -28,7 +30,10 @@ export default function TrackedCourseLink({
       href={href ?? `/menu/${course.id}`}
       className={className}
       aria-label={ariaLabel}
-      onClick={() => trackSelectItem({ course, listId, listName, index })}
+      onClick={() => {
+        trackSelectItem({ course, listId, listName, index });
+        onClick?.();
+      }}
     >
       {children}
     </Link>

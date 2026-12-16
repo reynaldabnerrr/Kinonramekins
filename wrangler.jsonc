@@ -1,31 +1,35 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
-	"name": "kinonramekins",
-"vars": {
-    "SANITY_STUDIO_PROJECT_ID": "2oz5bxaq",
-    "SANITY_STUDIO_DATASET": "production"
-},
-	"compatibility_date": "2026-12-14",
-	"compatibility_flags": [
-		"nodejs_compat",
-		"global_fetch_strictly_public"
-	],
-	"assets": {
-		"directory": ".open-next/assets",
-		"binding": "ASSETS"
-	},
-	"services": [
-		{
-			// Self-reference service binding, the service name must match the worker name
-			// see https://opennext.js.org/cloudflare/caching
-			"binding": "WORKER_SELF_REFERENCE",
-			"service": "kinonramekins"
-		}
-	],
-	"images": {
-		// Enable image optimization
-		// see https://opennext.js.org/cloudflare/howtos/image
-		"binding": "IMAGES"
-	}
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "main": ".open-next/worker.js",
+    "name": "kinonramekins",
+    "vars": {
+        "SANITY_STUDIO_PROJECT_ID": "2oz5bxaq",
+        "SANITY_STUDIO_DATASET": "production"
+    },
+    "compatibility_date": "2026-12-14",
+    "compatibility_flags": [
+        "nodejs_compat",
+        "global_fetch_strictly_public"
+    ],
+    "assets": {
+        "directory": ".open-next/assets",
+        "binding": "ASSETS"
+    },
+    "services": [
+        {
+            "binding": "WORKER_SELF_REFERENCE",
+            "service": "kinonramekins"
+        }
+    ],
+    "images": {
+        "binding": "IMAGES"
+    },
+    "d1_databases": [
+        {
+            "binding": "ANALYTICS_DB",
+            "database_name": "kinonramekins-analytics",
+            "database_id": "e4ec04c1-ce52-4088-84ae-b54991e87dec",
+            "migrations_dir": "migrations"
+        }
+    ]
 }

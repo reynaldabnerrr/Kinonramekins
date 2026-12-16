@@ -1,4 +1,5 @@
 import type { AppliedBundle } from "@/lib/bundle";
+import { trackFirstPartyEvent, trackFirstPartyEvents } from "@/lib/analytics/client";
 import type { Course } from "@/types";
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -113,6 +114,11 @@ export function toGAItem(
 }
 
 export function trackViewItem(course: TrackableCourse) {
+  trackFirstPartyEvent({
+    eventName: "view_item",
+    productId: course.id,
+    categoryId: course.category,
+  });
   event("view_item", {
     currency: "IDR",
     value: course.price,
@@ -132,6 +138,14 @@ export function trackViewItemList({
   startIndex?: number;
 }) {
   if (!courses.length) return;
+  trackFirstPartyEvent({
+    eventName: "view_item_list",
+    meta: {
+      listId,
+      listName,
+      itemCount: courses.length,
+    },
+  });
   event("view_item_list", {
     item_list_id: listId,
     item_list_name: listName,
@@ -156,6 +170,16 @@ export function trackSelectItem({
   listName?: string;
   index?: number;
 }) {
+  trackFirstPartyEvent({
+    eventName: "select_item",
+    productId: course.id,
+    categoryId: course.category,
+    preferBeacon: true,
+    meta: {
+      ...(listId ? { listId } : {}),
+      ...(typeof index === "number" ? { index } : {}),
+    },
+  });
   const params: Record<string, unknown> = {
     items: [toGAItem(course, { index, listId, listName })],
   };
@@ -166,6 +190,14 @@ export function trackSelectItem({
 
 export function trackAddToCart(courses: TrackableCourse[], value: number) {
   if (!courses.length) return;
+  trackFirstPartyEvents(
+    courses.map((course) => ({
+      eventName: "add_to_cart",
+      productId: course.id,
+      categoryId: course.category,
+      quantity: 1,
+    })),
+  );
   event("add_to_cart", {
     currency: "IDR",
     value,
@@ -174,6 +206,12 @@ export function trackAddToCart(courses: TrackableCourse[], value: number) {
 }
 
 export function trackRemoveFromCart(course: TrackableCourse) {
+  trackFirstPartyEvent({
+    eventName: "remove_from_cart",
+    productId: course.id,
+    categoryId: course.category,
+    quantity: 1,
+  });
   event("remove_from_cart", {
     currency: "IDR",
     value: course.price,
@@ -182,6 +220,10 @@ export function trackRemoveFromCart(course: TrackableCourse) {
 }
 
 export function trackViewCart(courses: TrackableCourse[], value: number) {
+  trackFirstPartyEvent({
+    eventName: "view_cart",
+    quantity: courses.length,
+  });
   event("view_cart", {
     currency: "IDR",
     value,
@@ -193,7 +235,23 @@ export function trackBeginCheckout(
   courses: TrackableCourse[],
   value: number,
   bundles: AppliedBundle[],
+  options?: { beacon?: boolean },
 ) {
+  trackFirstPartyEvent({
+    eventName: "begin_checkout",
+    productId: courses.length === 1 ? courses[0].id : null,
+    categoryId: courses.length === 1 ? courses[0].category : null,
+    bundleId: bundles.length ? bundles.map((b) => b.label).join(", ") : null,
+    quantity: courses.length,
+    placement: "cart_checkout",
+    preferBeacon: Boolean(options?.beacon),
+    meta: {
+      items: courses.slice(0, 10).map((c) => ({
+        id: c.id,
+        category: c.category,
+      })),
+    },
+  });
   const params: Record<string, unknown> = {
     currency: "IDR",
     value,
@@ -201,6 +259,9 @@ export function trackBeginCheckout(
   };
   if (bundles.length > 0) {
     params.coupon = bundles.map((bundle) => bundle.label).join(", ");
+  }
+  if (options?.beacon) {
+    params.transport_type = "beacon";
   }
   event("begin_checkout", params);
 }
@@ -211,13 +272,34 @@ export function trackWhatsAppClick({
   currency,
   itemCount,
   hasBundle,
+  courses,
+  beacon,
 }: {
   placement: WhatsAppPlacement;
   value?: number;
   currency?: string;
   itemCount?: number;
   hasBundle?: boolean;
+  courses?: TrackableCourse[];
+  beacon?: boolean;
 }) {
+  trackFirstPartyEvent({
+    eventName: "whatsapp_click",
+    productId: courses?.length === 1 ? courses[0].id : null,
+    categoryId: courses?.length === 1 ? courses[0].category : null,
+    quantity: typeof itemCount === "number" ? itemCount : 1,
+    placement,
+    preferBeacon: Boolean(beacon),
+    meta: courses?.length
+      ? {
+          hasBundle: Boolean(hasBundle),
+          items: courses.slice(0, 10).map((c) => ({
+            id: c.id,
+            category: c.category,
+          })),
+        }
+      : undefined,
+  });
   const params: Record<string, unknown> = {
     placement,
     cta_placement: placement,
@@ -229,6 +311,12 @@ export function trackWhatsAppClick({
   if (currency) params.currency = currency;
   if (typeof itemCount === "number") params.item_count = itemCount;
   if (typeof hasBundle === "boolean") params.has_bundle = hasBundle;
+  if (courses?.length) {
+    params.items = courses.map((course, idx) =>
+      toGAItem(course, { index: idx + 1 }),
+    );
+  }
+  if (beacon) params.transport_type = "beacon";
   event("whatsapp_click", params);
 }
 
@@ -245,6 +333,16 @@ export function trackBundleClick({
   placement: BundlePlacement;
   action: "add_bundle" | "complete_bundle" | "view_cart";
 }) {
+  trackFirstPartyEvent({
+    eventName: "bundle_click",
+    bundleId: bundleName,
+    productId: courses.length === 1 ? courses[0].id : null,
+    placement,
+    meta: {
+      action,
+      courseIds: courses.map((c) => c.id),
+    },
+  });
   event("bundle_click", {
     bundle_name: bundleName,
     placement,
@@ -268,6 +366,12 @@ export function trackCategoryView({
   categoryType: "category" | "collection";
   itemCount: number;
 }) {
+  trackFirstPartyEvent({
+    eventName: "category_view",
+    categoryId,
+    quantity: itemCount,
+    meta: { categoryName, categoryType },
+  });
   event("category_view", {
     category_id: categoryId,
     category_name: categoryName,
@@ -290,6 +394,16 @@ export function trackLanguageChange(
   },
   options?: { persistAcrossReload?: boolean },
 ) {
+  trackFirstPartyEvent({
+    eventName: "language_change",
+    preferBeacon: Boolean(options?.persistAcrossReload),
+    meta: {
+      previousLanguage,
+      newLanguage,
+      source,
+      changed,
+    },
+  });
   const params = {
     previous_language: previousLanguage,
     new_language: newLanguage,

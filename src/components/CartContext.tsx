@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { getAppliedBundles } from "@/lib/bundle";
-import type { Course } from "@/types";
+import type { CartCourse, Course } from "@/types";
 import { trackAddToCart, trackRemoveFromCart } from "@/lib/gtag";
 
 const key = "kinon-cart-v1";
@@ -27,7 +27,7 @@ function subscribe(fn: () => void) {
     window.removeEventListener("cart-change", fn);
   };
 }
-function save(items: Course[]) {
+function save(items: CartCourse[]) {
   const data = JSON.stringify(items.map((c) => c.id));
   try {
     localStorage.setItem(key, data);
@@ -45,16 +45,16 @@ function read(data: string): string[] {
     return [];
   }
 }
-function useCartState(courses: Course[], en: boolean, whatsapp: string) {
+function useCartState(courses: CartCourse[], en: boolean, whatsapp: string) {
   const saved = useSyncExternalStore(subscribe, snapshot, () => "[]");
   const items = read(saved).flatMap(
     (id) => courses.find((c) => c.id === id) ?? [],
   );
   const subtotal = items.reduce((a, c) => a + c.price, 0);
-  const bundles = getAppliedBundles(items);
+  const bundles = getAppliedBundles(items as Course[]);
   const discount = bundles.reduce((a, b) => a + b.saving, 0);
   const [open, setOpen] = useState(false);
-  function add(course: Course) {
+  function add(course: CartCourse) {
     if (!items.some((i) => i.id === course.id)) {
       save([...items, course]);
       trackAddToCart([course], course.price);
@@ -68,7 +68,7 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
     }
     setOpen(true);
   }
-  function addBundle(first: Course, second: Course) {
+  function addBundle(first: CartCourse, second: CartCourse) {
     const missing = [first, second].filter(
       (course) => !items.some((i) => i.id === course.id),
     );
@@ -91,7 +91,7 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
     save(items.filter((c) => c.id !== id));
     if (removed) trackRemoveFromCart(removed);
   }
-  function upgradeBundle(fromId: string, bundleCourse: Course) {
+  function upgradeBundle(fromId: string, bundleCourse: CartCourse) {
     const withoutSingle = items.filter((c) => c.id !== fromId);
     const alreadyInCart = withoutSingle.some((c) => c.id === bundleCourse.id);
     if (!alreadyInCart || withoutSingle.length !== items.length) {
@@ -134,7 +134,7 @@ export function CartProvider({
   whatsapp,
 }: {
   children: ReactNode;
-  courses: Course[];
+  courses: CartCourse[];
   en: boolean;
   whatsapp: string;
 }) {

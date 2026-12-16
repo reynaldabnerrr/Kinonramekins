@@ -29,6 +29,21 @@ export const query = `{
  }
 }`;
 
+export const seoQuery = `{
+ "categories":*[_type=="category"&&defined(slug.current)]{
+   slug,"updatedAt":_updatedAt,
+   "seo":seo{title,description,noIndex,"image":image.asset->url}
+ },
+ "courses":*[_type=="course"&&defined(slug.current)]{
+   "id":slug.current,"galleryAlts":gallery[].alt,"updatedAt":_updatedAt,
+   "seo":seo{title,description,noIndex,"image":image.asset->url}
+ },
+ "storefront":*[_id=="storefront"][0]{
+   "updatedAt":_updatedAt,
+   "seo":seo{title,description,noIndex,"image":image.asset->url}
+ }
+}`;
+
 export const previewQuery = `
   *[_type == "course" && defined(slug.current) && defined(previewVideo.asset->url)
     && previewVideo.asset->mimeType == "video/mp4" && previewVideo.asset->size <= ${previewMaxBytes}]{

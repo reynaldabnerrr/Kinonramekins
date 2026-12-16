@@ -13,7 +13,7 @@ function useVideoFrame(src?: string) {
     if (!src) return;
     const video = document.createElement("video");
     video.crossOrigin = "anonymous";
-    video.preload = "auto";
+    video.preload = "metadata";
     video.muted = true;
     video.playsInline = true;
 
@@ -62,11 +62,13 @@ function useVideoFrame(src?: string) {
 
 export default function Gallery({
   images,
+  alts,
   name,
   preview,
   en,
 }: {
   images: string[];
+  alts?: (string | null)[];
   name: string;
   preview?: Course["preview"];
   en: boolean;
@@ -129,7 +131,7 @@ export default function Gallery({
             <Image
               fill
               src={url}
-              alt={name}
+              alt={alts?.[index]?.trim() || name}
               priority={index === 0}
               sizes="(max-width:720px) 92vw,46vw"
             />

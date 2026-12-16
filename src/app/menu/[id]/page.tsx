@@ -1,14 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getSite } from "@/lib/site";
 import { formatPrice } from "@/lib/catalog";
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/jsonld";
+import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 import CatalogAddButton from "@/components/CatalogAddButton";
 import BundleAddButton from "@/components/BundleAddButton";
 import BundleUpgradeButton from "@/components/BundleUpgradeButton";
 import CourseCard from "@/components/CourseCard";
 import Gallery from "@/components/Gallery";
+import JsonLd from "@/components/JsonLd";
 import { LoadOrderProvider } from "@/components/LoadOrder";
 import ProductViewTracker from "@/components/ProductViewTracker";
 import TrackedCourseLink from "@/components/TrackedCourseLink";
@@ -41,21 +45,31 @@ function getBundleSuggestions(current: Course, courses: Course[], excludeId?: st
   ];
   return prioritized.slice(0, 4);
 }
-export async function generateMetadata(props: Props) {
-  const { course } = await detail(props);
-  const image = course.gallery[0] || "/images/og-thumbnail.jpg";
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { course, en } = await detail(props);
+  const title = course.seo?.title?.trim() || course.name;
+  const description = course.seo?.description?.trim() || course.description;
+  const image =
+    course.seo?.image || course.gallery[0] || "/images/og-thumbnail.jpg";
+  const canonical = absoluteUrl(`/menu/${course.id}`);
+  const noIndex = !isIndexingEnabled() || Boolean(course.seo?.noIndex);
+
   return {
-    title: course.name,
-    description: course.description,
+    title,
+    description,
+    alternates: { canonical },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
-      title: `${course.name} | Kinonramekins`,
-      description: course.description,
-      images: [{ url: image, alt: course.name }],
+      title: `${title} | Kinonramekins`,
+      description,
+      url: canonical,
+      locale: en ? "en_US" : "id_ID",
+      images: [{ url: image, alt: course.galleryAlts?.[0]?.trim() || title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${course.name} | Kinonramekins`,
-      description: course.description,
+      title: `${title} | Kinonramekins`,
+      description,
       images: [image],
     },
   };
@@ -83,6 +97,22 @@ export default async function Page(props: Props) {
   };
   return (
     <main id="konten" className="shell detail">
+      <JsonLd data={buildProductJsonLd(c)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: en ? "Home" : "Beranda", pathname: "/" },
+          { name: "Menu", pathname: "/menu" },
+          ...(category
+            ? [
+                {
+                  name: category.name,
+                  pathname: `/menu/kategori/${category.slug}`,
+                },
+              ]
+            : []),
+          { name: c.name, pathname: `/menu/${c.id}` },
+        ])}
+      />
       <ProductViewTracker
         course={{
           id: c.id,
@@ -103,6 +133,7 @@ export default async function Page(props: Props) {
         <Gallery
           key={c.id}
           images={c.gallery}
+          alts={c.galleryAlts}
           name={c.name}
           preview={c.preview}
           en={en}

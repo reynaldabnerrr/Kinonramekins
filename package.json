@@ -18,6 +18,8 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "analytics:migrate:local": "wrangler d1 migrations apply kinonramekins-analytics --local",
+    "analytics:seed:local": "node scripts/seed-local-analytics.mjs",
     "studio": "cd studio && npx sanity dev",
     "dev:web": "next dev"
   },

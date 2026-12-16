@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
 import type { TrackableCourse } from "@/lib/gtag";
+import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/jsonld";
+import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
+import JsonLd from "@/components/JsonLd";
 import Spotlight from "@/components/Spotlight";
 import CourseCard from "@/components/CourseCard";
 import ItemListTracker from "@/components/ItemListTracker";
@@ -55,8 +59,46 @@ function toTrackable(course: {
   };
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  const { en, homeSeo } = await getSite();
+  const title =
+    homeSeo?.title?.trim() ||
+    (en
+      ? "Kinonramekins — Online Baking Classes & Written Recipes"
+      : "Kinonramekins — Kelas Baking Online & Resep Kue");
+  const description =
+    homeSeo?.description?.trim() ||
+    (en
+      ? "Bake cookies, cakes, breads, and pastries from home at your own pace—complete with step-by-step videos, written recipes, and WhatsApp support."
+      : "Belajar membuat cookies, cake, roti, dan pastry dari rumah sesuai waktumu—lengkap dengan video panduan, resep tertulis, dan konsultasi via WhatsApp.");
+  const image = homeSeo?.image || "/images/og-thumbnail.jpg";
+  const canonical = absoluteUrl("/");
+  const noIndex = !isIndexingEnabled() || Boolean(homeSeo?.noIndex);
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      locale: en ? "en_US" : "id_ID",
+      images: [{ url: image, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
+
 export default async function Home() {
-  const { en, heroes, picks, courses, bundles, home } = await getSite(true);
+  const { en, heroes, picks, courses, bundles, home, instagram, whatsapp } =
+    await getSite(true);
   const automatic = defaultHomeMenus(
     courses,
     picks.map((course) => course.id),
@@ -118,6 +160,8 @@ export default async function Home() {
 
   return (
     <main id="konten">
+      <JsonLd data={buildOrganizationJsonLd({ instagram, whatsapp })} />
+      <JsonLd data={buildWebsiteJsonLd(en)} />
       <Spotlight heroes={heroes} en={en} />
       {!home?.videos?.hidden && (
         <VideoSection

@@ -17,6 +17,7 @@ import {
   trackWhatsAppClick,
 } from "@/lib/gtag";
 import { useCart } from "./CartContext";
+import TrackedCourseLink from "./TrackedCourseLink";
 
 export default function CartDrawer() {
   const {
@@ -128,13 +129,15 @@ export default function CartDrawer() {
     if (checkingOutRef.current) return;
     checkingOutRef.current = true;
 
-    trackBeginCheckout(items, total, bundles);
+    trackBeginCheckout(items, total, bundles, { beacon: true });
     trackWhatsAppClick({
       placement: "cart_checkout",
       value: total,
       currency: "IDR",
       itemCount: items.length,
       hasBundle: bundles.length > 0,
+      courses: items,
+      beacon: true,
     });
 
     const pixelPromise = import("@/lib/fpixel")
@@ -364,13 +367,15 @@ export default function CartDrawer() {
                               />
                               <div className="cart-upsell-copy">
                                 <p>
-                                  <Link
-                                    href={`/menu/${suggested.id}`}
+                                  <TrackedCourseLink
+                                    course={suggested}
+                                    listId="cart_bundle_suggestions"
+                                    listName="Cart Bundle Suggestions"
                                     className="cart-upsell-link"
                                     onClick={() => setOpen(false)}
                                   >
                                     {suggested.name}
-                                  </Link>
+                                  </TrackedCourseLink>
                                   {" · "}
                                   <span>{price(suggested.price)}</span>
                                 </p>

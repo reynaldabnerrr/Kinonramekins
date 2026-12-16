@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { Instagram } from "lucide-react";
 import "@fontsource-variable/quicksand";
 import "./globals.css";
@@ -8,45 +8,38 @@ import { CartProvider } from "@/components/CartContext";
 import CatalogHeader from "@/components/CatalogHeader";
 import LanguagePrompt from "@/components/LanguagePrompt";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import FirstPartyPageTracker from "@/components/FirstPartyPageTracker";
 import MetaPixel from "@/components/MetaPixel";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { getSite } from "@/lib/site";
+import { getSiteUrl, isIndexingEnabled } from "@/lib/site-url";
+import type { CartCourse } from "@/types";
 export const viewport: Viewport = { themeColor: "#fff9ee" };
 
-async function resolveMetadataBase(): Promise<URL | undefined> {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured) {
-    try {
-      return new URL(configured);
-    } catch {
-      // Fall back to request host headers when env value is invalid.
-    }
-  }
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  if (!host) return undefined;
-  const proto =
-    h.get("x-forwarded-proto") ??
-    (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host) ? "http" : "https");
-  try {
-    return new URL(`${proto}://${host}`);
-  } catch {
-    return undefined;
-  }
-}
-
 export async function generateMetadata(): Promise<Metadata> {
-  const metadataBase = await resolveMetadataBase();
+  const metadataBase = new URL(getSiteUrl());
+  const indexable = isIndexingEnabled();
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
   const description =
     "Belajar membuat cookies, cake, roti, dan pastry dari rumah dengan video panduan, resep tertulis, dan konsultasi WhatsApp.";
   return {
-    ...(metadataBase ? { metadataBase } : {}),
+    metadataBase,
     title: {
       default: "Kinonramekins",
       template: "%s | Kinonramekins",
     },
     description,
     icons: { icon: "/images/favicon.png" },
+    robots: indexable
+      ? { index: true, follow: true }
+      : {
+          index: false,
+          follow: false,
+          googleBot: { index: false, follow: false },
+        },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
     openGraph: {
       type: "website",
       siteName: "Kinonramekins",
@@ -75,6 +68,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const { en, courses, instagram, whatsapp } = await getSite();
+  const cartCourses: CartCourse[] = courses.map((c) => ({
+    id: c.id,
+    name: c.name,
+    category: c.category,
+    kind: c.kind,
+    price: c.price,
+    gallery: c.gallery.slice(0, 1),
+    badge: c.badge,
+    bundleWith: c.bundleWith,
+  }));
   const needsLanguage = !(await cookies()).has("language-chosen");
   const instagramHandle = instagram.trim().replace(/^@/, "");
   const instagramHref = /^https?:\/\//i.test(instagramHandle)
@@ -83,12 +86,28 @@ export default async function RootLayout({
   const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
   return (
     <html lang={en ? "en" : "id"}>
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/Kollektif.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/Kollektif-Bold.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body suppressHydrationWarning>
         <LanguagePrompt required={needsLanguage} />
         <a href="#konten" className="skip">
           {en ? "Skip to content" : "Lewati ke konten"}
         </a>
-        <CartProvider courses={courses} en={en} whatsapp={whatsapp}>
+        <CartProvider courses={cartCourses} en={en} whatsapp={whatsapp}>
           <CatalogHeader en={en} />
           {children}
         </CartProvider>
@@ -124,6 +143,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>
+        <FirstPartyPageTracker />
         <GoogleAnalytics />
       </body>
     </html>

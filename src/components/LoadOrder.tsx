@@ -75,7 +75,6 @@ export function LoadOrderProvider({ children }: { children: ReactNode }) {
 }
 
 const noopSubscribe = () => () => {};
-const alwaysFalse = () => false;
 
 export function OrderedImage({
   order,
@@ -86,10 +85,12 @@ export function OrderedImage({
   const store = useContext(OrderContext);
   const imgRef = useRef<HTMLImageElement>(null);
 
+  const isImmediate = props.loading === "eager" || props.priority === true;
+
   const visible = useSyncExternalStore(
-    store ? store.subscribe : noopSubscribe,
-    store ? () => store.isVisible(order) : () => true,
-    alwaysFalse,
+    store && !isImmediate ? store.subscribe : noopSubscribe,
+    store && !isImmediate ? () => store.isVisible(order) : () => true,
+    () => isImmediate,
   );
 
   useEffect(() => {

@@ -20,7 +20,7 @@ export default function WhatsAppLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackWhatsAppClick({ placement })}
+      onClick={() => trackWhatsAppClick({ placement, beacon: true })}
     >
       {children}
     </a>

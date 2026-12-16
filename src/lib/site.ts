@@ -3,11 +3,11 @@ import { cookies } from "next/headers";
 import { createClient } from "@sanity/client";
 import courses from "@/data/courses.json";
 import defaults from "@/data/site.json";
-import type { BundleDeal, Course, ReviewImage } from "@/types";
+import type { BundleDeal, Category, Course, ReviewImage, SeoMetadata } from "@/types";
 import { extractCourseTags, resolveCourseTags } from "@/lib/catalog";
 import { courseBadge } from "@/data/home-menus.mjs";
 
-import { previewQuery, query } from "@/data/query.mjs";
+import { previewQuery, query, seoQuery } from "@/data/query.mjs";
 
 type HomeSection = {
   hidden?: boolean | null;
@@ -25,10 +25,21 @@ type HomeSettings = {
   reviews?: (HomeSection & { items?: ReviewImage[] | null }) | null;
 };
 type Content = {
-  categories: typeof defaults.categories;
+  categories: (typeof defaults.categories[number] & {
+    updatedAt?: string;
+    seo?: SeoMetadata | null;
+  })[];
   bundles: ((typeof defaults.bundles)[number] & { id?: string })[];
-  courses: typeof courses;
-  settings: typeof defaults.settings & { home?: HomeSettings | null };
+  courses: (typeof courses[number] & {
+    galleryAlts?: (string | null)[];
+    updatedAt?: string;
+    seo?: SeoMetadata | null;
+  })[];
+  settings: typeof defaults.settings & {
+    home?: HomeSettings | null;
+    seo?: SeoMetadata | null;
+    updatedAt?: string;
+  };
 };
 const local = { ...defaults, courses };
 
@@ -70,22 +81,59 @@ const readContent = cache(async (): Promise<Content> => {
 const readPreviews = cache(async () => {
   const client = sanityClient();
   if (!client) return [];
-  return client
-    .withConfig({ useCdn: false })
-    .fetch<{ id: string; src: string; poster: string | null }[]>(
-      previewQuery,
+  return client.fetch<{ id: string; src: string; poster: string | null }[]>(
+    previewQuery,
+    {},
+    { next: { revalidate: 60 } },
+  );
+});
+
+type SeoPayload = {
+  categories?: Array<{
+    slug: string;
+    updatedAt?: string;
+    seo?: SeoMetadata | null;
+  }>;
+  courses?: Array<{
+    id: string;
+    galleryAlts?: (string | null)[];
+    updatedAt?: string;
+    seo?: SeoMetadata | null;
+  }>;
+  storefront?: {
+    updatedAt?: string;
+    seo?: SeoMetadata | null;
+  } | null;
+};
+
+const readSeoMetadata = cache(async (): Promise<SeoPayload | null> => {
+  const client = sanityClient();
+  if (!client) return null;
+  try {
+    return await client.fetch<SeoPayload>(
+      seoQuery,
       {},
-      { cache: "no-store" },
+      { next: { revalidate: 60 } },
     );
+  } catch {
+    return null;
+  }
 });
 
 export const getSite = cache(async (includePreviews = false) => {
   const en = (await cookies()).get("lang")?.value === "en";
-  const [content, previews] = await Promise.all([
+  const [content, previews, seoPayload] = await Promise.all([
     readContent(),
     includePreviews ? readPreviews() : [],
+    readSeoMetadata(),
   ]);
   const { settings, categories, courses: raw, bundles } = content;
+  const courseSeoById = new Map(
+    (seoPayload?.courses ?? []).map((item) => [item.id, item]),
+  );
+  const categorySeoBySlug = new Map(
+    (seoPayload?.categories ?? []).map((item) => [item.slug, item]),
+  );
   const previewById = new Map(
     (content === local ? [] : previews).map((preview) => [preview.id, preview]),
   );
@@ -93,8 +141,14 @@ export const getSite = cache(async (includePreviews = false) => {
     .filter((c) => c.category && c.id && c.gallery?.length)
     .map((c) => {
       const preview = previewById.get(c.id);
+      const seoMeta = courseSeoById.get(c.id);
       return {
         ...c,
+        galleryAlts: Array.isArray(seoMeta?.galleryAlts)
+          ? seoMeta.galleryAlts
+          : undefined,
+        seo: seoMeta?.seo ?? null,
+        updatedAt: seoMeta?.updatedAt,
         preview: preview
           ? {
               src: preview.src,
@@ -166,13 +220,23 @@ export const getSite = cache(async (includePreviews = false) => {
       : [];
   });
   const picks = (settings.picks ?? []).flatMap((id) => find(id) ?? []);
+  const enrichedCategories: Category[] = categories.map((cat) => {
+    const meta = categorySeoBySlug.get(cat.slug);
+    return {
+      ...cat,
+      seo: meta?.seo ?? null,
+      updatedAt: meta?.updatedAt,
+    };
+  });
   return {
     en,
-    categories,
+    categories: enrichedCategories,
     courses: entries,
     bundles: bundleDeals,
     heroes,
     home: settings.home,
+    homeSeo: seoPayload?.storefront?.seo ?? null,
+    storefrontUpdatedAt: seoPayload?.storefront?.updatedAt,
     picks,
     steps: settings.steps.map(translate),
     faq: (settings.faq ?? []).map(translate),

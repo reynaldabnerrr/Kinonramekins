@@ -1,8 +1,13 @@
+import { lazy } from "react";
 import { ALL_FIELDS_GROUP, defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { TrendUpwardIcon } from "@sanity/icons";
 import { TAG_DEFINITIONS } from "../src/lib/tag-rules.mjs";
 import { TagCheckboxes } from "./TagCheckboxes.js";
+import { SeoPreviewInput } from "./SeoPreviewInput.jsx";
 import { homeLimits, previewMaxBytes } from "../src/data/content-limits.mjs";
+
+const AnalyticsTool = lazy(() => import("./AnalyticsTool.jsx"));
 
 const required = (r) => r.required();
 const field = (name, title, type = "string", extra = {}) => ({
@@ -90,14 +95,57 @@ const doc = (name, title, fields, extra = {}) => ({
   fields,
   ...extra,
 });
-const category = doc("category", "Kategori", [
-  text("name", "Nama"),
-  field("slug", "Alamat kategori", "string", {
-    description: "Contoh bars-brownies",
-    validation: (r) => r.required().regex(/^[a-z0-9-]+$/),
-  }),
-  position,
-]);
+const seoType = {
+  type: "object",
+  name: "seo",
+  title: "SEO & Bagikan",
+  components: {
+    input: SeoPreviewInput,
+  },
+  fields: [
+    field("title", "Judul SEO (opsional)", "string", {
+      description:
+        "Menggantikan judul halaman di Google (disarankan <= 60 karakter). Kosongkan untuk memakai nama menu/halaman otomatis.",
+    }),
+    field("description", "Deskripsi meta (opsional)", "text", {
+      rows: 3,
+      description:
+        "Ringkasan untuk Google & WhatsApp/sosial media (disarankan <= 160 karakter). Kosongkan untuk memakai deskripsi otomatis.",
+    }),
+    field("image", "Gambar bagikan / Open Graph (opsional)", "image", {
+      description:
+        "Disarankan 1200x630 px. Kosongkan untuk memakai foto utama otomatis.",
+      options: { hotspot: true },
+    }),
+    field("noIndex", "Sembunyikan dari mesin pencari (noindex)", "boolean", {
+      description:
+        "Aktifkan hanya jika halaman ini tidak ingin muncul di Google Search.",
+      initialValue: false,
+    }),
+  ],
+};
+const category = doc(
+  "category",
+  "Kategori",
+  [
+    ...grouped("main", [
+      text("name", "Nama"),
+      field("slug", "Alamat kategori", "string", {
+        description: "Contoh bars-brownies",
+        validation: (r) => r.required().regex(/^[a-z0-9-]+$/),
+      }),
+      position,
+    ]),
+    field("seo", "SEO & Bagikan (opsional)", "seo", { group: "seo" }),
+  ],
+  {
+    groups: [
+      { name: "main", title: "Info kategori", default: true },
+      { name: "seo", title: "SEO & Bagikan" },
+      { ...ALL_FIELDS_GROUP, hidden: true },
+    ],
+  },
+);
 const course = doc(
   "course",
   "Menu",
@@ -177,7 +225,18 @@ const course = doc(
       field("gallery", "Foto menu", "array", {
         description:
           "Geser foto untuk mengatur urutan. Foto pertama menjadi sampul.",
-        of: [{ type: "image", validation: required }],
+        of: [
+          {
+            type: "image",
+            validation: required,
+            fields: [
+              field("alt", "Teks alternatif foto (opsional, untuk SEO)", "string", {
+                description:
+                  "Jelaskan isi foto secara singkat. Jika kosong, nama menu dipakai otomatis.",
+              }),
+            ],
+          },
+        ],
         validation: (r) => r.required().min(1),
       }),
     ]),
@@ -202,6 +261,9 @@ const course = doc(
       }),
       position,
     ]),
+    ...grouped("seo", [
+      field("seo", "SEO & Bagikan (opsional)", "seo"),
+    ]),
   ],
   {
     fieldsets: [
@@ -218,6 +280,7 @@ const course = doc(
       { name: "media", title: "Foto & video" },
       { name: "copy", title: "Deskripsi & isi" },
       { name: "advanced", title: "Alamat & urutan" },
+      { name: "seo", title: "SEO & Bagikan" },
       { ...ALL_FIELDS_GROUP, hidden: true },
     ],
     preview: {
@@ -358,6 +421,7 @@ const settings = doc(
       validation: (r) => r.required().min(1),
     }),
     rows("faq", "Tanya jawab", story, { group: "ordering" }),
+    field("seo", "SEO Beranda & Bagikan (opsional)", "seo", { group: "seo" }),
   ],
   {
     preview: { prepare: () => ({ title: "Beranda & pengaturan toko" }) },
@@ -366,6 +430,7 @@ const settings = doc(
       { name: "hero", title: "Sorotan utama" },
       { name: "ordering", title: "Cara daftar & FAQ" },
       { name: "contact", title: "Kontak" },
+      { name: "seo", title: "SEO & Bagikan" },
       { ...ALL_FIELDS_GROUP, hidden: true },
     ],
   },
@@ -375,6 +440,9 @@ export default defineConfig({
   title: "Kinonramekins",
   projectId: process.env.SANITY_STUDIO_PROJECT_ID,
   dataset: process.env.SANITY_STUDIO_DATASET || "production",
+  auth: {
+    loginMethod: "token",
+  },
   plugins: [
     structureTool({
       structure: (S) =>
@@ -393,8 +461,17 @@ export default defineConfig({
           ]),
     }),
   ],
+  tools: (prev) => [
+    ...prev,
+    {
+      name: "analytics",
+      title: "Analytics",
+      icon: TrendUpwardIcon,
+      component: AnalyticsTool,
+    },
+  ],
   schema: {
-    types: [course, category, bundle, settings],
+    types: [seoType, course, category, bundle, settings],
     templates: (t) => t.filter((x) => x.schemaType !== "storefront"),
   },
   document: {

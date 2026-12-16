@@ -303,7 +303,7 @@ export default function CourseCard({
           <OrderedImage
             order={order}
             fill
-            alt=""
+            alt={course.galleryAlts?.[0]?.trim() || course.name}
             src={course.gallery[0]}
             loading={eager ? "eager" : undefined}
             sizes="(max-width: 720px) 46vw, 24vw"
@@ -359,6 +359,8 @@ export default function CourseCard({
           src="/images/christmas-corner.webp"
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="christmas-corner"
         />
       )}
