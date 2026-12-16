@@ -48,6 +48,10 @@ export const getSite = cache(async () => {
     .filter((c) => c.category && c.id && c.gallery?.length)
     .map((c) => ({
       ...c,
+      badge:
+        c.badge?.trim() ||
+        (/\[new\]/i.test(c.components) ? "New flavor" : null) ||
+        (/^bundling\b/i.test(c.description) ? "Bundle" : null),
       description: (en && c.descriptionEn) || c.description,
       components: (en && c.componentsEn) || c.components,
       tags: extractCourseTags(c, en),

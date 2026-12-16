@@ -34,13 +34,13 @@ export function extractCourseTags(
     tags.push({
       key: "gf-option",
       filter: "gluten-free",
-      label: en ? "GF Option" : "Opsi Gluten-Free",
+      label: en ? "Gluten-free option" : "Opsi bebas gluten",
     });
   } else if (/gluten[\s-]?free/i.test(text)) {
     tags.push({
       key: "gluten-free",
       filter: "gluten-free",
-      label: "Gluten-Free",
+      label: en ? "Gluten-free" : "Bebas gluten",
     });
   }
 
@@ -48,7 +48,7 @@ export function extractCourseTags(
     tags.push({
       key: "no-mixer",
       filter: "no-mixer",
-      label: "No-Mixer",
+      label: en ? "No mixer needed" : "Tanpa mikser",
     });
   }
 
@@ -56,19 +56,19 @@ export function extractCourseTags(
     tags.push({
       key: "vegan",
       filter: "vegan",
-      label: en ? "Vegan Option" : "Opsi Vegan",
+      label: en ? "Vegan option" : "Opsi vegan",
     });
   } else if (/vegan/i.test(text)) {
     tags.push({
       key: "vegan",
       filter: "vegan",
-      label: "Vegan-Friendly",
+      label: "Vegan",
     });
   } else if (/eggless/i.test(text)) {
     tags.push({
       key: "eggless",
       filter: "vegan",
-      label: "Eggless",
+      label: en ? "Eggless" : "Tanpa telur",
     });
   }
 
@@ -76,9 +76,15 @@ export function extractCourseTags(
     tags.push({
       key: "beginner",
       filter: "beginner",
-      label: en ? "Beginner Friendly" : "Cocok Pemula",
+      label: en ? "Beginner-friendly" : "Cocok untuk pemula",
     });
   }
 
   return tags;
+}
+
+export function isNewMenu(course: { badge: string | null }) {
+  return ["new", "new flavor"].includes(
+    course.badge?.trim().toLowerCase() ?? "",
+  );
 }

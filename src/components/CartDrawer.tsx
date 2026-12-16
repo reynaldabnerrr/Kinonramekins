@@ -4,6 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { formatPrice as price } from "@/lib/catalog";
+import {
+  trackBeginCheckout,
+  trackViewCart,
+  trackWhatsAppClick,
+} from "@/lib/gtag";
 import { useCart } from "./CartContext";
 
 export default function CartDrawer() {
@@ -41,10 +46,21 @@ export default function CartDrawer() {
     courses.find((c) => c.id === "3")?.gallery[0] ??
     courses[0]?.gallery[0];
   const dialog = useRef<HTMLDialogElement>(null);
+  const wasOpenRef = useRef(false);
+  const checkingOutRef = useRef(false);
+
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
-  }, [open]);
+    if (open) {
+      if (!dialog.current?.open) dialog.current?.showModal();
+      if (!wasOpenRef.current) {
+        wasOpenRef.current = true;
+        trackViewCart(items, total);
+      }
+    } else {
+      if (dialog.current?.open) dialog.current?.close();
+      wasOpenRef.current = false;
+    }
+  }, [open, items, total]);
   const title = en ? "Cart" : "Keranjang";
   const message = [
     en
@@ -66,6 +82,49 @@ export default function CartDrawer() {
       ? "How can I pay and access the materials? Thank you!"
       : "Boleh info cara bayar dan akses materinya ya? Terima kasih!",
   ].join("\n");
+  const checkoutUrl =
+    "https://wa.me/" +
+    whatsapp.replace(/\D/g, "") +
+    "?text=" +
+    encodeURIComponent(message);
+
+  async function handleCheckout() {
+    if (checkingOutRef.current) return;
+    checkingOutRef.current = true;
+
+    trackBeginCheckout(items, total, bundles);
+    trackWhatsAppClick({
+      placement: "cart_checkout",
+      value: total,
+      currency: "IDR",
+      itemCount: items.length,
+      hasBundle: bundles.length > 0,
+    });
+
+    const pixelPromise = import("@/lib/fpixel")
+      .then((p) =>
+        p.track("InitiateCheckout", {
+          num_items: items.length,
+          value: total,
+          currency: "IDR",
+        }),
+      )
+      .catch(() => {});
+
+    await Promise.race([
+      pixelPromise,
+      new Promise<void>((resolve) => {
+        window.setTimeout(resolve, 120);
+      }),
+    ]);
+
+    window.setTimeout(() => {
+      checkingOutRef.current = false;
+    }, 1000);
+
+    window.location.assign(checkoutUrl);
+  }
+
   return (
     <>
       <button
@@ -75,7 +134,7 @@ export default function CartDrawer() {
         onClick={() => setOpen(true)}
       >
         <ShoppingBag size={18} />
-        <span>{title}</span> ({items.length})
+        {items.length > 0 && <span className="cart-quantity">{items.length}</span>}
       </button>
       <dialog
         ref={dialog}
@@ -208,27 +267,14 @@ export default function CartDrawer() {
                     ? "Review and send your order in WhatsApp."
                     : "Tinggal cek lagi, lalu kirim pesananmu ke WhatsApp."}
                 </p>
-                <a
+                <button
+                  type="button"
                   className="button"
-                  href={
-                    "https://wa.me/" +
-                    whatsapp.replace(/\D/g, "") +
-                    "?text=" +
-                    encodeURIComponent(message)
-                  }
-                  onClick={() =>
-                    void import("@/lib/fpixel").then((p) =>
-                      p.track("InitiateCheckout", {
-                        num_items: items.length,
-                        value: total,
-                        currency: "IDR",
-                      }),
-                    )
-                  }
+                  onClick={() => void handleCheckout()}
                 >
                   {en ? "Order on WhatsApp" : "Checkout lewat WhatsApp"}
                   <ArrowUpRight size={18} />
-                </a>
+                </button>
                 <button
                   className="cart-continue"
                   onClick={() => setOpen(false)}

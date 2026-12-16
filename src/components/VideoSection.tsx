@@ -4,13 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { videos } from "@/data/media";
+import { trackSelectItem, type TrackableCourse } from "@/lib/gtag";
 import Reveal from "./Reveal";
 
 function VideoCard({
   item,
+  course,
+  index,
   en,
 }: {
   item: (typeof videos)[number];
+  course?: TrackableCourse;
+  index: number;
   en: boolean;
 }) {
   const player = useRef<HTMLVideoElement>(null);
@@ -79,7 +84,24 @@ function VideoCard({
           {playing ? <Pause size={18} /> : <Play size={18} />}
         </button>
       </div>
-      <Link href={`/menu/${item.course}`} className="video-caption">
+      <Link
+        href={`/menu/${item.course}`}
+        className="video-caption"
+        onClick={() =>
+          trackSelectItem({
+            course: course ?? {
+              id: item.course,
+              name: item.title,
+              category: "Menu",
+              kind: "class",
+              price: 0,
+            },
+            listId: "home_videos",
+            listName: en ? "Menu Videos" : "Video Menu",
+            index: index + 1,
+          })
+        }
+      >
         <h3>{item.title}</h3>
         <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
@@ -87,7 +109,13 @@ function VideoCard({
   );
 }
 
-export default function VideoSection({ en }: { en: boolean }) {
+export default function VideoSection({
+  en,
+  courses = [],
+}: {
+  en: boolean;
+  courses?: TrackableCourse[];
+}) {
   return (
     <Reveal
       as="section"
@@ -95,16 +123,7 @@ export default function VideoSection({ en }: { en: boolean }) {
       aria-labelledby="video-title"
     >
       <div className="section-heading">
-        <div>
-          <h2 id="video-title">
-            {en ? "Peek inside the kitchen" : "Intip hasil jadinya"}
-          </h2>
-          <p className="section-sub">
-            {en
-              ? "A quick look at the bakes you’ll make step by step."
-              : "Sekilas tekstur dan hasil akhir menu yang bakal kamu buat."}
-          </p>
-        </div>
+        <h2 id="video-title">{en ? "Baking videos" : "Video menu"}</h2>
       </div>
       <div
         className="video-rail"
@@ -112,8 +131,14 @@ export default function VideoSection({ en }: { en: boolean }) {
         role="region"
         aria-label={en ? "Menu videos" : "Video menu"}
       >
-        {videos.map((item) => (
-          <VideoCard key={item.slug} item={item} en={en} />
+        {videos.map((item, index) => (
+          <VideoCard
+            key={item.slug}
+            item={item}
+            course={courses.find((c) => c.id === item.course)}
+            index={index}
+            en={en}
+          />
         ))}
       </div>
     </Reveal>

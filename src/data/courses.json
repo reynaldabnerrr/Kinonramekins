@@ -335,7 +335,7 @@
     "components": "Classic NY-Style Plain Bagel, Everything Bagel, Smoked Beef & Cheddar Bagel, Matcha Cranberry White Chocolate Bagel, Double Chocolate Bagel, Blueberry Cream Cheese Bagel, [NEW] Salted Butter Bagel",
     "componentsEn": "Plain, everything, smoked beef cheddar, matcha cranberry white chocolate, double chocolate, blueberry cream cheese and [NEW] salted butter bagel.",
     "gallery": ["/bakes/13.webp", "/bakes/12.webp"],
-    "badge": null,
+    "badge": "New flavor",
     "facilities": [],
     "facilitiesEn": []
   },
@@ -500,7 +500,7 @@
     "components": "Brown butter, brown butter cookie dough, whipped dark chocolate ganache (versatile), decoration cookie cake",
     "componentsEn": "Brown butter dough, whipped ganache, cake decoration and cookie bars.",
     "gallery": ["/bakes/30.webp", "/bakes/67.webp"],
-    "badge": null,
+    "badge": "Bundle",
     "facilities": [],
     "facilitiesEn": []
   },

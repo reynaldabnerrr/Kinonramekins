@@ -34,7 +34,7 @@ export default function LanguagePrompt({ required }: { required: boolean }) {
             key={language.value}
             lang={language.value}
             onClick={() => {
-              chooseLanguage(language.value);
+              chooseLanguage(language.value, "language_prompt");
               dialog.current?.close();
             }}
           >

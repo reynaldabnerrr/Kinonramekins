@@ -9,6 +9,7 @@ import CatalogHeader from "@/components/CatalogHeader";
 import LanguagePrompt from "@/components/LanguagePrompt";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { getSite } from "@/lib/site";
 export const viewport: Viewport = { themeColor: "#fff9ee" };
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ export default async function RootLayout({
             <Instagram size={18} />
             {instagram}
           </a>
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <WhatsAppLink href={whatsappHref} placement="footer">
             <svg
               width={18}
               height={18}
@@ -69,7 +70,7 @@ export default async function RootLayout({
               />
             </svg>
             {whatsapp}
-          </a>
+          </WhatsAppLink>
           <p>© 2026 Kinonramekins. All rights reserved.</p>
         </footer>
         <Suspense fallback={null}>

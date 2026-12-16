@@ -40,7 +40,12 @@ export default function ReviewsSection({
           </h2>
         </div>
         <LoadOrderProvider>
-          <div className="review-collage">
+          <div
+            className="review-collage"
+            role="region"
+            aria-labelledby="reviews-title"
+            tabIndex={0}
+          >
             {columns.map((pair, colIndex) => (
               <div key={colIndex} className="review-col">
                 {pair.map((index, rowIndex) => {
@@ -60,7 +65,7 @@ export default function ReviewsSection({
                         lang="id"
                         width={entry.width}
                         height={entry.height}
-                        sizes="(max-width: 720px) 46vw, (max-width: 1020px) 31vw, 250px"
+                        sizes="(max-width: 720px) 68vw, 250px"
                       />
                     </button>
                   );

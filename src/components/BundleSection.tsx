@@ -1,18 +1,21 @@
-import Link from "next/link";
 import { formatPrice } from "@/lib/catalog";
-import type { BundleDeal } from "@/types";
+import CatalogAddButton from "./CatalogAddButton";
+import type { BundleDeal, Course } from "@/types";
 import BundleAddButton from "./BundleAddButton";
 import { LoadOrderProvider, OrderedImage } from "./LoadOrder";
 import Reveal from "./Reveal";
+import TrackedCourseLink from "./TrackedCourseLink";
 
 export default function BundleSection({
   bundles,
+  menuBundles,
   en,
 }: {
   bundles: BundleDeal[];
+  menuBundles: Course[];
   en: boolean;
 }) {
-  if (!bundles.length) return null;
+  if (!bundles.length && !menuBundles.length) return null;
 
   return (
     <Reveal
@@ -31,9 +34,12 @@ export default function BundleSection({
               <LoadOrderProvider>
                 <div className="bundle-pair">
                   {pair.map((course, index) => (
-                    <Link
+                    <TrackedCourseLink
                       key={course.id}
-                      href={"/menu/" + course.id}
+                      course={course}
+                      listId="home_bundle"
+                      listName={bundle.label}
+                      index={index + 1}
                       className="bundle-card"
                     >
                       <div className="photo">
@@ -50,7 +56,7 @@ export default function BundleSection({
                       <span className="bundle-single-price">
                         {formatPrice(course.price)}
                       </span>
-                    </Link>
+                    </TrackedCourseLink>
                   ))}
                 </div>
               </LoadOrderProvider>
@@ -70,11 +76,60 @@ export default function BundleSection({
                   second={bundle.second}
                   bundlePrice={bundle.bundlePrice}
                   en={en}
+                  placement="home_bundle_section"
                 />
               </div>
             </article>
           );
         })}
+        {menuBundles.map((course, bundleIndex) => (
+          <article className="bundle-row" key={course.id}>
+            <div className="bundle-pair">
+              <LoadOrderProvider>
+                {course.gallery.slice(0, 2).map((src, index) => (
+                  <TrackedCourseLink
+                    className="bundle-card"
+                    course={course}
+                    listId="home_bundle"
+                    listName={course.name}
+                    index={bundleIndex + 1}
+                    key={src}
+                    ariaLabel={course.name}
+                  >
+                    <div className="photo">
+                      <OrderedImage
+                        fill
+                        order={index}
+                        src={src}
+                        alt=""
+                        sizes="(max-width: 720px) 44vw, 24vw"
+                      />
+                    </div>
+                  </TrackedCourseLink>
+                ))}
+              </LoadOrderProvider>
+            </div>
+            <div className="bundle-summary">
+              <h3>
+                <TrackedCourseLink
+                  course={course}
+                  listId="home_bundle"
+                  listName={course.name}
+                  index={bundleIndex + 1}
+                >
+                  {course.name}
+                </TrackedCourseLink>
+              </h3>
+              <div className="bundle-prices">
+                <strong>{formatPrice(course.price)}</strong>
+              </div>
+              <CatalogAddButton
+                course={course}
+                bundlePlacement="home_bundle_section"
+              />
+            </div>
+          </article>
+        ))}
       </div>
     </Reveal>
   );

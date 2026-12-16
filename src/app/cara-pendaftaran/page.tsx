@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
 import FAQ from "@/components/FAQ";
+import WhatsAppLink from "@/components/WhatsAppLink";
 export const metadata = { title: "Cara daftar" };
 export default async function Guide() {
   const { steps, faq, en, whatsapp } = await getSite();
@@ -44,15 +45,14 @@ export default async function Guide() {
                 ? "Still unsure before joining? Reach out to us directly on WhatsApp."
                 : "Masih ada yang mau ditanyain sebelum daftar? Chat langsung ke WhatsApp kami."}
             </p>
-            <a
+            <WhatsAppLink
               className="link"
               href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              placement="registration_page"
             >
               {whatsapp}
               <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+            </WhatsAppLink>
           </div>
           <FAQ faq={faq} />
         </section>

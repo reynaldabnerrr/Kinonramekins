@@ -8,7 +8,7 @@ import {
 } from "react";
 import { getAppliedBundles } from "@/lib/bundle";
 import type { Course } from "@/types";
-import { event } from "@/lib/gtag";
+import { trackAddToCart, trackRemoveFromCart } from "@/lib/gtag";
 
 const key = "kinon-cart-v1";
 let fallback: string | null = null;
@@ -57,18 +57,7 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
   function add(course: Course) {
     if (!items.some((i) => i.id === course.id)) {
       save([...items, course]);
-      event("add_to_cart", {
-        value: course.price,
-        currency: "IDR",
-        items: [
-          {
-            item_id: course.id,
-            item_name: course.name,
-            price: course.price,
-            quantity: 1,
-          },
-        ],
-      });
+      trackAddToCart([course], course.price);
       void import("@/lib/fpixel").then((p) =>
         p.track("AddToCart", {
           content_name: course.name,
@@ -86,16 +75,7 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
     if (missing.length) {
       save([...items, ...missing]);
       const addedValue = missing.reduce((sum, c) => sum + c.price, 0);
-      event("add_to_cart", {
-        value: addedValue,
-        currency: "IDR",
-        items: missing.map((course) => ({
-          item_id: course.id,
-          item_name: course.name,
-          price: course.price,
-          quantity: 1,
-        })),
-      });
+      trackAddToCart(missing, addedValue);
       void import("@/lib/fpixel").then((p) =>
         p.track("AddToCart", {
           content_name: missing.map((c) => c.name).join(" + "),
@@ -105,6 +85,11 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
       );
     }
     setOpen(true);
+  }
+  function remove(id: string) {
+    const removed = items.find((c) => c.id === id);
+    save(items.filter((c) => c.id !== id));
+    if (removed) trackRemoveFromCart(removed);
   }
   return {
     en,
@@ -119,7 +104,7 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
     setOpen,
     add,
     addBundle,
-    remove: (id: string) => save(items.filter((c) => c.id !== id)),
+    remove,
   };
 }
 const Cart = createContext<ReturnType<typeof useCartState> | null>(null);

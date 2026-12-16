@@ -1,7 +1,8 @@
-import Link from "next/link";
+import { WheatOff } from "lucide-react";
 import type { Course } from "@/types";
 import CatalogAddButton from "./CatalogAddButton";
 import { OrderedImage } from "./LoadOrder";
+import TrackedCourseLink from "./TrackedCourseLink";
 import { formatPrice } from "@/lib/catalog";
 
 function BestSellerStamp() {
@@ -174,15 +175,25 @@ export default function CourseCard({
   en,
   order = 0,
   eager = false,
+  listId,
+  listName,
+  index,
 }: {
   course: Course;
   en: boolean;
   order?: number;
   eager?: boolean;
+  listId?: string;
+  listName?: string;
+  index?: number;
 }) {
   const badge = course.badge?.trim().toLowerCase();
   const isBestSeller = badge === "best seller";
   const isNew = badge === "new";
+  const newFlavor =
+    badge === "new flavor" &&
+    course.components?.match(/\[NEW\]\s*([^,.;]+)/i)?.[1];
+  const gluten = course.tags?.find((tag) => tag.filter === "gluten-free");
   const isChristmas = badge?.includes("christmas") ?? false;
 
   return (
@@ -190,7 +201,7 @@ export default function CourseCard({
       className={isChristmas ? "card card-christmas" : "card"}
       data-reveal-item=""
     >
-      <Link href={"/menu/" + course.id}>
+      <div className="card-content">
         <div className="photo">
           <OrderedImage
             order={order}
@@ -200,6 +211,12 @@ export default function CourseCard({
             loading={eager ? "eager" : undefined}
             sizes="(max-width: 720px) 46vw, 24vw"
           />
+          {gluten && (
+            <span className="gluten-badge">
+              <WheatOff size={15} aria-hidden="true" />
+              {gluten.label}
+            </span>
+          )}
           {isBestSeller ? (
             <BestSellerStamp />
           ) : isNew ? (
@@ -208,7 +225,9 @@ export default function CourseCard({
             <ChristmasStamp />
           ) : (
             course.badge && (
-              <span className="product-badge">{course.badge}</span>
+              <span className="product-badge">
+                {badge === "new flavor" && !en ? "Varian baru" : course.badge}
+              </span>
             )
           )}
         </div>
@@ -219,12 +238,26 @@ export default function CourseCard({
                 ? "Recipe"
                 : "Resep"
               : course.category,
-            ...(course.tags ?? []).slice(0, 2).map((t) => t.label),
+            ...(course.tags ?? [])
+              .filter((t) => t !== gluten)
+              .slice(0, 2)
+              .map((t) => t.label),
           ].join(" · ")}
         </small>
-        <h3>{course.name}</h3>
-      </Link>
-      <div>
+        <h3>
+          <TrackedCourseLink
+            className="card-link"
+            course={course}
+            listId={listId}
+            listName={listName}
+            index={index}
+          >
+            {course.name}
+          </TrackedCourseLink>
+        </h3>
+        {newFlavor && <small>{newFlavor}</small>}
+      </div>
+      <div className="card-actions">
         <div className="card-price">
           <strong>{formatPrice(course.price)}</strong>
           {course.bundleWith && (

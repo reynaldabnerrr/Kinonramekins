@@ -1,8 +1,10 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { isNewMenu } from "@/lib/catalog";
+import { trackCategoryView, trackViewItemList } from "@/lib/gtag";
 import type { Site } from "@/lib/site";
 import type { Course } from "@/types";
 import CourseCard from "./CourseCard";
@@ -15,10 +17,13 @@ export default function Catalog({
 }: Pick<Site, "en" | "courses" | "categories">) {
   const params = useSearchParams();
   const results = useRef<HTMLDivElement>(null);
+  const categoryNav = useRef<HTMLElement>(null);
   const search = params.get("q") ?? "";
   const kind = params.get("jenis") ?? "";
   const tagFilter = params.get("kriteria") ?? "";
   const sort = params.get("urutan") ?? "";
+  const filterLabel = en ? "Filter menus" : "Filter menu";
+  const sortLabel = en ? "Sort by" : "Urutkan";
   const badgeTabs = [
     {
       slug: "best-seller",
@@ -31,7 +36,7 @@ export default function Catalog({
       slug: "new",
       name: "New",
       theme: "new",
-      match: (course: Course) => course.badge?.trim().toLowerCase() === "new",
+      match: isNewMenu,
     },
     {
       slug: "christmas",
@@ -53,6 +58,15 @@ export default function Catalog({
   }));
   const filterTabs = [...badgeTabs, ...categoryTabs];
   const selected = filterTabs.find((c) => c.slug === params.get("kategori"));
+  useEffect(() => {
+    const nav = categoryNav.current;
+    const current = nav?.querySelector('[aria-current="page"]');
+    if (!nav || !current || nav.scrollWidth <= nav.clientWidth) return;
+    const item = current.getBoundingClientRect();
+    const rail = nav.getBoundingClientRect();
+    if (item.left < rail.left) nav.scrollLeft += item.left - rail.left;
+    if (item.right > rail.right) nav.scrollLeft += item.right - rail.right;
+  }, [selected?.slug]);
   function href(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
     next.delete("halaman");
@@ -72,7 +86,7 @@ export default function Catalog({
     else window.history.pushState(null, "", url);
   }
   const tagOptions = [
-    { value: "gluten-free", label: "Gluten-Free" },
+    { value: "gluten-free", label: en ? "Gluten-free" : "Bebas gluten" },
     { value: "no-mixer", label: "No-Mixer" },
     { value: "vegan", label: "Vegan / Eggless" },
     {
@@ -118,6 +132,83 @@ export default function Catalog({
   );
   const start = (page - 1) * pageSize;
   const paginated = visible.slice(start, start + pageSize);
+
+  const listId = selected ? `catalog_${selected.slug}` : "catalog_all";
+  const listName = selected
+    ? selected.name
+    : en
+      ? "All menus"
+      : "Semua menu";
+  const normalizedSearch = search.trim().toLowerCase();
+  const paginatedIds = paginated.map((c) => c.id).join(",");
+
+  const lastCategorySlugRef = useRef<string | null>(null);
+  const lastListKeyRef = useRef<string | null>(null);
+  const prevSearchRef = useRef(normalizedSearch);
+
+  useEffect(() => {
+    if (!selected) {
+      lastCategorySlugRef.current = null;
+      return;
+    }
+    if (lastCategorySlugRef.current === selected.slug) return;
+    lastCategorySlugRef.current = selected.slug;
+    trackCategoryView({
+      categoryId: selected.slug,
+      categoryName: selected.name,
+      categoryType: selected.theme ? "collection" : "category",
+      itemCount: visible.length,
+    });
+  }, [selected, visible.length]);
+
+  useEffect(() => {
+    const isTypingSearch =
+      prevSearchRef.current !== normalizedSearch && normalizedSearch.length > 0;
+    if (!paginated.length) {
+      if (isTypingSearch) {
+        const timer = window.setTimeout(() => {
+          prevSearchRef.current = normalizedSearch;
+        }, 450);
+        return () => window.clearTimeout(timer);
+      }
+      prevSearchRef.current = normalizedSearch;
+      return;
+    }
+
+    const listKey = `${listId}|${kind}|${validTag}|${sort}|${normalizedSearch}|${page}|${paginatedIds}`;
+    if (lastListKeyRef.current === listKey) return;
+
+    const emit = () => {
+      prevSearchRef.current = normalizedSearch;
+      if (lastListKeyRef.current === listKey) return;
+      lastListKeyRef.current = listKey;
+      trackViewItemList({
+        listId,
+        listName,
+        courses: paginated,
+        startIndex: start,
+      });
+    };
+
+    if (isTypingSearch) {
+      const timer = window.setTimeout(emit, 450);
+      return () => window.clearTimeout(timer);
+    }
+
+    emit();
+  }, [
+    listId,
+    listName,
+    kind,
+    validTag,
+    sort,
+    normalizedSearch,
+    page,
+    paginatedIds,
+    paginated,
+    start,
+  ]);
+
   function focusResults() {
     results.current?.focus({ preventScroll: true });
     results.current?.scrollIntoView({ block: "start" });
@@ -125,14 +216,7 @@ export default function Catalog({
   return (
     <>
       <div className="catalog-top">
-        <div>
-          <h1>{en ? "Pick your next bake" : "Pilih menu favoritmu"}</h1>
-          <p className="catalog-intro">
-            {en
-              ? "Peek inside each recipe, see what’s included, and add your favorites to cart."
-              : "Cek isi resep dan fasilitas kelasnya, lalu masukkan pilihanmu ke keranjang."}
-          </p>
-        </div>
+        <h1>Menu</h1>
         <div className="filters">
           <label className="catalog-search">
             <span className="sr-only">
@@ -167,21 +251,25 @@ export default function Catalog({
             )}
             {tagOptions.length > 0 && (
               <Select
-                label={en ? "Dietary & Level" : "Kriteria"}
+                label={filterLabel}
                 value={validTag}
                 onChange={(value) => updateFilter("kriteria", value)}
                 options={[
-                  { value: "", label: en ? "All options" : "Semua kriteria" },
+                  {
+                    value: "",
+                    label: en ? "Show all" : "Tampilkan semua",
+                    shortLabel: filterLabel,
+                  },
                   ...tagOptions,
                 ]}
               />
             )}
             <Select
-              label={en ? "Sort" : "Urutkan"}
+              label={sortLabel}
               value={sort}
               onChange={(value) => updateFilter("urutan", value)}
               options={[
-                { value: "", label: en ? "Menu order" : "Urutan default" },
+                { value: "", label: sortLabel },
                 { value: "asc", label: en ? "Lowest price" : "Harga terendah" },
                 {
                   value: "desc",
@@ -192,7 +280,7 @@ export default function Catalog({
           </div>
         </div>
       </div>
-      <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
+      <nav ref={categoryNav} className="categories" aria-label={en ? "Categories" : "Kategori"}>
         <Link
           scroll={false}
           href={href({ kategori: "" })}
@@ -252,6 +340,9 @@ export default function Catalog({
               en={en}
               order={index}
               eager={index < 4}
+              listId={listId}
+              listName={listName}
+              index={start + index + 1}
             />
           ))}
         </div>

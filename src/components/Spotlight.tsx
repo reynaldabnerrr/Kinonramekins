@@ -3,12 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { formatPrice } from "@/lib/catalog";
 import type { Site } from "@/lib/site";
+import TrackedCourseLink from "./TrackedCourseLink";
 export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
   const hero = heroes[0];
   if (!hero) return null;
   const { title, text, item, photo, style } = hero;
   const dark = style === "dark";
   const href = "/menu/" + item.id;
+  const listId = "home_hero";
+  const listName = en ? "Hero Spotlight" : "Sorotan Utama";
   return (
     <section
       className={"feature " + style}
@@ -44,7 +47,14 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
           </div>
         </div>
         {!dark && (
-          <Link className="cookie" href={href}>
+          <TrackedCourseLink
+            className="cookie"
+            href={href}
+            course={item}
+            listId={listId}
+            listName={listName}
+            index={1}
+          >
             <Image
               width={1178}
               height={987}
@@ -54,13 +64,19 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
               quality={90}
               sizes="(max-width: 720px) 90vw, 51vw"
             />
-          </Link>
+          </TrackedCourseLink>
         )}
         <div className="caption">
-          <Link href={href}>
+          <TrackedCourseLink
+            href={href}
+            course={item}
+            listId={listId}
+            listName={listName}
+            index={1}
+          >
             <strong>{item.name}</strong>
             <span>{formatPrice(item.price)}</span>
-          </Link>
+          </TrackedCourseLink>
         </div>
       </div>
     </section>
