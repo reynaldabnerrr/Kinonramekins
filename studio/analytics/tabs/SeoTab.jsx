@@ -49,7 +49,7 @@ export default function SeoTab({ seoAudit }) {
               <KpiCard
                 label="Missing descriptions"
                 formattedValue={formatNumber(seoAudit.missingDescriptions.length)}
-                definition="Menus missing a core Indonesian description."
+                definition="Menus missing a description."
               />
               <KpiCard
                 label="Gallery photos missing alt text"

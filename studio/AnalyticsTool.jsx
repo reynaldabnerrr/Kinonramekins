@@ -97,17 +97,8 @@ function buildSeoAudit(docs) {
         id: c._id,
         type: "course",
         title: c.name || c._id,
-        label: "Missing Indonesian description",
+        label: "Missing description",
         severity: "warn",
-      });
-    }
-    if (!c.descriptionEn?.trim()) {
-      issues.push({
-        id: c._id,
-        type: "course",
-        title: c.name || c._id,
-        label: "Missing English description",
-        severity: "info",
       });
     }
     const gallery = Array.isArray(c.gallery) ? c.gallery : [];
@@ -223,7 +214,6 @@ export default function AnalyticsTool() {
             "category": category->name,
             "thumb": gallery[0].asset->url,
             description,
-            descriptionEn,
             "gallery": gallery[]{ "alt": alt },
             seo
           },

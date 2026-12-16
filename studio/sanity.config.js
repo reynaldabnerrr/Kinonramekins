@@ -34,13 +34,16 @@ const ref = (name, title, type = "course") =>
   });
 const lines = (name, title) =>
   field(name, title, "array", { of: [{ type: "string" }] });
-const bilingual = (name, title, type = "string") => [
-  field(name, title + " (ID)", type, { validation: required }),
-  field(name + "En", title + " (EN)", type),
+const singleLang = (name, title, type = "string") => [
+  field(name, title, type, { validation: required }),
+  field(name + "En", title + " (EN)", type, {
+    hidden: true,
+    readOnly: true,
+  }),
 ];
 const story = [
-  ...bilingual("title", "Judul", "text").map((f) => ({ ...f, rows: 2 })),
-  ...bilingual("text", "Penjelasan", "text"),
+  ...singleLang("title", "Judul", "text").map((f) => ({ ...f, rows: 2 })),
+  ...singleLang("text", "Penjelasan", "text"),
 ];
 const rows = (name, title, fields, extra = {}) =>
   field(name, title, "array", {
@@ -68,12 +71,13 @@ const homeSection = (name, title, fields = []) =>
     fields: [
       ...fields,
       field("hidden", "Sembunyikan bagian ini", "boolean"),
-      field("title", "Judul bahasa Indonesia", "string", {
+      field("title", "Judul bagian", "string", {
         fieldset: "heading",
       }),
       field("titleEn", "Judul bahasa Inggris", "string", {
         fieldset: "heading",
-        description: "Boleh dikosongkan jika judulnya sama.",
+        hidden: true,
+        readOnly: true,
       }),
     ],
   });
@@ -242,15 +246,17 @@ const course = doc(
       }),
     ]),
     ...grouped("copy", [
-      ...bilingual("description", "Deskripsi", "text"),
-      ...bilingual("components", "Isi resep", "text"),
+      ...singleLang("description", "Deskripsi", "text"),
+      ...singleLang("components", "Isi resep", "text"),
       {
-        ...lines("facilities", "Tambahan bahasa Indonesia"),
+        ...lines("facilities", "Tambahan khusus"),
         fieldset: "extras",
       },
       {
         ...lines("facilitiesEn", "Tambahan bahasa Inggris"),
         fieldset: "extras",
+        hidden: true,
+        readOnly: true,
       },
     ]),
     ...grouped("advanced", [
@@ -409,13 +415,15 @@ const settings = doc(
       ],
     }),
     {
-      ...lines("facilities", "Yang didapat di semua kelas (ID)"),
+      ...lines("facilities", "Yang didapat di semua kelas"),
       group: "ordering",
       description: "Diisi sekali dan otomatis tampil di setiap halaman kelas.",
     },
     {
       ...lines("facilitiesEn", "Yang didapat di semua kelas (EN)"),
       group: "ordering",
+      hidden: true,
+      readOnly: true,
     },
     rows("steps", "Cara daftar", story, {
       group: "ordering",
