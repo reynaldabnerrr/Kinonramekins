@@ -88,6 +88,12 @@ export default async function RootLayout({
     <html lang={en ? "en" : "id"}>
       <head>
         <link
+          rel="preconnect"
+          href="https://cdn.sanity.io"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
+        <link
           rel="preload"
           href="/fonts/Kollektif.ttf"
           as="font"

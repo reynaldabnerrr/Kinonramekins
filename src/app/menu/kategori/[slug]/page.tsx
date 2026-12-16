@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
+      locale: en ? "en_US" : "id_ID",
       images: [{ url: image, alt: title }],
     },
     twitter: {

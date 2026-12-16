@@ -27,14 +27,17 @@ export default function ProductVideoPreview({
   function start() {
     const video = player.current;
     if (!video) return;
-    setState("playing");
-    if (!video.getAttribute("src")) video.src = src;
-    else if (previewSeekedRef.current && video.paused) {
+    if (previewSeekedRef.current) {
       video.currentTime = 0;
+      previewSeekedRef.current = false;
     }
     video.muted = false;
+    setState("playing");
     void video.play().catch(() => {
-      // Native controls remain available if the browser requires another tap.
+      video.muted = true;
+      void video.play().catch(() => {
+        // Native controls remain available if the browser requires another tap.
+      });
     });
     requestAnimationFrame(() => video.focus({ preventScroll: true }));
   }
@@ -44,7 +47,7 @@ export default function ProductVideoPreview({
       <video
         ref={player}
         className="detail-inline-video"
-        src={!poster || state === "playing" ? src : undefined}
+        src={src}
         controls={state === "playing"}
         muted={state !== "playing"}
         playsInline

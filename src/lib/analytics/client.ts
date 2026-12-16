@@ -70,7 +70,10 @@ function getSafeReferrerDomain(): string | null {
   try {
     if (!document.referrer) return null;
     const refUrl = new URL(document.referrer);
-    if (refUrl.hostname === window.location.hostname) return null;
+    const normalize = (host: string) => host.toLowerCase().replace(/^www\./, "");
+    if (normalize(refUrl.hostname) === normalize(window.location.hostname)) {
+      return null;
+    }
     return refUrl.hostname.slice(0, 120);
   } catch {
     return null;

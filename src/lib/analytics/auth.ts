@@ -13,6 +13,8 @@ type AuthResult =
 
 const DEFAULT_ORIGINS = [
   "https://kinonramekins.sanity.studio",
+  "https://kinonramekins.com",
+  "https://www.kinonramekins.com",
   "https://kinonramekins.reynaldabnertananda.workers.dev",
   "http://localhost:3333",
   "http://127.0.0.1:3333",

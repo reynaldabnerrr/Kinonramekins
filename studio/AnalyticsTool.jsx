@@ -159,9 +159,21 @@ function buildSeoAudit(docs) {
     });
   }
 
+  const hasStorefrontSeo = Boolean(
+    storefront?.seo?.title?.trim() ||
+      storefront?.seo?.description?.trim() ||
+      storefront?.seo?.image,
+  );
+  const categorySeoCount = categories.filter(
+    (cat) => cat.seo?.title?.trim() || cat.seo?.description?.trim() || cat.seo?.image,
+  ).length;
+
   return {
     totalCourses: courses.length,
+    totalCategories: categories.length,
     customSeoCount,
+    categorySeoCount,
+    hasStorefrontSeo,
     missingDescriptions,
     missingAltCount,
     duplicateTitles,

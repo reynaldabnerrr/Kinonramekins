@@ -1,12 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { absoluteUrl } from "@/lib/site-url";
+import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Kinonramekins handles personal data and Google user data.",
-  alternates: { canonical: absoluteUrl("/privacy") },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const canonical = absoluteUrl("/privacy");
+  const indexable = isIndexingEnabled();
+  const title = "Privacy Policy";
+  const description =
+    "How Kinonramekins handles personal data and Google user data.";
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    ...(!indexable ? { robots: { index: false, follow: false } } : {}),
+    openGraph: {
+      title: `${title} | Kinonramekins`,
+      description,
+      url: canonical,
+      locale: "en_US",
+      images: [{ url: "/images/og-thumbnail.jpg", alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Kinonramekins`,
+      description,
+      images: ["/images/og-thumbnail.jpg"],
+    },
+  };
+}
 
 export default function PrivacyPage() {
   return (

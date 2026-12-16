@@ -1,3 +1,4 @@
+export const PRODUCTION_SITE_URL = "https://kinonramekins.com";
 const DEFAULT_PREVIEW_URL = "https://kinonramekins.reynaldabnertananda.workers.dev";
 const DEFAULT_STUDIO_URL = "https://kinonramekins.sanity.studio";
 

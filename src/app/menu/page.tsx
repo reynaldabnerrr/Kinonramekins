@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
 import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@/lib/jsonld";
-import { absoluteUrl } from "@/lib/site-url";
+import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 import Catalog from "@/components/Catalog";
 import JsonLd from "@/components/JsonLd";
 
@@ -12,17 +12,26 @@ export async function generateMetadata(): Promise<Metadata> {
     ? `Browse ${courses.length} online baking classes and written recipes from Kinonramekins: cookies, bars & brownies, breads, pastries, and layer cakes.`
     : `Jelajahi ${courses.length} pilihan kelas baking online dan resep tertulis Kinonramekins: cookies, bars & brownies, roti, pastry, dan cake.`;
   const canonical = absoluteUrl("/menu");
+  const indexable = isIndexingEnabled();
 
   return {
     title,
     description,
     alternates: { canonical },
+    ...(!indexable ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
       locale: en ? "en_US" : "id_ID",
-      images: [{ url: "/images/og-thumbnail.jpg", alt: title }],
+      images: [
+        {
+          url: "/images/og-thumbnail.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

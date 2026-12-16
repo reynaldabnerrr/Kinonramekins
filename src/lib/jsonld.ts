@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/catalog";
 import { absoluteUrl, getSiteUrl } from "@/lib/site-url";
 import type { Category, Course } from "@/types";
 
@@ -82,6 +83,7 @@ export function buildProductJsonLd(course: Course) {
       url,
       priceCurrency: "IDR",
       price: course.price,
+      availability: "https://schema.org/InStock",
     },
   };
 }
@@ -136,4 +138,19 @@ export function buildCategoryDescription(category: Category, count: number, en: 
     return `Explore ${count} Kinonramekins online baking classes and recipes in the ${category.name} category, complete with step-by-step videos, written recipes, and WhatsApp support.`;
   }
   return `Pilihan ${count} kelas baking online dan resep tertulis Kinonramekins kategori ${category.name}, lengkap dengan video panduan langkah demi langkah dan konsultasi WhatsApp.`;
+}
+
+export function buildCourseMetaDescription(course: Course, en: boolean): string {
+  if (course.seo?.description?.trim()) return course.seo.description.trim();
+  const base = course.description.trim();
+  if (base.length >= 85) {
+    return base.length <= 160 ? base : `${base.slice(0, 157).trimEnd()}…`;
+  }
+  const suffix = en
+    ? `${course.kind === "recipe" ? "Written recipe" : "Online baking class"} (${formatPrice(course.price)}) by Kinonramekins with video guide & WhatsApp Q&A.`
+    : `${course.kind === "recipe" ? "Resep tertulis" : "Kelas baking online"} ${course.category} (${formatPrice(course.price)}) di Kinonramekins dengan panduan video & tanya jawab WhatsApp.`;
+  const combined = base ? `${base.replace(/[.!?]+$/, "")}. ${suffix}` : suffix;
+  return combined.length <= 160
+    ? combined
+    : `${combined.slice(0, 157).trimEnd()}…`;
 }

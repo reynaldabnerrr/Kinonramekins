@@ -52,7 +52,7 @@ export default function BundleSection({
                           order={index}
                           fill
                           src={course.gallery[0]}
-                          alt={course.name}
+                          alt={course.galleryAlts?.[0]?.trim() || ""}
                           sizes="(max-width: 720px) 44vw, 24vw"
                         />
                       </div>
@@ -128,7 +128,11 @@ export default function BundleSection({
                             fill
                             order={index}
                             src={src}
-                            alt={cardTitle}
+                            alt={
+                              isCookieCakeBundle
+                                ? ""
+                                : course.galleryAlts?.[index]?.trim() || ""
+                            }
                             sizes="(max-width: 720px) 44vw, 24vw"
                           />
                         </div>

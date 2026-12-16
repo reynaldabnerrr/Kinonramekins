@@ -47,7 +47,7 @@ export function SeoPreviewInput(props) {
     docType === "course" && slugCurrent
       ? `/menu/${slugCurrent}`
       : docType === "category" && slugCurrent
-        ? `/menu?kategori=${slugCurrent}`
+        ? `/menu/kategori/${slugCurrent}`
         : "/";
 
   const surface = isDark ? "#1e1713" : "#fff9ee";

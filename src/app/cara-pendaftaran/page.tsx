@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/jsonld";
-import { absoluteUrl } from "@/lib/site-url";
+import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -15,17 +15,26 @@ export async function generateMetadata(): Promise<Metadata> {
     ? "Learn how to order Kinonramekins online baking classes via WhatsApp, access Google Drive video guides, and join WhatsApp Q&A."
     : "Panduan cara daftar kelas baking online Kinonramekins lewat WhatsApp, akses materi Google Drive tanpa batas waktu, dan tanya jawab.";
   const canonical = absoluteUrl("/cara-pendaftaran");
+  const indexable = isIndexingEnabled();
 
   return {
     title,
     description,
     alternates: { canonical },
+    ...(!indexable ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
       locale: en ? "en_US" : "id_ID",
-      images: [{ url: "/images/og-thumbnail.jpg", alt: title }],
+      images: [
+        {
+          url: "/images/og-thumbnail.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

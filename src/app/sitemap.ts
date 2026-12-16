@@ -43,8 +43,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const category of categories) {
     if (category.seo?.noIndex) continue;
-    const hasCourses = courses.some((c) => c.category === category.name);
-    if (!hasCourses) continue;
+    const categoryCourses = courses.filter((c) => c.category === category.name);
+    if (!categoryCourses.length) continue;
+    const rawCatImage = category.seo?.image || categoryCourses[0]?.gallery[0];
+    const categoryImage = rawCatImage
+      ? rawCatImage.startsWith("http")
+        ? rawCatImage
+        : absoluteUrl(rawCatImage)
+      : undefined;
     entries.push({
       url: absoluteUrl(`/menu/kategori/${category.slug}`),
       ...(category.updatedAt
@@ -54,12 +60,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           : {}),
       changeFrequency: "weekly",
       priority: 0.75,
+      ...(categoryImage ? { images: [categoryImage] } : {}),
     });
   }
 
   for (const course of courses) {
     if (course.seo?.noIndex) continue;
-    const primaryImage = course.gallery[0];
+    const primaryImage = course.seo?.image || course.gallery[0];
     const imageUrl = primaryImage
       ? primaryImage.startsWith("http")
         ? primaryImage

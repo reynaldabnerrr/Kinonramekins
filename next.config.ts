@@ -5,6 +5,16 @@ const isIndexable =
     .trim()
     .toLowerCase() === "true";
 
+const studioOrigin = (() => {
+  const raw = process.env.NEXT_PUBLIC_SANITY_STUDIO_URL?.trim();
+  if (!raw) return "https://kinonramekins.sanity.studio";
+  try {
+    return new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`).origin;
+  } catch {
+    return "https://kinonramekins.sanity.studio";
+  }
+})();
+
 const baseSecurityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -47,6 +57,28 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/studio",
+        headers: [
+          ...baseSecurityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          {
+            key: "Cache-Control",
+            value: "private, no-store, no-cache, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/studio/:path*",
+        headers: [
+          ...baseSecurityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          {
+            key: "Cache-Control",
+            value: "private, no-store, no-cache, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/api/:path*",
         headers: [
           ...baseSecurityHeaders,
@@ -64,7 +96,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/studio",
-        destination: "https://kinonramekins.sanity.studio/",
+        destination: `${studioOrigin}/`,
+        permanent: false,
+      },
+      {
+        source: "/studio/:path*",
+        destination: `${studioOrigin}/:path*`,
         permanent: false,
       },
     ];

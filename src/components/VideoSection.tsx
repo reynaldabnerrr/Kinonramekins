@@ -118,8 +118,8 @@ function VideoCard({
           <Image
             src={course.gallery[0]}
             fill
-            sizes="auto, (max-width: 720px) 44vw, (max-width: 1020px) 30vw, 25vw"
-            alt=""
+            sizes="(max-width: 720px) 44vw, (max-width: 1020px) 30vw, 25vw"
+            alt={course.galleryAlts?.[0]?.trim() || ""}
           />
         )}
         {course.badge?.toLowerCase() === "best seller" && (

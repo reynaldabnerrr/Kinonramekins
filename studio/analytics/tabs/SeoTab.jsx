@@ -12,10 +12,12 @@ export default function SeoTab({ seoAudit }) {
       <div className="kr-banner">
         <InfoOutlineIcon style={{ fontSize: "19px", flexShrink: 0 }} />
         <div>
-          <strong>Google Search Console:</strong> Managed directly via the
-          official Google Search Console dashboard after the custom domain is
-          purchased and verified. No Search Console API credentials or Google
-          Cloud Project are required here.
+          <strong>Google Search Console (kinonramekins.com):</strong> Verify
+          ownership for <code>https://kinonramekins.com</code> in Google Search
+          Console (via Cloudflare DNS TXT record or{" "}
+          <code>GOOGLE_SITE_VERIFICATION</code>) after DNS propagates, then
+          enable <code>SITE_INDEXABLE=true</code> before submitting{" "}
+          <code>https://kinonramekins.com/sitemap.xml</code>.
         </div>
       </div>
 
@@ -69,14 +71,24 @@ export default function SeoTab({ seoAudit }) {
                 style={{ fontSize: "19px", flexShrink: 0 }}
               />
               <div>
-                <strong>Sitemap, Robots &amp; Structured Data Readiness:</strong>{" "}
-                Dynamic <code>/sitemap.xml</code>, <code>/robots.txt</code>,
-                dedicated category pages (<code>/menu/kategori/[slug]</code>),
-                and JSON-LD (<code>Organization</code>, <code>WebSite</code>,{" "}
+                <strong>
+                  Production Domain &amp; Technical SEO Readiness (
+                  <code>https://kinonramekins.com</code>):
+                </strong>{" "}
+                Canonical URLs, Open Graph metadata, dynamic{" "}
+                <code>https://kinonramekins.com/sitemap.xml</code>,{" "}
+                <code>https://kinonramekins.com/robots.txt</code>, category
+                landing pages (<code>/menu/kategori/[slug]</code>), and JSON-LD (
+                <code>Organization</code>, <code>WebSite</code>,{" "}
                 <code>Product</code>, <code>ItemList</code>,{" "}
-                <code>BreadcrumbList</code>, <code>FAQPage</code>) are active.
-                Preview deployments stay <code>noindex</code> until{" "}
-                <code>SITE_INDEXABLE=true</code> is enabled at launch.
+                <code>BreadcrumbList</code>, <code>FAQPage</code>) resolve from{" "}
+                <code>NEXT_PUBLIC_SITE_URL</code> / <code>SITE_URL</code>. Preview
+                traffic on <code>workers.dev</code> and all routes stay{" "}
+                <code>noindex</code> until <code>SITE_INDEXABLE=true</code> is
+                enabled at launch, and{" "}
+                <code>SANITY_STUDIO_ANALYTICS_API_URL</code> can be switched to{" "}
+                <code>https://kinonramekins.com/api/analytics</code> once DNS is
+                live.
               </div>
             </div>
 

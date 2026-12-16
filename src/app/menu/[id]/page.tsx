@@ -5,7 +5,11 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getSite } from "@/lib/site";
 import { formatPrice } from "@/lib/catalog";
-import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/jsonld";
+import {
+  buildBreadcrumbJsonLd,
+  buildCourseMetaDescription,
+  buildProductJsonLd,
+} from "@/lib/jsonld";
 import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 import CatalogAddButton from "@/components/CatalogAddButton";
 import BundleAddButton from "@/components/BundleAddButton";
@@ -48,7 +52,7 @@ function getBundleSuggestions(current: Course, courses: Course[], excludeId?: st
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { course, en } = await detail(props);
   const title = course.seo?.title?.trim() || course.name;
-  const description = course.seo?.description?.trim() || course.description;
+  const description = buildCourseMetaDescription(course, en);
   const image =
     course.seo?.image || course.gallery[0] || "/images/og-thumbnail.jpg";
   const canonical = absoluteUrl(`/menu/${course.id}`);
@@ -124,7 +128,7 @@ export default async function Page(props: Props) {
       />
       <Link
         className="back"
-        href={category ? "/menu?kategori=" + category.slug : "/menu"}
+        href={category ? `/menu/kategori/${category.slug}` : "/menu"}
       >
         <ArrowLeft size={17} />
         {category?.name}
