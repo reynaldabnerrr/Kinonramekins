@@ -16,7 +16,7 @@ import type { Course } from "@/types";
 type Props = { params: Promise<{ id: string }> };
 async function detail({ params }: Props) {
   const { id } = await params;
-  const { en, courses, categories, bundles } = await getSite();
+  const { en, courses, categories, bundles } = await getSite(true);
   const course = courses.find((c) => c.id === id);
   if (!course) notFound();
   return {
@@ -100,7 +100,13 @@ export default async function Page(props: Props) {
         {category?.name}
       </Link>
       <div className="split">
-        <Gallery key={c.id} images={c.gallery} name={c.name} />
+        <Gallery
+          key={c.id}
+          images={c.gallery}
+          name={c.name}
+          preview={c.preview}
+          en={en}
+        />
         <article>
           <p className="detail-format">
             {c.kind === "recipe"

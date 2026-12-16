@@ -7,6 +7,8 @@
     "build": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity build",
     "login": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity login",
     "seed": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity exec ./seed.mjs --with-user-token",
+    "seed:home": "node --env-file-if-exists=../.env.local ./node_modules/sanity/bin/sanity exec ./seed-home.mjs --with-user-token",
+    "seed:home:check": "node --env-file-if-exists=../.env.local seed-home.mjs --dry-run",
     "check": "node seed.mjs --dry-run",
     "studio": "npm --prefix studio exec -- sanity dev"
   },

@@ -29,8 +29,4 @@ export function extractCourseTags(
   return extractTags(fields, en) as CourseTag[];
 }
 
-export function isNewMenu(course: { badge: string | null }) {
-  return ["new", "new flavor"].includes(
-    course.badge?.trim().toLowerCase() ?? "",
-  );
-}
+export { isNewMenu } from "@/data/home-menus.mjs";

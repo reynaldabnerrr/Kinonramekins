@@ -11,6 +11,8 @@
     "studio:build": "npm --prefix studio run build",
     "studio:login": "npm --prefix studio run login",
     "studio:seed": "npm --prefix studio run seed",
+    "studio:seed:home": "npm --prefix studio run seed:home",
+    "studio:seed:home:check": "npm --prefix studio run seed:home:check",
     "studio:check": "npm --prefix studio run check",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",

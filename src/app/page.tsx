@@ -1,4 +1,3 @@
-import { isNewMenu } from "@/lib/catalog";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
@@ -16,6 +15,9 @@ import BundleSection from "@/components/BundleSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import { LoadOrderProvider } from "@/components/LoadOrder";
 import Reveal from "@/components/Reveal";
+import { homeLimits } from "@/data/content-limits.mjs";
+import { homeDefaults } from "@/data/home-defaults.mjs";
+import { defaultHomeMenus } from "@/data/home-menus.mjs";
 
 const TALL_REVIEWS = [0, 4, 11, 12, 13, 15, 7, 8];
 const SHORT_REVIEWS = [5, 1, 14, 6, 10, 3, 9, 2];
@@ -54,27 +56,77 @@ function toTrackable(course: {
 }
 
 export default async function Home() {
-  const { en, heroes, picks, courses, bundles } = await getSite();
-  const ordered = [
-    ...picks,
-    ...courses.filter((course) => !picks.some((pick) => pick.id === course.id)),
-  ];
-  const bestSellerCourses = ordered.filter(
-    (course) => course.badge?.trim().toLowerCase() === "best seller",
+  const { en, heroes, picks, courses, bundles, home } = await getSite(true);
+  const automatic = defaultHomeMenus(
+    courses,
+    picks.map((course) => course.id),
   );
-  const newCourses = ordered.filter((course) => isNewMenu(course));
-  const newTitle = en ? "Just added" : "Baru Rilis";
-
-  const christmasCourses = ordered.filter((course) =>
-    course.badge?.trim().toLowerCase().includes("christmas"),
+  function selectMenus(
+    ids: (string | null)[] | null | undefined,
+    fallback: typeof courses,
+  ) {
+    return home?.selectionsReady || ids?.length
+      ? [...new Set(ids ?? [])].flatMap(
+          (id) => courses.find((course) => course.id === id) ?? [],
+        )
+      : fallback;
+  }
+  function sectionTitle(
+    section:
+      { title?: string | null; titleEn?: string | null } | null | undefined,
+    defaults: { title: string; titleEn: string },
+  ) {
+    return (
+      (en && section?.titleEn?.trim()) ||
+      section?.title?.trim() ||
+      (en ? defaults.titleEn : defaults.title)
+    );
+  }
+  const videoCourses = selectMenus(home?.videos?.courses, automatic.videos)
+    .slice(0, homeLimits.videos);
+  const newCourses = selectMenus(home?.latest?.courses, automatic.latest).slice(
+    0,
+    homeLimits.menus,
   );
-  const christmasTitle = en ? "Baked for Christmas" : "Edisi Spesial Natal";
+  const newTitle = sectionTitle(home?.latest, homeDefaults.latest);
+  const christmasCourses = selectMenus(
+    home?.christmas?.courses,
+    automatic.christmas,
+  ).slice(0, homeLimits.menus);
+  const christmasTitle = sectionTitle(home?.christmas, homeDefaults.christmas);
+  const bundleOffer =
+    home?.selectionsReady || home?.bundles?.offer
+      ? bundles.find((bundle) => bundle.id === home.bundles?.offer)
+      : bundles[0];
+  const bundledMenu =
+    home?.selectionsReady || home?.bundles?.product
+      ? courses.find((course) => course.id === home.bundles?.product)
+      : automatic.bundleProduct;
+  const reviewItems = home?.reviews?.items
+    ?.filter(
+      (item) => item.src && item.text && item.width > 0 && item.height > 0,
+    )
+    .slice(0, homeLimits.reviews);
+  const reviewColumns: number[][] = [];
+  if (reviewItems?.length) {
+    for (let index = 0; index < reviewItems.length; index += 2) {
+      const column = [index];
+      if (index + 1 < reviewItems.length) column.push(index + 1);
+      reviewColumns.push(column);
+    }
+  }
 
   return (
     <main id="konten">
       <Spotlight heroes={heroes} en={en} />
-      <VideoSection en={en} courses={bestSellerCourses} />
-      {christmasCourses.length > 0 && (
+      {!home?.videos?.hidden && (
+        <VideoSection
+          en={en}
+          courses={videoCourses}
+          title={sectionTitle(home?.videos, homeDefaults.videos)}
+        />
+      )}
+      {!home?.christmas?.hidden && christmasCourses.length > 0 && (
         <section
           className="christmas-section"
           aria-labelledby="christmas-title"
@@ -114,13 +166,16 @@ export default async function Home() {
           </Reveal>
         </section>
       )}
-      <BundleSection
-        bundles={bundles}
-        menuBundles={courses.filter((c) => c.badge?.toLowerCase() === "bundle")}
-        courses={courses}
-        en={en}
-      />
-      {newCourses.length > 0 && (
+      {!home?.bundles?.hidden && (
+        <BundleSection
+          bundles={bundleOffer ? [bundleOffer] : []}
+          menuBundles={bundledMenu ? [bundledMenu] : []}
+          courses={courses}
+          en={en}
+          title={sectionTitle(home?.bundles, homeDefaults.bundles)}
+        />
+      )}
+      {!home?.latest?.hidden && newCourses.length > 0 && (
         <Reveal as="section" className="shell picks">
           <ItemListTracker
             listId="home_new"
@@ -156,7 +211,19 @@ export default async function Home() {
           </LoadOrderProvider>
         </Reveal>
       )}
-      <ReviewsSection en={en} columns={pickRandomReviewColumns()} />
+      {!home?.reviews?.hidden && (
+        <ReviewsSection
+          en={en}
+          title={sectionTitle(home?.reviews, {
+            title: "Kata mereka",
+            titleEn: "What people said",
+          })}
+          entries={reviewColumns.length ? reviewItems : undefined}
+          columns={
+            reviewColumns.length ? reviewColumns : pickRandomReviewColumns()
+          }
+        />
+      )}
     </main>
   );
 }

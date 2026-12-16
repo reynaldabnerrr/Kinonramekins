@@ -63,7 +63,7 @@ export function HomeSkeleton() {
         <div className="section-heading">
           <Line width="280px" height={42} radius={12} />
         </div>
-        <div className="video-rail">
+        <div className="favorites-grid">
           {Array.from({ length: 5 }, (_, i) => (
             <div className="video-card" key={i}>
               <div className="video-frame skeleton" />

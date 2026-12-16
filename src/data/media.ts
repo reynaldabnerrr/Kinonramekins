@@ -1,11 +1,3 @@
-export const videos = [
-  { slug: "brown-butter-cookie", title: "Brown Butter Cookie", course: "3" },
-  { slug: "levain-cookie", title: "Levain Cookie", course: "2" },
-  { slug: "basque-cheesecake", title: "Basque Cheesecake", course: "29" },
-  { slug: "tiramisu", title: "Tiramisu", course: "30" },
-  { slug: "crunchy-cookies", title: "Crunchy Cookies", course: "4" },
-];
-
 const reviewEntries = [
   {
     width: 895,
@@ -92,5 +84,4 @@ const reviewEntries = [
 export const reviews = reviewEntries.map((entry, index) => ({
   ...entry,
   src: `/reviews/IMG_${6424 + index}.webp`,
-  number: index + 1,
 }));

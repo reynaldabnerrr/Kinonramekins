@@ -1,7 +1,8 @@
-import { defineConfig } from "sanity";
+import { ALL_FIELDS_GROUP, defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { TAG_DEFINITIONS } from "../src/lib/tag-rules.mjs";
 import { TagCheckboxes } from "./TagCheckboxes.js";
+import { homeLimits, previewMaxBytes } from "../src/data/content-limits.mjs";
 
 const required = (r) => r.required();
 const field = (name, title, type = "string", extra = {}) => ({
@@ -20,7 +21,11 @@ const position = field("position", "Urutan", "number", {
   validation: required,
 });
 const ref = (name, title, type = "course") =>
-  field(name, title, "reference", { to: [{ type }], validation: required });
+  field(name, title, "reference", {
+    to: [{ type }],
+    options: { disableNew: true },
+    validation: required,
+  });
 const lines = (name, title) =>
   field(name, title, "array", { of: [{ type: "string" }] });
 const bilingual = (name, title, type = "string") => [
@@ -42,6 +47,42 @@ const rows = (name, title, fields, extra = {}) =>
     ],
     ...extra,
   });
+const grouped = (group, fields) => fields.map((item) => ({ ...item, group }));
+const homeSection = (name, title, fields = []) =>
+  field(name, title, "object", {
+    group: name,
+    options: { collapsible: false },
+    fieldsets: [
+      {
+        name: "heading",
+        title: "Ubah judul (opsional)",
+        options: { collapsible: true, collapsed: true },
+      },
+    ],
+    fields: [
+      ...fields,
+      field("hidden", "Sembunyikan bagian ini", "boolean"),
+      field("title", "Judul bahasa Indonesia", "string", {
+        fieldset: "heading",
+      }),
+      field("titleEn", "Judul bahasa Inggris", "string", {
+        fieldset: "heading",
+        description: "Boleh dikosongkan jika judulnya sama.",
+      }),
+    ],
+  });
+const homeMenus = (title, max, description) =>
+  field("courses", title, "array", {
+    description,
+    of: [
+      {
+        type: "reference",
+        to: [{ type: "course" }],
+        options: { disableNew: true },
+      },
+    ],
+    validation: (rule) => rule.unique().max(max),
+  });
 const doc = (name, title, fields, extra = {}) => ({
   type: "document",
   name,
@@ -59,63 +100,126 @@ const category = doc("category", "Kategori", [
 ]);
 const course = doc(
   "course",
-  "Kelas dan resep",
+  "Menu",
   [
-    text("name", "Nama menu"),
-    field("slug", "Alamat menu", "slug", {
-      options: { source: "name" },
-      description: "Jangan ubah alamat yang sudah dibagikan.",
-      validation: required,
-    }),
-    field("kind", "Jenis", "string", {
-      options: {
-        list: [
-          { title: "Kelas video + resep", value: "class" },
-          { title: "Resep satuan", value: "recipe" },
+    ...grouped("main", [
+      text("name", "Nama menu"),
+      ref("category", "Kategori", "category"),
+      price,
+      field("kind", "Jenis menu", "string", {
+        options: {
+          list: [
+            { title: "Kelas video + resep", value: "class" },
+            { title: "Resep satuan", value: "recipe" },
+          ],
+        },
+        initialValue: "class",
+        validation: required,
+      }),
+      field("badge", "Label menu", "string", {
+        description: "Pilih label khusus menu atau kosongkan jika tidak ada.",
+        options: {
+          list: [
+            { title: "Best Seller", value: "Best Seller" },
+            { title: "New", value: "New" },
+            { title: "New flavor", value: "New flavor" },
+            { title: "Christmas Special", value: "Christmas Special" },
+            { title: "Bundle", value: "Bundle" },
+          ],
+        },
+      }),
+      field("tags", "Kriteria resep", "array", {
+        description:
+          "Centang kriteria menu yang diinginkan. Badge otomatis tampil di website.",
+        of: [{ type: "string" }],
+        options: {
+          list: TAG_DEFINITIONS.map((t) => ({
+            title: t.studioTitle,
+            value: t.key,
+          })),
+        },
+        components: {
+          input: TagCheckboxes,
+        },
+      }),
+    ]),
+    ...grouped("media", [
+      field("previewVideo", "Unggah video pratinjau", "file", {
+        description:
+          "Pilih satu MP4 maksimal 20 MB. Setelah Publish, video tampil di halaman menu ini.",
+        options: { accept: "video/mp4" },
+        fields: [
+          field("poster", "Sampul video (opsional)", "image", {
+            description:
+              "Jika kosong, galeri di halaman menu memakai cuplikan dari video.",
+          }),
         ],
+        validation: (rule) =>
+          rule.custom(async (value, context) => {
+            if (!value?.asset?._ref) return true;
+            const asset = await context
+              .getClient({ apiVersion: "2025-02-19" })
+              .fetch(
+                '*[_id == $id && _type == "sanity.fileAsset"][0]{mimeType,size}',
+                { id: value.asset._ref },
+              );
+            if (asset?.mimeType !== "video/mp4")
+              return "Pilih video berformat MP4.";
+            return (
+              asset.size <= previewMaxBytes || "Ukuran video maksimal 20 MB."
+            );
+          }),
+      }),
+      field("hideBuiltInPreview", "Pengaturan klip lama", "boolean", {
+        hidden: true,
+        readOnly: true,
+      }),
+      field("gallery", "Foto menu", "array", {
+        description:
+          "Geser foto untuk mengatur urutan. Foto pertama menjadi sampul.",
+        of: [{ type: "image", validation: required }],
+        validation: (r) => r.required().min(1),
+      }),
+    ]),
+    ...grouped("copy", [
+      ...bilingual("description", "Deskripsi", "text"),
+      ...bilingual("components", "Isi resep", "text"),
+      {
+        ...lines("facilities", "Tambahan bahasa Indonesia"),
+        fieldset: "extras",
       },
-      initialValue: "class",
-      validation: required,
-    }),
-    ref("category", "Kategori", "category"),
-    price,
-    position,
-    field("badge", "Label", "string", {
-      description: "Pilih label khusus menu atau kosongkan jika tidak ada.",
-      options: {
-        list: [
-          { title: "Best Seller", value: "Best Seller" },
-          { title: "New", value: "New" },
-          { title: "New flavor", value: "New flavor" },
-          { title: "Christmas Special", value: "Christmas Special" },
-          { title: "Bundle", value: "Bundle" },
-        ],
+      {
+        ...lines("facilitiesEn", "Tambahan bahasa Inggris"),
+        fieldset: "extras",
       },
-    }),
-    field("tags", "Badge kriteria", "array", {
-      description:
-        "Centang kriteria menu yang diinginkan. Badge otomatis tampil di website.",
-      of: [{ type: "string" }],
-      options: {
-        list: TAG_DEFINITIONS.map((t) => ({
-          title: t.studioTitle,
-          value: t.key,
-        })),
-      },
-      components: {
-        input: TagCheckboxes,
-      },
-    }),
-    field("gallery", "Foto (foto pertama menjadi sampul)", "array", {
-      of: [{ type: "image", validation: required }],
-      validation: (r) => r.required().min(1),
-    }),
-    ...bilingual("description", "Deskripsi", "text"),
-    ...bilingual("components", "Isi resep", "text"),
-    lines("facilities", "Fasilitas tambahan atau isi resep satuan (ID)"),
-    lines("facilitiesEn", "Fasilitas tambahan atau isi resep satuan (EN)"),
+    ]),
+    ...grouped("advanced", [
+      field("slug", "Alamat menu", "slug", {
+        options: { source: "name" },
+        description:
+          "Tekan Generate saat membuat menu baru. Pertahankan alamat menu yang sudah dibagikan.",
+        validation: required,
+      }),
+      position,
+    ]),
   ],
   {
+    fieldsets: [
+      {
+        name: "extras",
+        title: "Tambahan khusus menu (opsional)",
+        description:
+          "Isi jika menu ini punya bonus atau fasilitas khusus. Poinnya tampil di bagian Yang kamu dapat. Daftar resep diisi lewat kolom Isi resep.",
+        options: { collapsible: true, collapsed: true },
+      },
+    ],
+    groups: [
+      { name: "main", title: "Info menu", default: true },
+      { name: "media", title: "Foto & video" },
+      { name: "copy", title: "Deskripsi & isi" },
+      { name: "advanced", title: "Alamat & urutan" },
+      { ...ALL_FIELDS_GROUP, hidden: true },
+    ],
     preview: {
       select: { title: "name", subtitle: "category.name", media: "gallery.0" },
     },
@@ -139,42 +243,133 @@ const bundle = doc(
       ),
   },
 );
-const settings = doc("storefront", "Pengaturan toko", [
-  field("whatsapp", "WhatsApp dengan kode negara", "string", {
-    validation: (r) => r.required().regex(/^\+?[1-9][\d -]{7,20}$/),
-  }),
-  text("instagram", "Instagram"),
-  rows(
-    "heroes",
-    "Sorotan beranda",
-    [
-      ref("course", "Menu"),
-      field("photo", "Foto utama", "image"),
-      field("style", "Tampilan", "string", {
-        options: {
-          list: [
-            { title: "A · Latar krem", value: "light" },
-            { title: "E · Foto penuh", value: "dark" },
+const settings = doc(
+  "storefront",
+  "Pengaturan toko",
+  [
+    field("whatsapp", "WhatsApp dengan kode negara", "string", {
+      group: "contact",
+      validation: (r) => r.required().regex(/^\+?[1-9][\d -]{7,20}$/),
+    }),
+    { ...text("instagram", "Instagram"), group: "contact" },
+    rows(
+      "heroes",
+      "Sorotan utama",
+      [
+        ref("course", "Menu yang disorot"),
+        field("photo", "Foto sorotan", "image", {
+          description:
+            "Jika kosong, foto pertama dari menu yang dipilih akan dipakai.",
+        }),
+        ...story,
+        field("style", "Latar foto", "string", {
+          options: {
+            list: [
+              { title: "Latar krem", value: "light" },
+              { title: "Foto penuh", value: "dark" },
+            ],
+          },
+          initialValue: "light",
+          validation: required,
+        }),
+      ],
+      { group: "hero", validation: (r) => r.required().min(1).max(1) },
+    ),
+    field("picks", "Urutan lama beranda", "array", {
+      hidden: true,
+      readOnly: true,
+      of: [{ type: "reference", to: [{ type: "course" }] }],
+    }),
+    field("home", "Bagian beranda", "object", {
+      group: "home",
+      options: { collapsible: false },
+      groups: [
+        { name: "videos", title: "Menu Favorit", default: true },
+        { name: "christmas", title: "Menu Natal" },
+        { name: "latest", title: "Baru rilis" },
+        { name: "bundles", title: "Paket" },
+        { ...ALL_FIELDS_GROUP, hidden: true },
+      ],
+      fields: [
+        field("selectionsReady", "Daftar beranda sudah diisi", "boolean", {
+          hidden: true,
+          readOnly: true,
+        }),
+        homeSection("videos", "Menu Favorit", [
+          homeMenus(
+            "Menu yang tampil",
+            homeLimits.videos,
+            "Pilih hingga 5 menu dan geser untuk mengurutkan. Menu tanpa video memakai foto pertama.",
+          ),
+        ]),
+        homeSection("christmas", "Edisi Spesial Natal", [
+          homeMenus(
+            "Menu yang tampil",
+            homeLimits.menus,
+            "Pilih hingga 4 menu dan geser untuk mengurutkan.",
+          ),
+        ]),
+        homeSection("latest", "Baru Rilis", [
+          homeMenus(
+            "Menu yang tampil",
+            homeLimits.menus,
+            "Pilih hingga 4 menu dan geser untuk mengurutkan.",
+          ),
+        ]),
+        homeSection("bundles", "Paket Bundling", [
+          field("offer", "Paket dua menu dengan diskon", "reference", {
+            to: [{ type: "bundle" }],
+            options: { disableNew: true },
+          }),
+          field("product", "Menu yang dijual sebagai satu paket", "reference", {
+            to: [{ type: "course" }],
+            options: {
+              disableNew: true,
+              filter: 'badge == "Bundle" || description match "bundling*"',
+            },
+          }),
+        ]),
+        field("reviews", "Testimoni lama", "object", {
+          hidden: true,
+          readOnly: true,
+          fields: [
+            field("hidden", "Sembunyikan", "boolean"),
+            field("title", "Judul"),
+            field("titleEn", "Judul (EN)"),
+            rows("items", "Foto testimoni", [
+              field("photo", "Foto", "image"),
+              field("text", "Isi testimoni", "text"),
+            ]),
           ],
-        },
-        initialValue: "light",
-        validation: required,
-      }),
-      ...story,
+        }),
+      ],
+    }),
+    {
+      ...lines("facilities", "Yang didapat di semua kelas (ID)"),
+      group: "ordering",
+      description: "Diisi sekali dan otomatis tampil di setiap halaman kelas.",
+    },
+    {
+      ...lines("facilitiesEn", "Yang didapat di semua kelas (EN)"),
+      group: "ordering",
+    },
+    rows("steps", "Cara daftar", story, {
+      group: "ordering",
+      validation: (r) => r.required().min(1),
+    }),
+    rows("faq", "Tanya jawab", story, { group: "ordering" }),
+  ],
+  {
+    preview: { prepare: () => ({ title: "Beranda & pengaturan toko" }) },
+    groups: [
+      { name: "home", title: "Beranda", default: true },
+      { name: "hero", title: "Sorotan utama" },
+      { name: "ordering", title: "Cara daftar & FAQ" },
+      { name: "contact", title: "Kontak" },
+      { ...ALL_FIELDS_GROUP, hidden: true },
     ],
-    { validation: (r) => r.required().min(1).max(1) },
-  ),
-  field("picks", "Pilihan beranda", "array", {
-    of: [{ type: "reference", to: [{ type: "course" }] }],
-    validation: (r) => r.unique().max(8),
-  }),
-  lines("facilities", "Fasilitas semua kelas (ID)"),
-  lines("facilitiesEn", "Fasilitas semua kelas (EN)"),
-  rows("steps", "Cara daftar", story, {
-    validation: (r) => r.required().min(1),
-  }),
-  rows("faq", "Tanya jawab", story),
-]);
+  },
+);
 export default defineConfig({
   name: "kinonramekins",
   title: "Kinonramekins",
@@ -187,11 +382,12 @@ export default defineConfig({
           .title("Kinonramekins")
           .items([
             S.listItem()
-              .title("Beranda, pendaftaran & kontak")
+              .id("berandaPendaftaranKontak")
+              .title("Beranda & pengaturan toko")
               .child(
                 S.document().schemaType("storefront").documentId("storefront"),
               ),
-            ...["course", "category", "bundle"].map((type) =>
+            ...["course", "bundle", "category"].map((type) =>
               S.documentTypeListItem(type),
             ),
           ]),

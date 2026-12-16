@@ -29,14 +29,23 @@ export interface Course {
   gallery: string[];
   badge: string | null;
   tags?: CourseTag[];
+  preview?: { src: string; poster?: string };
   bundleWith?: { courseId: string; bundlePrice: number; label?: string };
 }
 
 export interface BundleDeal {
+  id?: string;
   label: string;
   first: Course;
   second: Course;
   normalPrice: number;
   bundlePrice: number;
   saving: number;
+}
+
+export interface ReviewImage {
+  src: string;
+  text: string;
+  width: number;
+  height: number;
 }

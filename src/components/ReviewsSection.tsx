@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { reviews } from "@/data/media";
+import type { ReviewImage } from "@/types";
 import { LoadOrderProvider, OrderedImage } from "./LoadOrder";
 import Reveal from "./Reveal";
 
@@ -17,10 +18,14 @@ const DEFAULT_COLUMNS: [number, number][] = [
 
 export default function ReviewsSection({
   en,
+  title,
+  entries = reviews,
   columns = DEFAULT_COLUMNS,
 }: {
   en: boolean;
-  columns?: [number, number][];
+  title: string;
+  entries?: ReviewImage[];
+  columns?: number[][];
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -29,29 +34,27 @@ export default function ReviewsSection({
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal();
   }, [selected]);
 
-  const review = selected === null ? null : reviews[selected];
+  const review = selected === null ? null : entries[selected];
 
   return (
     <section className="reviews-section" aria-labelledby="reviews-title">
       <Reveal className="shell">
         <div className="section-heading reviews-heading">
-          <h2 id="reviews-title">
-            {en ? "What people said" : "Kata mereka"}
-          </h2>
+          <h2 id="reviews-title">{title}</h2>
         </div>
         <LoadOrderProvider>
           <div className="review-collage">
             {columns.map((pair, colIndex) => (
               <div key={colIndex} className="review-col">
                 {pair.map((index, rowIndex) => {
-                  const entry = reviews[index];
+                  const entry = entries[index];
                   return (
                     <button
-                      key={entry.src}
+                      key={index}
                       type="button"
                       className="review-shot"
                       onClick={() => setSelected(index)}
-                      aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${entry.number}`}
+                      aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${index + 1}`}
                     >
                       <OrderedImage
                         order={colIndex * 2 + rowIndex}
@@ -82,19 +85,19 @@ export default function ReviewsSection({
           if (selected === null) return;
           if (event.key === "ArrowRight") {
             event.preventDefault();
-            setSelected((selected + 1) % reviews.length);
+            setSelected((selected + 1) % entries.length);
           }
           if (event.key === "ArrowLeft") {
             event.preventDefault();
-            setSelected((selected - 1 + reviews.length) % reviews.length);
+            setSelected((selected - 1 + entries.length) % entries.length);
           }
         }}
       >
         <div className="review-dialog-inner">
           <div className="review-dialog-header">
             <h2 id="review-dialog-title">
-              {en ? "Testimonial" : "Testimoni"} {review?.number} /{" "}
-              {reviews.length}
+              {en ? "Testimonial" : "Testimoni"} {(selected ?? 0) + 1} /{" "}
+              {entries.length}
             </h2>
             <button
               type="button"
@@ -123,7 +126,7 @@ export default function ReviewsSection({
               aria-label={en ? "Previous testimonial" : "Testimoni sebelumnya"}
               onClick={() =>
                 setSelected(
-                  ((selected ?? 0) - 1 + reviews.length) % reviews.length,
+                  ((selected ?? 0) - 1 + entries.length) % entries.length,
                 )
               }
             >
@@ -134,7 +137,7 @@ export default function ReviewsSection({
               className="round"
               aria-label={en ? "Next testimonial" : "Testimoni berikutnya"}
               onClick={() =>
-                setSelected(((selected ?? 0) + 1) % reviews.length)
+                setSelected(((selected ?? 0) + 1) % entries.length)
               }
             >
               <ArrowRight size={20} />

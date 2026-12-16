@@ -11,11 +11,13 @@ export default function BundleSection({
   menuBundles,
   courses = [],
   en,
+  title,
 }: {
   bundles: BundleDeal[];
   menuBundles: Course[];
   courses?: Course[];
   en: boolean;
+  title: string;
 }) {
   if (!bundles.length && !menuBundles.length) return null;
   const cookieBarsOnly = courses.find((c) => c.id === "34");
@@ -27,7 +29,7 @@ export default function BundleSection({
       aria-labelledby="bundle-title"
     >
       <div className="section-heading">
-        <h2 id="bundle-title">{en ? "Bundle Package" : "Paket Bundling"}</h2>
+        <h2 id="bundle-title">{title}</h2>
       </div>
       <div className="bundle-list">
         {bundles.map((bundle) => {

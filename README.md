@@ -37,6 +37,16 @@ npm run studio:dev
 
 `studio:check` membuat dokumen di memori dan menguji kueri GROQ website secara lokal. `studio:seed` mengunggah foto lalu menjalankan transaksi `createIfNotExists`. Dokumen terbit yang sudah ada dengan ID sama tetap dipertahankan. Jalankan impor hanya untuk pengisian awal atau pemulihan, karena impor ulang bisa mengembalikan dokumen yang sengaja dihapus. Saat project ID aktif, website memerlukan dokumen `storefront` yang sudah terbit. Kosongkan ID untuk kembali ke mode lokal.
 
+## Edit beranda dan video menu
+
+Buka **Beranda & pengaturan toko → Beranda** di Studio. Pilih tab **Menu Favorit**, **Menu Natal**, **Baru rilis**, atau **Paket**. Daftarnya berisi item yang sedang ditampilkan. Tambah, hapus, atau geser item, lalu klik **Publish**. Tab **Sorotan utama** memuat satu hero. Batasnya lima menu favorit, empat menu Natal, empat menu baru, satu paket diskon, dan satu produk bundling.
+
+Buka **Menu → pilih menu → Foto & video** untuk mengunggah satu cuplikan publik MP4 maksimal 20 MB. Gunakan H.264 dengan durasi sekitar 10–30 detik. Video dan sampulnya diambil dari Sanity. Setelah klik **Publish**, video tersedia di detail menu dan di kartu yang dipilih untuk Menu Favorit. Jika video dihapus, kartu Menu Favorit memakai foto pertama menu.
+
+Di tab **Deskripsi & isi**, gunakan **Isi resep** untuk menjelaskan resep yang dijual. Buka **Tambahan khusus menu (opsional)** jika ada bonus khusus yang perlu tampil di bagian **Yang kamu dapat**. Poin yang berlaku untuk seluruh kelas diatur sekali di tab **Cara daftar & FAQ**.
+
+Untuk dataset lama, gunakan `npm run studio:seed:home:check` untuk memeriksa isi awal. Jalankan `npm run studio:seed:home` setelah login CLI untuk menautkan cuplikan publik lama dan mengisi daftar Beranda sesuai urutan yang sedang tampil. Pilihan dan video yang sudah disimpan dipertahankan. Testimoni dikelola sebagai konten tetap di website.
+
 ## Pemeriksaan
 
 ```sh

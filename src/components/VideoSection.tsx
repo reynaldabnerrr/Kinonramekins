@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { videos } from "@/data/media";
 import { formatPrice } from "@/lib/catalog";
 import { trackSelectItem } from "@/lib/gtag";
 import type { Course } from "@/types";
@@ -11,24 +11,19 @@ import CatalogAddButton from "./CatalogAddButton";
 import ItemListTracker from "./ItemListTracker";
 import Reveal from "./Reveal";
 
-function VideoCard({
-  item,
-  course,
-  index,
+function FavoriteVideo({
+  preview,
+  name,
   en,
-  listId,
-  listName,
 }: {
-  item: (typeof videos)[number];
-  course: Course;
-  index: number;
+  preview: NonNullable<Course["preview"]>;
+  name: string;
   en: boolean;
-  listId: string;
-  listName: string;
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const { src, poster } = preview;
 
   useEffect(() => {
     const video = player.current;
@@ -37,7 +32,7 @@ function VideoCard({
     function syncPlayback() {
       if (!video) return;
       if (visible && !document.hidden && !pausedByUser.current) {
-        if (!video.getAttribute("src")) video.src = `/videos/${item.slug}.mp4`;
+        if (!video.getAttribute("src")) video.src = src;
         void video.play().catch(() => {});
       } else video.pause();
     }
@@ -55,43 +50,81 @@ function VideoCard({
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
     };
-  }, [item.slug]);
+  }, [src]);
 
+  return (
+    <>
+      <video
+        ref={player}
+        poster={poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={name}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        className="video-toggle"
+        aria-label={`${playing ? (en ? "Pause" : "Jeda") : en ? "Play" : "Putar"} ${name}`}
+        onClick={() => {
+          const video = player.current;
+          if (!video) return;
+          if (video.paused) {
+            pausedByUser.current = false;
+            if (!video.getAttribute("src")) video.src = src;
+            void video.play().catch(() => {});
+          } else {
+            pausedByUser.current = true;
+            video.pause();
+          }
+        }}
+      >
+        {playing ? <Pause size={18} /> : <Play size={18} />}
+      </button>
+    </>
+  );
+}
+
+function VideoCard({
+  course,
+  index,
+  en,
+  listId,
+  listName,
+}: {
+  course: Course;
+  index: number;
+  en: boolean;
+  listId: string;
+  listName: string;
+}) {
   return (
     <article className="video-card" data-reveal-item="">
       <div className="video-frame">
-        <video
-          ref={player}
-          poster={`/videos/${item.slug}.jpg`}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label={course.name}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        />
-        <span className="menu-ribbon menu-ribbon-best">Best Seller</span>
-        <button
-          className="video-toggle"
-          aria-label={`${playing ? (en ? "Pause" : "Jeda") : en ? "Play" : "Putar"} ${course.name}`}
-          onClick={() => {
-            const video = player.current;
-            if (!video) return;
-            if (video.paused) {
-              pausedByUser.current = false;
-              if (!video.getAttribute("src"))
-                video.src = `/videos/${item.slug}.mp4`;
-              void video.play().catch(() => {});
-            } else {
-              pausedByUser.current = true;
-              video.pause();
-            }
-          }}
-        >
-          {playing ? <Pause size={18} /> : <Play size={18} />}
-        </button>
+        {course.preview ? (
+          <FavoriteVideo
+            key={course.preview.src}
+            preview={{
+              ...course.preview,
+              poster: course.preview.poster || course.gallery[0],
+            }}
+            name={course.name}
+            en={en}
+          />
+        ) : (
+          <Image
+            src={course.gallery[0]}
+            fill
+            sizes="auto, (max-width: 720px) 44vw, (max-width: 1020px) 30vw, 25vw"
+            alt=""
+          />
+        )}
+        {course.badge?.toLowerCase() === "best seller" && (
+          <span className="menu-ribbon menu-ribbon-best">Best Seller</span>
+        )}
       </div>
       <div className="video-meta">
         <small>{course.category}</small>
@@ -130,25 +163,16 @@ function VideoCard({
 
 export default function VideoSection({
   en,
-  courses = [],
+  courses,
+  title,
 }: {
   en: boolean;
-  courses?: Course[];
+  courses: Course[];
+  title: string;
 }) {
-  const entries = courses
-    .map((course) => {
-      const item = videos.find((v) => v.course === course.id);
-      return item ? { item, course } : null;
-    })
-    .filter(
-      (entry): entry is { item: (typeof videos)[number]; course: Course } =>
-        Boolean(entry),
-    );
-
-  if (!entries.length) return null;
+  if (!courses.length) return null;
 
   const listId = "home_best_seller";
-  const title = en ? "Crowd favorites" : "Menu Favorit";
 
   return (
     <Reveal
@@ -159,12 +183,12 @@ export default function VideoSection({
       <ItemListTracker
         listId={listId}
         listName={title}
-        courses={entries.map((entry) => ({
-          id: entry.course.id,
-          name: entry.course.name,
-          category: entry.course.category,
-          kind: entry.course.kind,
-          price: entry.course.price,
+        courses={courses.map((course) => ({
+          id: course.id,
+          name: course.name,
+          category: course.category,
+          kind: course.kind,
+          price: course.price,
         }))}
       />
       <div className="section-heading">
@@ -174,16 +198,10 @@ export default function VideoSection({
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
-      <div
-        className="video-rail"
-        tabIndex={0}
-        role="region"
-        aria-label={title}
-      >
-        {entries.map(({ item, course }, index) => (
+      <div className="favorites-grid">
+        {courses.map((course, index) => (
           <VideoCard
-            key={item.slug}
-            item={item}
+            key={course.id}
             course={course}
             index={index}
             en={en}
