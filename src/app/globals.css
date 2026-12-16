@@ -2333,13 +2333,38 @@ body:has(.cart-drawer[open]) {
 }
 .reviews-heading {
   margin-bottom: 18px;
+  align-items: center;
+}
+.reviews-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.reviews-nav .round:disabled {
+  opacity: 0.32;
+  pointer-events: none;
 }
 .review-collage {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(224px, 21.5vw, 270px);
   align-items: center;
   gap: 14px;
-  padding: 10px 0 14px;
+  padding: 12px 6px 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  user-select: none;
+  cursor: grab;
+}
+.review-collage::-webkit-scrollbar {
+  display: none;
+}
+.review-collage[data-dragging="true"] {
+  cursor: grabbing;
 }
 .review-col {
   display: flex;
@@ -2354,35 +2379,54 @@ body:has(.cart-drawer[open]) {
   border: 0;
   padding: 0;
   background: transparent;
-  filter: drop-shadow(0 5px 12px #24120d17);
-  cursor: zoom-in;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transform: rotate(
+    calc(var(--base-tilt, 0deg) + var(--sway-dir, 1) * var(--review-sway, 0deg))
+  );
+  will-change: transform;
 }
 .review-shot img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px;
+  box-shadow: 0 6px 16px #24120d16;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .review-col:nth-child(odd) .review-shot:first-child {
-  transform: rotate(-1.3deg) translateX(-2px);
+  --base-tilt: -0.9deg;
+  --sway-dir: 1;
 }
 .review-col:nth-child(odd) .review-shot:last-child {
-  transform: rotate(1.1deg) translateX(3px);
+  --base-tilt: 0.8deg;
+  --sway-dir: -0.75;
 }
 .review-col:nth-child(even) .review-shot:first-child {
-  transform: rotate(1.2deg) translateX(3px);
+  --base-tilt: 0.9deg;
+  --sway-dir: 0.85;
 }
 .review-col:nth-child(even) .review-shot:last-child {
-  transform: rotate(-1deg) translateX(-2px);
+  --base-tilt: -0.8deg;
+  --sway-dir: -1;
 }
-.review-shot:hover,
-.review-shot:focus-visible {
-  z-index: 6;
-  transform: rotate(0deg) translateY(-3px) scale(1.04) !important;
-  filter: drop-shadow(0 12px 24px #24120d26);
+@media (hover: hover) and (pointer: fine) {
+  .review-collage:not([data-dragging="true"]) .review-shot {
+    cursor: zoom-in;
+  }
+  .review-collage:not([data-dragging="true"]) .review-shot:hover,
+  .review-shot:focus-visible {
+    z-index: 6;
+  }
+  .review-collage:not([data-dragging="true"]) .review-shot:hover img,
+  .review-shot:focus-visible img {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 24px #24120d26;
+  }
 }
 .review-expanded img {
   object-fit: contain;
@@ -2501,10 +2545,7 @@ body:has(.language-modal[open], .review-dialog[open]) {
     scroll-snap-align: start;
   }
   .review-collage {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .review-col:nth-child(n + 4) {
-    display: none;
+    grid-auto-columns: clamp(205px, 28vw, 250px);
   }
 }
 @media (max-width: 720px) {
@@ -2771,18 +2812,24 @@ html {
     width: 100%;
   }
   .review-collage {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 6px 0 10px;
-  }
-  .review-col:nth-child(n + 3) {
-    display: none;
+    grid-auto-columns: clamp(210px, 68vw, 256px);
+    gap: 12px;
+    padding: 8px 4px 12px;
   }
   .review-col {
     gap: 10px;
   }
-  .review-col .review-shot {
-    transform: none;
+  .review-col:nth-child(odd) .review-shot:first-child {
+    --base-tilt: -0.6deg;
+  }
+  .review-col:nth-child(odd) .review-shot:last-child {
+    --base-tilt: 0.55deg;
+  }
+  .review-col:nth-child(even) .review-shot:first-child {
+    --base-tilt: 0.6deg;
+  }
+  .review-col:nth-child(even) .review-shot:last-child {
+    --base-tilt: -0.55deg;
   }
   .card-stamp {
     width: 52px;
