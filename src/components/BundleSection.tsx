@@ -9,13 +9,16 @@ import TrackedCourseLink from "./TrackedCourseLink";
 export default function BundleSection({
   bundles,
   menuBundles,
+  courses = [],
   en,
 }: {
   bundles: BundleDeal[];
   menuBundles: Course[];
+  courses?: Course[];
   en: boolean;
 }) {
   if (!bundles.length && !menuBundles.length) return null;
+  const cookieBarsOnly = courses.find((c) => c.id === "34");
 
   return (
     <Reveal
@@ -67,69 +70,109 @@ export default function BundleSection({
                     ? `Get both classes together with ${formatPrice(bundle.saving)} off automatically at checkout.`
                     : `Ambil dua kelas ini sekaligus dengan harga paket—potongan ${formatPrice(bundle.saving)} langsung terhitung di keranjang.`}
                 </p>
-                <div className="bundle-prices">
-                  <s>{formatPrice(bundle.normalPrice)}</s>
-                  <strong>{formatPrice(bundle.bundlePrice)}</strong>
+                <div className="bundle-footer">
+                  <div className="bundle-prices">
+                    <s>{formatPrice(bundle.normalPrice)}</s>
+                    <strong>{formatPrice(bundle.bundlePrice)}</strong>
+                  </div>
+                  <BundleAddButton
+                    first={bundle.first}
+                    second={bundle.second}
+                    bundlePrice={bundle.bundlePrice}
+                    en={en}
+                    compact
+                    placement="home_bundle_section"
+                  />
                 </div>
-                <BundleAddButton
-                  first={bundle.first}
-                  second={bundle.second}
-                  bundlePrice={bundle.bundlePrice}
-                  en={en}
-                  placement="home_bundle_section"
-                />
               </div>
             </article>
           );
         })}
-        {menuBundles.map((course, bundleIndex) => (
-          <article className="bundle-row" key={course.id}>
-            <div className="bundle-pair">
-              <LoadOrderProvider>
-                {course.gallery.slice(0, 2).map((src, index) => (
+        {menuBundles.map((course, bundleIndex) => {
+          const isCookieCakeBundle = course.id === "26";
+          const secondCourse =
+            isCookieCakeBundle && cookieBarsOnly ? cookieBarsOnly : course;
+          return (
+            <article className="bundle-row" key={course.id}>
+              <div className="bundle-pair">
+                <LoadOrderProvider>
+                  {course.gallery.slice(0, 2).map((src, index) => {
+                    const cardCourse = index === 1 ? secondCourse : course;
+                    const cardTitle = isCookieCakeBundle
+                      ? index === 0
+                        ? "Brown Butter Chocolate Cookie Birthday Cake"
+                        : en
+                          ? "Cookie Bars only"
+                          : "Cookie Bars saja"
+                      : course.name;
+                    return (
+                      <TrackedCourseLink
+                        className="bundle-card"
+                        course={cardCourse}
+                        listId="home_bundle"
+                        listName={course.name}
+                        index={index + 1}
+                        key={src}
+                        ariaLabel={cardTitle}
+                      >
+                        <div className="photo">
+                          <OrderedImage
+                            fill
+                            order={index}
+                            src={src}
+                            alt={cardTitle}
+                            sizes="(max-width: 720px) 44vw, 24vw"
+                          />
+                        </div>
+                        {isCookieCakeBundle && (
+                          <>
+                            <small>{cardCourse.category}</small>
+                            <h3>{cardTitle}</h3>
+                            <span className="bundle-single-price">
+                              {index === 0
+                                ? en
+                                  ? "Included in bundle"
+                                  : "Dalam paket"
+                                : formatPrice(secondCourse.price)}
+                            </span>
+                          </>
+                        )}
+                      </TrackedCourseLink>
+                    );
+                  })}
+                </LoadOrderProvider>
+              </div>
+              <div className="bundle-summary">
+                <h3>
                   <TrackedCourseLink
-                    className="bundle-card"
                     course={course}
                     listId="home_bundle"
                     listName={course.name}
                     index={bundleIndex + 1}
-                    key={src}
-                    ariaLabel={course.name}
                   >
-                    <div className="photo">
-                      <OrderedImage
-                        fill
-                        order={index}
-                        src={src}
-                        alt=""
-                        sizes="(max-width: 720px) 44vw, 24vw"
-                      />
-                    </div>
+                    {course.name}
                   </TrackedCourseLink>
-                ))}
-              </LoadOrderProvider>
-            </div>
-            <div className="bundle-summary">
-              <h3>
-                <TrackedCourseLink
-                  course={course}
-                  listId="home_bundle"
-                  listName={course.name}
-                  index={bundleIndex + 1}
-                >
-                  {course.name}
-                </TrackedCourseLink>
-              </h3>
-              <div className="bundle-prices">
-                <strong>{formatPrice(course.price)}</strong>
+                </h3>
+                <p className="bundle-desc">
+                  {isCookieCakeBundle && cookieBarsOnly
+                    ? en
+                      ? `2-menu bundle for ${formatPrice(course.price)}, or get Cookie Bars only for ${formatPrice(cookieBarsOnly.price)}.`
+                      : `Bundling 2 menu ${formatPrice(course.price)}, atau pilih Cookie Bars saja ${formatPrice(cookieBarsOnly.price)}.`
+                    : course.description}
+                </p>
+                <div className="bundle-footer">
+                  <div className="bundle-prices">
+                    <strong>{formatPrice(course.price)}</strong>
+                  </div>
+                  <CatalogAddButton
+                    course={course}
+                    bundlePlacement="home_bundle_section"
+                  />
+                </div>
               </div>
-              <CatalogAddButton
-                course={course}
-                bundlePlacement="home_bundle_section"
-              />
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </Reveal>
   );

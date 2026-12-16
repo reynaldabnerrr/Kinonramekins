@@ -44,7 +44,7 @@ export function extractCourseTags(
     });
   }
 
-  if (/no[\s-]?mixer/i.test(text)) {
+  if (/no[\s-]?mixer|tanpa\s+mi[xk]ser/i.test(text)) {
     tags.push({
       key: "no-mixer",
       filter: "no-mixer",
@@ -72,7 +72,7 @@ export function extractCourseTags(
     });
   }
 
-  if (/\b(?:beginner|pemula)\b/i.test(text)) {
+  if (/\b(?:beginners?|pemula)\b/i.test(text)) {
     tags.push({
       key: "beginner",
       filter: "beginner",

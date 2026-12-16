@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { Instagram } from "lucide-react";
 import "@fontsource-variable/quicksand";
 import "./globals.css";
@@ -12,15 +12,63 @@ import MetaPixel from "@/components/MetaPixel";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { getSite } from "@/lib/site";
 export const viewport: Viewport = { themeColor: "#fff9ee" };
-export const metadata: Metadata = {
-  title: {
-    default: "Kinonramekins | Kelas Baking Online & Resep Kue",
-    template: "%s | Kinonramekins",
-  },
-  description:
-    "Belajar membuat cookies, cake, roti, dan pastry dari rumah dengan video, resep tertulis, dan konsultasi WhatsApp.",
-  icons: { icon: "/images/favicon.png" },
-};
+
+async function resolveMetadataBase(): Promise<URL | undefined> {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) {
+    try {
+      return new URL(configured);
+    } catch {
+      // Fall back to request host headers when env value is invalid.
+    }
+  }
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host) return undefined;
+  const proto =
+    h.get("x-forwarded-proto") ??
+    (/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host) ? "http" : "https");
+  try {
+    return new URL(`${proto}://${host}`);
+  } catch {
+    return undefined;
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const metadataBase = await resolveMetadataBase();
+  const description =
+    "Belajar membuat cookies, cake, roti, dan pastry dari rumah dengan video panduan, resep tertulis, dan konsultasi WhatsApp.";
+  return {
+    ...(metadataBase ? { metadataBase } : {}),
+    title: {
+      default: "Kinonramekins",
+      template: "%s | Kinonramekins",
+    },
+    description,
+    icons: { icon: "/images/favicon.png" },
+    openGraph: {
+      type: "website",
+      siteName: "Kinonramekins",
+      title: "Kinonramekins",
+      description,
+      images: [
+        {
+          url: "/images/og-thumbnail.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Kinonramekins — Kelas Baking Online & Resep Kue",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Kinonramekins",
+      description,
+      images: ["/images/og-thumbnail.jpg"],
+    },
+  };
+}
 export default async function RootLayout({
   children,
 }: {

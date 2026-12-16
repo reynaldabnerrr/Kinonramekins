@@ -138,6 +138,7 @@ export default async function Home() {
       <BundleSection
         bundles={bundles}
         menuBundles={courses.filter((c) => c.badge?.toLowerCase() === "bundle")}
+        courses={courses}
         en={en}
       />
       {sections

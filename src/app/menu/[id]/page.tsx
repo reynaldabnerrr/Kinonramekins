@@ -24,7 +24,22 @@ async function detail({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const { course } = await detail(props);
-  return { title: course.name, description: course.description };
+  const image = course.gallery[0] || "/images/og-thumbnail.jpg";
+  return {
+    title: course.name,
+    description: course.description,
+    openGraph: {
+      title: `${course.name} | Kinonramekins`,
+      description: course.description,
+      images: [{ url: image, alt: course.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${course.name} | Kinonramekins`,
+      description: course.description,
+      images: [image],
+    },
+  };
 }
 export default async function Page(props: Props) {
   const { course: c, en, categories, partner } = await detail(props);

@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ChevronDown, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { isNewMenu } from "@/lib/catalog";
@@ -17,7 +17,8 @@ export default function Catalog({
 }: Pick<Site, "en" | "courses" | "categories">) {
   const params = useSearchParams();
   const results = useRef<HTMLDivElement>(null);
-  const categoryNav = useRef<HTMLElement>(null);
+  const categoryPanelId = useId();
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
   const search = params.get("q") ?? "";
   const kind = params.get("jenis") ?? "";
   const tagFilter = params.get("kriteria") ?? "";
@@ -58,15 +59,9 @@ export default function Catalog({
   }));
   const filterTabs = [...badgeTabs, ...categoryTabs];
   const selected = filterTabs.find((c) => c.slug === params.get("kategori"));
-  useEffect(() => {
-    const nav = categoryNav.current;
-    const current = nav?.querySelector('[aria-current="page"]');
-    if (!nav || !current || nav.scrollWidth <= nav.clientWidth) return;
-    const item = current.getBoundingClientRect();
-    const rail = nav.getBoundingClientRect();
-    if (item.left < rail.left) nav.scrollLeft += item.left - rail.left;
-    if (item.right > rail.right) nav.scrollLeft += item.right - rail.right;
-  }, [selected?.slug]);
+  const selectedCategory = categoryTabs.find(
+    (c) => c.slug === params.get("kategori"),
+  );
   function href(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
     next.delete("halaman");
@@ -280,38 +275,82 @@ export default function Catalog({
           </div>
         </div>
       </div>
-      <nav ref={categoryNav} className="categories" aria-label={en ? "Categories" : "Kategori"}>
-        <Link
-          scroll={false}
-          href={href({ kategori: "" })}
-          aria-current={!selected ? "page" : undefined}
-        >
-          {en ? "All" : "Semua"}
-        </Link>
-        {badgeTabs.map((c) => (
-          <Link
-            scroll={false}
-            key={c.slug}
-            href={href({ kategori: c.slug })}
-            data-theme={c.theme}
-            aria-current={selected?.slug === c.slug ? "page" : undefined}
+      <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
+        <div className="categories-bar">
+          <div className="categories-group categories-featured">
+            <Link
+              scroll={false}
+              href={href({ kategori: "" })}
+              aria-current={!selected ? "page" : undefined}
+              onClick={() => setCategoriesOpen(false)}
+            >
+              {en ? "All" : "Semua"}
+            </Link>
+            {badgeTabs.map((c) => (
+              <Link
+                scroll={false}
+                key={c.slug}
+                href={href({ kategori: c.slug })}
+                data-theme={c.theme}
+                aria-current={selected?.slug === c.slug ? "page" : undefined}
+                onClick={() => setCategoriesOpen(false)}
+              >
+                {c.name}
+              </Link>
+            ))}
+          </div>
+          {categoryTabs.length > 0 && (
+            <button
+              type="button"
+              className="categories-expand-btn"
+              aria-expanded={categoriesOpen}
+              aria-controls={categoryPanelId}
+              data-active={selectedCategory ? "true" : undefined}
+              onClick={() => setCategoriesOpen((open) => !open)}
+            >
+              <span>
+                {selectedCategory
+                  ? `${en ? "Category" : "Kategori"} · ${selectedCategory.name}`
+                  : en
+                    ? "Categories"
+                    : "Kategori"}
+              </span>
+              <ChevronDown
+                size={16}
+                className="categories-chevron"
+                aria-hidden="true"
+              />
+            </button>
+          )}
+        </div>
+        {categoryTabs.length > 0 && (
+          <div
+            id={categoryPanelId}
+            className="categories-collapse"
+            data-open={categoriesOpen ? "true" : "false"}
+            aria-hidden={!categoriesOpen}
           >
-            {c.name}
-          </Link>
-        ))}
-        {badgeTabs.length > 0 && categoryTabs.length > 0 && (
-          <span className="categories-divider" aria-hidden="true" />
+            <div className="categories-collapse-inner">
+              <div className="categories-panel">
+                <div className="categories-grid">
+                  {categoryTabs.map((c) => (
+                    <Link
+                      scroll={false}
+                      key={c.slug}
+                      href={href({ kategori: c.slug })}
+                      aria-current={
+                        selected?.slug === c.slug ? "page" : undefined
+                      }
+                      onClick={() => setCategoriesOpen(false)}
+                    >
+                      {c.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         )}
-        {categoryTabs.map((c) => (
-          <Link
-            scroll={false}
-            key={c.slug}
-            href={href({ kategori: c.slug })}
-            aria-current={selected?.slug === c.slug ? "page" : undefined}
-          >
-            {c.name}
-          </Link>
-        ))}
       </nav>
       <div className="catalog-results-heading" ref={results} tabIndex={-1}>
         <div>
