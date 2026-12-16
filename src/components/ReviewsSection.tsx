@@ -40,12 +40,7 @@ export default function ReviewsSection({
           </h2>
         </div>
         <LoadOrderProvider>
-          <div
-            className="review-collage"
-            role="region"
-            aria-labelledby="reviews-title"
-            tabIndex={0}
-          >
+          <div className="review-collage">
             {columns.map((pair, colIndex) => (
               <div key={colIndex} className="review-col">
                 {pair.map((index, rowIndex) => {

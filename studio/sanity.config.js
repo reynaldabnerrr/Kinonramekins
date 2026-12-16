@@ -1,5 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { TAG_DEFINITIONS } from "../src/lib/tag-rules.mjs";
+import { TagCheckboxes } from "./TagCheckboxes.js";
 
 const required = (r) => r.required();
 const field = (name, title, type = "string", extra = {}) => ({
@@ -78,7 +80,32 @@ const course = doc(
     ref("category", "Kategori", "category"),
     price,
     position,
-    field("badge", "Label"),
+    field("badge", "Label", "string", {
+      description: "Pilih label khusus menu atau kosongkan jika tidak ada.",
+      options: {
+        list: [
+          { title: "Best Seller", value: "Best Seller" },
+          { title: "New", value: "New" },
+          { title: "New flavor", value: "New flavor" },
+          { title: "Christmas Special", value: "Christmas Special" },
+          { title: "Bundle", value: "Bundle" },
+        ],
+      },
+    }),
+    field("tags", "Badge kriteria", "array", {
+      description:
+        "Centang kriteria menu yang diinginkan. Badge otomatis tampil di website.",
+      of: [{ type: "string" }],
+      options: {
+        list: TAG_DEFINITIONS.map((t) => ({
+          title: t.studioTitle,
+          value: t.key,
+        })),
+      },
+      components: {
+        input: TagCheckboxes,
+      },
+    }),
     field("gallery", "Foto (foto pertama menjadi sampul)", "array", {
       of: [{ type: "image", validation: required }],
       validation: (r) => r.required().min(1),

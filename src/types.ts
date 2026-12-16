@@ -10,6 +10,7 @@ export interface CourseTag {
     | "gf-option"
     | "no-mixer"
     | "vegan"
+    | "vegan-option"
     | "eggless"
     | "beginner";
   filter: CourseTagFilter;

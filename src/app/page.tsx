@@ -2,7 +2,6 @@ import { isNewMenu } from "@/lib/catalog";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/site";
-import { videos } from "@/data/media";
 import type { TrackableCourse } from "@/lib/gtag";
 import Spotlight from "@/components/Spotlight";
 import CourseCard from "@/components/CourseCard";
@@ -33,7 +32,7 @@ function shuffle<T>(list: T[]): T[] {
 function pickRandomReviewColumns(): [number, number][] {
   const tall = shuffle(TALL_REVIEWS);
   const short = shuffle(SHORT_REVIEWS);
-  return Array.from({ length: tall.length }, (_, i) =>
+  return Array.from({ length: 5 }, (_, i) =>
     i % 2 === 0 ? [tall[i], short[i]] : [short[i], tall[i]],
   );
 }
@@ -60,41 +59,21 @@ export default async function Home() {
     ...picks,
     ...courses.filter((course) => !picks.some((pick) => pick.id === course.id)),
   ];
-  const sections = [
-    {
-      badge: "Best Seller",
-      listId: "home_best_seller",
-      title: en ? "Crowd favorites" : "Menu Favorit",
-    },
-    {
-      badge: "New",
-      listId: "home_new",
-      title: en ? "Just added" : "Baru Rilis",
-    },
-  ].map(({ badge, listId, title }) => ({
-    badge,
-    listId,
-    title,
-    courses: ordered.filter((course) =>
-      badge === "New"
-        ? isNewMenu(course)
-        : course.badge?.trim().toLowerCase() === badge.toLowerCase(),
-    ),
-  }));
+  const bestSellerCourses = ordered.filter(
+    (course) => course.badge?.trim().toLowerCase() === "best seller",
+  );
+  const newCourses = ordered.filter((course) => isNewMenu(course));
+  const newTitle = en ? "Just added" : "Baru Rilis";
 
   const christmasCourses = ordered.filter((course) =>
     course.badge?.trim().toLowerCase().includes("christmas"),
   );
   const christmasTitle = en ? "Baked for Christmas" : "Edisi Spesial Natal";
-  const videoCourses = videos
-    .map((v) => courses.find((c) => c.id === v.course))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c))
-    .map(toTrackable);
 
   return (
     <main id="konten">
       <Spotlight heroes={heroes} en={en} />
-      <VideoSection en={en} courses={videoCourses} />
+      <VideoSection en={en} courses={bestSellerCourses} />
       {christmasCourses.length > 0 && (
         <section
           className="christmas-section"
@@ -141,50 +120,42 @@ export default async function Home() {
         courses={courses}
         en={en}
       />
-      {sections
-        .filter((section) => section.courses.length)
-        .map((section) => (
-          <Reveal as="section" className="shell picks" key={section.title}>
-            <ItemListTracker
-              listId={section.listId}
-              listName={section.title}
-              courses={section.courses.map(toTrackable)}
-            />
-            <div className="section-heading">
-              <h2>{section.title}</h2>
-              <Link className="link" href="/menu">
-                {en ? "See all menus" : "Lihat semua menu"}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
+      {newCourses.length > 0 && (
+        <Reveal as="section" className="shell picks">
+          <ItemListTracker
+            listId="home_new"
+            listName={newTitle}
+            courses={newCourses.map(toTrackable)}
+          />
+          <div className="section-heading">
+            <h2>{newTitle}</h2>
+            <Link className="link" href="/menu?kategori=new">
+              {en ? "See all menus" : "Lihat semua menu"}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <LoadOrderProvider>
+            <div
+              className="cards course-rail"
+              tabIndex={0}
+              role="region"
+              aria-label={newTitle}
+            >
+              {newCourses.map((course, index) => (
+                <CourseCard
+                  course={course}
+                  en={en}
+                  key={course.id}
+                  order={index}
+                  listId="home_new"
+                  listName={newTitle}
+                  index={index + 1}
+                />
+              ))}
             </div>
-            <LoadOrderProvider>
-              <div
-                className={
-                  section.badge === "Best Seller"
-                    ? "cards course-rail"
-                    : "cards"
-                }
-                tabIndex={section.badge === "Best Seller" ? 0 : undefined}
-                role={section.badge === "Best Seller" ? "region" : undefined}
-                aria-label={
-                  section.badge === "Best Seller" ? section.title : undefined
-                }
-              >
-                {section.courses.map((course, index) => (
-                  <CourseCard
-                    course={course}
-                    en={en}
-                    key={course.id}
-                    order={index}
-                    listId={section.listId}
-                    listName={section.title}
-                    index={index + 1}
-                  />
-                ))}
-              </div>
-            </LoadOrderProvider>
-          </Reveal>
-        ))}
+          </LoadOrderProvider>
+        </Reveal>
+      )}
       <ReviewsSection en={en} columns={pickRandomReviewColumns()} />
     </main>
   );

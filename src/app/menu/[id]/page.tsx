@@ -6,21 +6,40 @@ import { getSite } from "@/lib/site";
 import { formatPrice } from "@/lib/catalog";
 import CatalogAddButton from "@/components/CatalogAddButton";
 import BundleAddButton from "@/components/BundleAddButton";
+import BundleUpgradeButton from "@/components/BundleUpgradeButton";
+import CourseCard from "@/components/CourseCard";
 import Gallery from "@/components/Gallery";
+import { LoadOrderProvider } from "@/components/LoadOrder";
 import ProductViewTracker from "@/components/ProductViewTracker";
 import TrackedCourseLink from "@/components/TrackedCourseLink";
+import type { Course } from "@/types";
 type Props = { params: Promise<{ id: string }> };
 async function detail({ params }: Props) {
   const { id } = await params;
-  const { en, courses, categories } = await getSite();
+  const { en, courses, categories, bundles } = await getSite();
   const course = courses.find((c) => c.id === id);
   if (!course) notFound();
   return {
     course,
     en,
     categories,
+    courses,
+    bundles,
     partner: courses.find((c) => c.id === course.bundleWith?.courseId),
   };
+}
+function getBundleSuggestions(current: Course, courses: Course[], excludeId?: string) {
+  const excluded = new Set([current.id, ...(excludeId ? [excludeId] : []), ...(current.id === "26" ? ["34"] : [])]);
+  const pool = courses.filter((item) => !excluded.has(item.id));
+  const bestSellers = pool.filter(
+    (item) => item.badge?.trim().toLowerCase() === "best seller",
+  );
+  const prioritized = [
+    ...bestSellers.filter((item) => item.category !== current.category),
+    ...bestSellers.filter((item) => item.category === current.category),
+    ...pool.filter((item) => item.badge?.trim().toLowerCase() !== "best seller"),
+  ];
+  return prioritized.slice(0, 4);
 }
 export async function generateMetadata(props: Props) {
   const { course } = await detail(props);
@@ -42,8 +61,20 @@ export async function generateMetadata(props: Props) {
   };
 }
 export default async function Page(props: Props) {
-  const { course: c, en, categories, partner } = await detail(props);
+  const { course: c, en, categories, courses, bundles, partner } =
+    await detail(props);
   const category = categories.find((x) => x.name === c.category);
+  const isBundleCourse =
+    c.id === "26" || /^bundle/i.test(c.badge?.trim() ?? "");
+  const cookieBundle =
+    c.id === "34" ? courses.find((x) => x.id === "26") : undefined;
+  const altBundle = isBundleCourse
+    ? bundles.find((b) => b.first.id !== c.id && b.second.id !== c.id)
+    : undefined;
+  const suggestions =
+    isBundleCourse || Boolean(partner && c.bundleWith)
+      ? getBundleSuggestions(c, courses, partner?.id)
+      : [];
   const factLabels = {
     "gluten-free": en ? "Recipe" : "Resep",
     vegan: en ? "Ingredients" : "Bahan",
@@ -145,6 +176,93 @@ export default async function Page(props: Props) {
               />
             </div>
           )}
+          {cookieBundle && (
+            <div className="offer bundle-offer">
+              <div className="bundle-offer-top">
+                <Image
+                  className="bundle-offer-thumb"
+                  src={cookieBundle.gallery[0]}
+                  alt={cookieBundle.name}
+                  width={56}
+                  height={64}
+                />
+                <div className="bundle-offer-copy">
+                  <p>
+                    {en ? "Get the bundle with " : "Ambil paket bundlenya bareng "}
+                    <TrackedCourseLink
+                      className="link"
+                      course={cookieBundle}
+                      listId="product_bundle_partner"
+                      listName="Bundle Upgrade"
+                      index={1}
+                    >
+                      {cookieBundle.name}
+                    </TrackedCourseLink>{" "}
+                    · <strong>{formatPrice(cookieBundle.price)}</strong>{" "}
+                    <span>
+                      (
+                      {en
+                        ? `+${formatPrice(cookieBundle.price - c.price)} for 2 menus`
+                        : `+${formatPrice(cookieBundle.price - c.price)} dapat 2 menu`}
+                      )
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <BundleUpgradeButton
+                fromId={c.id}
+                bundleCourse={cookieBundle}
+                en={en}
+                compact
+                placement="product_detail"
+              />
+            </div>
+          )}
+          {altBundle && (
+            <div className="offer bundle-offer">
+              <div className="bundle-offer-top">
+                <Image
+                  className="bundle-offer-thumb"
+                  src={altBundle.first.gallery[0]}
+                  alt={altBundle.label}
+                  width={56}
+                  height={64}
+                />
+                <div className="bundle-offer-copy">
+                  <p>
+                    {en
+                      ? "Adding another bundle? Pair with "
+                      : "Tambah paket lainnya: "}
+                    <TrackedCourseLink
+                      className="link"
+                      course={altBundle.first}
+                      listId="product_bundle_partner"
+                      listName="Bundle Suggestion"
+                      index={1}
+                    >
+                      {altBundle.label}
+                    </TrackedCourseLink>{" "}
+                    · <strong>{formatPrice(altBundle.bundlePrice)}</strong>{" "}
+                    <span>
+                      (
+                      {en
+                        ? `save ${formatPrice(altBundle.saving)}`
+                        : `hemat ${formatPrice(altBundle.saving)}`}
+                      )
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <BundleAddButton
+                first={altBundle.first}
+                second={altBundle.second}
+                bundlePrice={altBundle.bundlePrice}
+                en={en}
+                compact
+                placement="product_detail"
+              />
+            </div>
+          )}
           <h2>{en ? "What you’ll make" : "Yang bakal kamu bikin"}</h2>
           <p>{c.components}</p>
           {!!c.facilities.length && (
@@ -162,6 +280,43 @@ export default async function Page(props: Props) {
           )}
         </article>
       </div>
+      {suggestions.length > 0 && (
+        <section
+          className="detail-suggestions"
+          aria-labelledby="bundle-suggestions-title"
+        >
+          <div className="detail-suggestions-head">
+            <div>
+              <h2 id="bundle-suggestions-title">
+                {en ? "Suggested with this bundle" : "Saran menu bareng paket ini"}
+              </h2>
+              <p>
+                {en
+                  ? "Popular classes that pair well alongside your bundle."
+                  : "Menu favorit yang cocok melengkapi paket bundling kamu."}
+              </p>
+            </div>
+            <Link href="/menu?kategori=best-seller" className="link">
+              {en ? "See all favorites" : "Lihat semua favorit"}
+            </Link>
+          </div>
+          <LoadOrderProvider>
+            <div className="cards">
+              {suggestions.map((course, index) => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  en={en}
+                  order={index}
+                  listId="product_bundle_suggestions"
+                  listName="Bundle Suggestions"
+                  index={index + 1}
+                />
+              ))}
+            </div>
+          </LoadOrderProvider>
+        </section>
+      )}
     </main>
   );
 }

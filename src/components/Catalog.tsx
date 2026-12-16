@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, Search, X } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { isNewMenu } from "@/lib/catalog";
@@ -10,6 +10,42 @@ import type { Course } from "@/types";
 import CourseCard from "./CourseCard";
 import { LoadOrderProvider } from "./LoadOrder";
 import Select from "./Select";
+
+function TabIcon({ theme }: { theme?: string }) {
+  if (theme === "best-seller") {
+    return (
+      <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M8 1.6l1.75 3.55 3.92.57-2.83 2.76.67 3.9L8 10.54l-3.51 1.84.67-3.9L2.33 5.72l3.92-.57L8 1.6Z"
+          fill="currentColor"
+        />
+      </svg>
+    );
+  }
+  if (theme === "new") {
+    return (
+      <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M8 1.5L9.45 6.55L14.5 8L9.45 9.45L8 14.5L6.55 9.45L1.5 8L6.55 6.55L8 1.5Z"
+          fill="currentColor"
+        />
+        <circle cx="13" cy="3" r="1.1" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (theme === "christmas") {
+    return (
+      <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M8 1.5L11.6 6.2H9.4L12.6 10.2H9.8L13.2 13.5H2.8L6.2 10.2H3.4L6.6 6.2H4.4L8 1.5Z"
+          fill="currentColor"
+        />
+        <rect x="7" y="13.2" width="2" height="2" rx="0.4" fill="currentColor" />
+      </svg>
+    );
+  }
+  return null;
+}
 export default function Catalog({
   en,
   courses,
@@ -17,9 +53,6 @@ export default function Catalog({
 }: Pick<Site, "en" | "courses" | "categories">) {
   const params = useSearchParams();
   const results = useRef<HTMLDivElement>(null);
-  const categoryPanelId = useId();
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const search = params.get("q") ?? "";
   const kind = params.get("jenis") ?? "";
   const tagFilter = params.get("kriteria") ?? "";
   const sort = params.get("urutan") ?? "";
@@ -59,9 +92,6 @@ export default function Catalog({
   }));
   const filterTabs = [...badgeTabs, ...categoryTabs];
   const selected = filterTabs.find((c) => c.slug === params.get("kategori"));
-  const selectedCategory = categoryTabs.find(
-    (c) => c.slug === params.get("kategori"),
-  );
   function href(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
     next.delete("halaman");
@@ -77,8 +107,7 @@ export default function Catalog({
     if (value) next.set(key, value);
     else next.delete(key);
     const url = "/menu" + (next.size ? "?" + next.toString() : "");
-    if (key === "q") window.history.replaceState(null, "", url);
-    else window.history.pushState(null, "", url);
+    window.history.pushState(null, "", url);
   }
   const tagOptions = [
     { value: "gluten-free", label: en ? "Gluten-free" : "Bebas gluten" },
@@ -98,19 +127,7 @@ export default function Catalog({
     (c) =>
       (!["class", "recipe"].includes(kind) || kind === c.kind) &&
       (!validTag || (c.tags?.some((t) => t.filter === validTag) ?? false)) &&
-      (!selected || selected.match(c)) &&
-      [
-        c.name,
-        c.components,
-        c.description,
-        c.category,
-        c.badge ?? "",
-        ...(c.tags ?? []).map((t) => t.label),
-        c.kind === "recipe" ? "resep recipe" : "kelas class",
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+      (!selected || selected.match(c)),
   );
   if (sort === "asc" || sort === "desc")
     visible.sort((a, b) =>
@@ -134,12 +151,10 @@ export default function Catalog({
     : en
       ? "All menus"
       : "Semua menu";
-  const normalizedSearch = search.trim().toLowerCase();
   const paginatedIds = paginated.map((c) => c.id).join(",");
 
   const lastCategorySlugRef = useRef<string | null>(null);
   const lastListKeyRef = useRef<string | null>(null);
-  const prevSearchRef = useRef(normalizedSearch);
 
   useEffect(() => {
     if (!selected) {
@@ -157,52 +172,19 @@ export default function Catalog({
   }, [selected, visible.length]);
 
   useEffect(() => {
-    const isTypingSearch =
-      prevSearchRef.current !== normalizedSearch && normalizedSearch.length > 0;
-    if (!paginated.length) {
-      if (isTypingSearch) {
-        const timer = window.setTimeout(() => {
-          prevSearchRef.current = normalizedSearch;
-        }, 450);
-        return () => window.clearTimeout(timer);
-      }
-      prevSearchRef.current = normalizedSearch;
-      return;
-    }
+    if (!paginated.length) return;
 
-    const listKey = `${listId}|${kind}|${validTag}|${sort}|${normalizedSearch}|${page}|${paginatedIds}`;
+    const listKey = `${listId}|${kind}|${validTag}|${sort}|${page}|${paginatedIds}`;
     if (lastListKeyRef.current === listKey) return;
+    lastListKeyRef.current = listKey;
 
-    const emit = () => {
-      prevSearchRef.current = normalizedSearch;
-      if (lastListKeyRef.current === listKey) return;
-      lastListKeyRef.current = listKey;
-      trackViewItemList({
-        listId,
-        listName,
-        courses: paginated,
-        startIndex: start,
-      });
-    };
-
-    if (isTypingSearch) {
-      const timer = window.setTimeout(emit, 450);
-      return () => window.clearTimeout(timer);
-    }
-
-    emit();
-  }, [
-    listId,
-    listName,
-    kind,
-    validTag,
-    sort,
-    normalizedSearch,
-    page,
-    paginatedIds,
-    paginated,
-    start,
-  ]);
+    trackViewItemList({
+      listId,
+      listName,
+      courses: paginated,
+      startIndex: start,
+    });
+  }, [listId, listName, kind, validTag, sort, page, paginatedIds, paginated, start]);
 
   function focusResults() {
     results.current?.focus({ preventScroll: true });
@@ -213,22 +195,31 @@ export default function Catalog({
       <div className="catalog-top">
         <h1>Menu</h1>
         <div className="filters">
-          <label className="catalog-search">
-            <span className="sr-only">
-              {en ? "Search by bake or ingredient" : "Cari menu atau bahan"}
-            </span>
-            <Search size={18} />
-            <input
-              type="search"
-              aria-label={en ? "Search" : "Cari"}
-              placeholder={
-                en ? "Search by bake or ingredient" : "Cari kue atau bahan"
-              }
-              value={search}
-              onChange={(e) => updateFilter("q", e.target.value)}
-            />
-          </label>
           <div className="filters-selects">
+            {categoryTabs.length > 0 && (
+              <div className="mobile-category-select">
+                <Select
+                  label={en ? "Category" : "Kategori"}
+                  value={
+                    categoryTabs.some((c) => c.slug === selected?.slug)
+                      ? (selected?.slug ?? "")
+                      : ""
+                  }
+                  onChange={(value) => updateFilter("kategori", value)}
+                  options={[
+                    {
+                      value: "",
+                      label: en ? "All categories" : "Semua kategori",
+                      shortLabel: en ? "Category" : "Kategori",
+                    },
+                    ...categoryTabs.map((c) => ({
+                      value: c.slug,
+                      label: c.name,
+                    })),
+                  ]}
+                />
+              </div>
+            )}
             {courses.some((c) => c.kind === "recipe") && (
               <Select
                 label={en ? "Type" : "Tipe"}
@@ -277,12 +268,11 @@ export default function Catalog({
       </div>
       <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
         <div className="categories-bar">
-          <div className="categories-group categories-featured">
+          <div className="categories-group">
             <Link
               scroll={false}
               href={href({ kategori: "" })}
               aria-current={!selected ? "page" : undefined}
-              onClick={() => setCategoriesOpen(false)}
             >
               {en ? "All" : "Semua"}
             </Link>
@@ -293,64 +283,30 @@ export default function Catalog({
                 href={href({ kategori: c.slug })}
                 data-theme={c.theme}
                 aria-current={selected?.slug === c.slug ? "page" : undefined}
-                onClick={() => setCategoriesOpen(false)}
               >
+                <TabIcon theme={c.theme} />
                 {c.name}
               </Link>
             ))}
           </div>
           {categoryTabs.length > 0 && (
-            <button
-              type="button"
-              className="categories-expand-btn"
-              aria-expanded={categoriesOpen}
-              aria-controls={categoryPanelId}
-              data-active={selectedCategory ? "true" : undefined}
-              onClick={() => setCategoriesOpen((open) => !open)}
-            >
-              <span>
-                {selectedCategory
-                  ? `${en ? "Category" : "Kategori"} · ${selectedCategory.name}`
-                  : en
-                    ? "Categories"
-                    : "Kategori"}
-              </span>
-              <ChevronDown
-                size={16}
-                className="categories-chevron"
-                aria-hidden="true"
-              />
-            </button>
+            <>
+              <span className="categories-divider" aria-hidden="true" />
+              <div className="categories-group categories-baking">
+                {categoryTabs.map((c) => (
+                  <Link
+                    scroll={false}
+                    key={c.slug}
+                    href={href({ kategori: c.slug })}
+                    aria-current={selected?.slug === c.slug ? "page" : undefined}
+                  >
+                    {c.name}
+                  </Link>
+                ))}
+              </div>
+            </>
           )}
         </div>
-        {categoryTabs.length > 0 && (
-          <div
-            id={categoryPanelId}
-            className="categories-collapse"
-            data-open={categoriesOpen ? "true" : "false"}
-            aria-hidden={!categoriesOpen}
-          >
-            <div className="categories-collapse-inner">
-              <div className="categories-panel">
-                <div className="categories-grid">
-                  {categoryTabs.map((c) => (
-                    <Link
-                      scroll={false}
-                      key={c.slug}
-                      href={href({ kategori: c.slug })}
-                      aria-current={
-                        selected?.slug === c.slug ? "page" : undefined
-                      }
-                      onClick={() => setCategoriesOpen(false)}
-                    >
-                      {c.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </nav>
       <div className="catalog-results-heading" ref={results} tabIndex={-1}>
         <div>
@@ -361,7 +317,7 @@ export default function Catalog({
             {visible.length} {en ? "options" : "menu"}
           </p>
         </div>
-        {(search || kind || validTag || sort || selected) && (
+        {(kind || validTag || sort || selected) && (
           <Link href="/menu" scroll={false} className="reset-filters">
             <X size={16} aria-hidden="true" />
             {en ? "Reset filters" : "Reset filter"}
@@ -369,7 +325,7 @@ export default function Catalog({
         )}
       </div>
       <LoadOrderProvider
-        key={`${selected?.slug ?? "all"}-${kind}-${validTag}-${sort}-${search}-${page}`}
+        key={`${selected?.slug ?? "all"}-${kind}-${validTag}-${sort}-${page}`}
       >
         <div className="cards">
           {paginated.map((course, index) => (

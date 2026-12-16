@@ -91,6 +91,24 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
     save(items.filter((c) => c.id !== id));
     if (removed) trackRemoveFromCart(removed);
   }
+  function upgradeBundle(fromId: string, bundleCourse: Course) {
+    const withoutSingle = items.filter((c) => c.id !== fromId);
+    const alreadyInCart = withoutSingle.some((c) => c.id === bundleCourse.id);
+    if (!alreadyInCart || withoutSingle.length !== items.length) {
+      save(alreadyInCart ? withoutSingle : [...withoutSingle, bundleCourse]);
+    }
+    if (!alreadyInCart) {
+      trackAddToCart([bundleCourse], bundleCourse.price);
+      void import("@/lib/fpixel").then((p) =>
+        p.track("AddToCart", {
+          content_name: bundleCourse.name,
+          value: bundleCourse.price,
+          currency: "IDR",
+        }),
+      );
+    }
+    setOpen(true);
+  }
   return {
     en,
     whatsapp,
@@ -104,6 +122,7 @@ function useCartState(courses: Course[], en: boolean, whatsapp: string) {
     setOpen,
     add,
     addBundle,
+    upgradeBundle,
     remove,
   };
 }

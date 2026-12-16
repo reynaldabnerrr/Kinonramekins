@@ -2,7 +2,7 @@ export const query = `{
  "categories":*[_type=="category"]|order(position asc,name asc){name,slug},
  "courses":*[_type=="course"]|order(position asc,name asc){
    "id":slug.current,name,kind,price,"category":category->name,description,descriptionEn,
-   components,componentsEn,badge,facilities,facilitiesEn,"gallery":gallery[].asset->url
+   components,componentsEn,badge,tags,facilities,facilitiesEn,"gallery":gallery[].asset->url
  },
  "bundles":*[_type=="bundle"]{label,price,"first":first->slug.current,"second":second->slug.current},
  "settings":*[_id=="storefront"][0]{

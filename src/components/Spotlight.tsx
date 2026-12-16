@@ -9,6 +9,12 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
   if (!hero) return null;
   const { title, text, item, photo, style } = hero;
   const dark = style === "dark";
+  const heroPhoto =
+    !dark &&
+    (photo.includes("signature.webp") ||
+      photo.includes("743284faf19ee9c615597b5e68731ddc08543426"))
+      ? "/images/hero-cookie.webp"
+      : photo;
   const href = "/menu/" + item.id;
   const listId = "home_hero";
   const listName = en ? "Hero Spotlight" : "Sorotan Utama";
@@ -58,7 +64,7 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
             <Image
               width={1178}
               height={987}
-              src={photo}
+              src={heroPhoto}
               alt={item.name}
               priority
               quality={90}

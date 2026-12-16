@@ -20,6 +20,7 @@ export default function CartDrawer() {
     discount,
     bundles,
     add,
+    upgradeBundle,
     remove,
     en,
     whatsapp,
@@ -41,10 +42,33 @@ export default function CartDrawer() {
       list.findIndex((other) => other.partner.id === entry.partner.id) ===
       index,
   );
-  const emptyPhoto =
-    courses.find((c) => c.id === "3")?.gallery[1] ??
-    courses.find((c) => c.id === "3")?.gallery[0] ??
-    courses[0]?.gallery[0];
+  const singleCookieBars = items.find((item) => item.id === "34");
+  const cookieBundleUpgrade =
+    singleCookieBars && !items.some((item) => item.id === "26")
+      ? courses.find((c) => c.id === "26")
+      : undefined;
+  const hasBundleSelected =
+    bundles.length > 0 ||
+    items.some(
+      (item) =>
+        item.id === "26" || /^bundle/i.test(item.badge?.trim() ?? ""),
+    );
+  const bundleSuggestions =
+    hasBundleSelected && uniqueUpsells.length === 0
+      ? courses
+          .filter(
+            (candidate) =>
+              !items.some((inCart) => inCart.id === candidate.id) &&
+              !(items.some((inCart) => inCart.id === "26") &&
+                candidate.id === "34"),
+          )
+          .sort((a, b) => {
+            const aBest = a.badge?.trim().toLowerCase() === "best seller" ? 0 : 1;
+            const bBest = b.badge?.trim().toLowerCase() === "best seller" ? 0 : 1;
+            return aBest - bBest;
+          })
+          .slice(0, 2)
+      : [];
   const dialog = useRef<HTMLDialogElement>(null);
   const wasOpenRef = useRef(false);
   const checkingOutRef = useRef(false);
@@ -164,22 +188,33 @@ export default function CartDrawer() {
           </header>
           {!items.length ? (
             <div className="cart-empty">
-              {emptyPhoto && (
-                <Image
-                  className="cart-empty-photo"
-                  src={emptyPhoto}
-                  alt=""
-                  width={128}
-                  height={128}
-                />
-              )}
-              <p>{en ? "Your cart is empty." : "Keranjangmu masih kosong nih."}</p>
+              <span className="cart-empty-eyebrow">
+                {en ? "Oven’s waiting" : "Dapurmu sudah siap?"}
+              </span>
+              <h3>
+                {en
+                  ? "Ready to bake something warm at home?"
+                  : "Ayo, mulai bake di rumahmu hari ini."}
+              </h3>
+              <p>
+                {en
+                  ? "Pick your favourite video classes and recipes—from gooey cookies to layer cakes—and bake on your own schedule."
+                  : "Pilih kelas video & resep favoritmu—dari cookies lumer sampai layer cake—lalu ikuti panduannya sesuai waktumu."}
+              </p>
               <Link
                 href="/menu"
                 className="button"
                 onClick={() => setOpen(false)}
               >
-                {en ? "Browse the menu" : "Lihat menu"}
+                {en ? "Explore the menu" : "Pilih kelas & resep"}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+              <Link
+                href="/menu?kategori=best-seller"
+                className="link"
+                onClick={() => setOpen(false)}
+              >
+                {en ? "See crowd favorites" : "Lihat menu favorit"}
               </Link>
             </div>
           ) : (
@@ -209,7 +244,9 @@ export default function CartDrawer() {
                   </li>
                 ))}
               </ul>
-              {uniqueUpsells.length > 0 && (
+              {(uniqueUpsells.length > 0 ||
+                cookieBundleUpgrade ||
+                bundleSuggestions.length > 0) && (
                 <div className="cart-upsells">
                   {uniqueUpsells.map(({ partner, bundlePrice, saving }) => (
                     <div key={partner.id} className="cart-upsell">
@@ -237,6 +274,73 @@ export default function CartDrawer() {
                       </button>
                     </div>
                   ))}
+                  {cookieBundleUpgrade && singleCookieBars && (
+                    <div className="cart-upsell">
+                      <Image
+                        className="cart-upsell-photo"
+                        src={cookieBundleUpgrade.gallery[0]}
+                        alt=""
+                        width={48}
+                        height={54}
+                      />
+                      <div className="cart-upsell-copy">
+                        <p>
+                          {en
+                            ? `Switch to ${cookieBundleUpgrade.name} for ${price(cookieBundleUpgrade.price)} (+${price(cookieBundleUpgrade.price - singleCookieBars.price)} for 2 menus)`
+                            : `Ambil sekalian paket ${cookieBundleUpgrade.name} jadi ${price(cookieBundleUpgrade.price)} (+${price(cookieBundleUpgrade.price - singleCookieBars.price)} dapat 2 menu)`}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="cart-upsell-add"
+                        onClick={() => upgradeBundle("34", cookieBundleUpgrade)}
+                      >
+                        <Plus size={15} aria-hidden="true" />
+                        <span>{en ? "Switch" : "Paket"}</span>
+                      </button>
+                    </div>
+                  )}
+                  {bundleSuggestions.length > 0 && (
+                    <>
+                      <span className="cart-upsell-label">
+                        {en
+                          ? "Suggested with your bundle"
+                          : "Saran pelengkap paketmu"}
+                      </span>
+                      {bundleSuggestions.map((suggested) => (
+                        <div key={suggested.id} className="cart-upsell">
+                          <Image
+                            className="cart-upsell-photo"
+                            src={suggested.gallery[0]}
+                            alt=""
+                            width={48}
+                            height={54}
+                          />
+                          <div className="cart-upsell-copy">
+                            <p>
+                              <Link
+                                href={`/menu/${suggested.id}`}
+                                className="cart-upsell-link"
+                                onClick={() => setOpen(false)}
+                              >
+                                {suggested.name}
+                              </Link>
+                              {" · "}
+                              <span>{price(suggested.price)}</span>
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            className="cart-upsell-add"
+                            onClick={() => add(suggested)}
+                          >
+                            <Plus size={15} aria-hidden="true" />
+                            <span>{en ? "Add" : "Tambah"}</span>
+                          </button>
+                        </div>
+                      ))}
+                    </>
+                  )}
                 </div>
               )}
               <div className="cart-summary">

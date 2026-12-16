@@ -4,7 +4,7 @@ import { createClient } from "@sanity/client";
 import courses from "@/data/courses.json";
 import defaults from "@/data/site.json";
 import type { BundleDeal, Course } from "@/types";
-import { extractCourseTags } from "@/lib/catalog";
+import { extractCourseTags, resolveCourseTags } from "@/lib/catalog";
 
 import { query } from "@/data/query.mjs";
 
@@ -54,7 +54,9 @@ export const getSite = cache(async () => {
         (/^bundling\b/i.test(c.description) ? "Bundle" : null),
       description: (en && c.descriptionEn) || c.description,
       components: (en && c.componentsEn) || c.components,
-      tags: extractCourseTags(c, en),
+      tags: Array.isArray(c.tags)
+        ? resolveCourseTags(c.tags, en)
+        : extractCourseTags(c, en),
       facilities: [
         ...((c.kind === "class"
           ? en && settings.facilitiesEn?.length

@@ -9,10 +9,13 @@
     "descriptionEn": "A vanilla-scented soft cookie with a drier outside and a soft centre.",
     "components": "Edible chocolate chip cookie dough filling, blue cookie dough, baking perfectly round cookies",
     "componentsEn": "Edible chocolate chip cookie dough, blue vanilla dough and shaping.",
-    "gallery": ["/bakes/14.webp"],
+    "gallery": [
+      "/bakes/14.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "2",
@@ -24,10 +27,15 @@
     "descriptionEn": "Giant soft cookies with a crunchy crust, gooey centres, premium chocolate and walnuts. Includes gluten-free and regular options.",
     "components": "Soft cookie ala Levain dengan chocolate chip premium dan walnut. Lengkap dengan opsi Gluten Free & Regular.",
     "componentsEn": "Walnut and chocolate chip dough, regular and gluten-free versions.",
-    "gallery": ["/bakes/19.webp"],
+    "gallery": [
+      "/bakes/19.webp"
+    ],
     "badge": "Best Seller",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option"
+    ]
   },
   {
     "id": "3",
@@ -39,10 +47,19 @@
     "descriptionEn": "Chewy, nutty, sweet and savoury. One flavour made into 2 shapes with different methods: classic chewy or thin-crinkly cookies.",
     "components": "Adonan brown butter dengan potongan cokelat, dibuat dalam dua versi: classic chewy dan thin-crinkly.",
     "componentsEn": "Brown butter, chocolate chunks, classic chewy and thin-crinkly cookies.",
-    "gallery": ["/bakes/04.webp", "/bakes/21.webp", "/bakes/61.webp"],
+    "gallery": [
+      "/bakes/04.webp",
+      "/bakes/21.webp",
+      "/bakes/61.webp"
+    ],
     "badge": "Best Seller",
-    "facilities": ["Tabel perbandingan resep"],
-    "facilitiesEn": ["Recipe comparison chart"]
+    "facilities": [
+      "Tabel perbandingan resep"
+    ],
+    "facilitiesEn": [
+      "Recipe comparison chart"
+    ],
+    "tags": []
   },
   {
     "id": "4",
@@ -54,10 +71,17 @@
     "descriptionEn": "Light, crunchy, brittle cookies for longer storage. Includes gluten-free and regular options.",
     "components": "Cookie dough 2 versi: Classic & Double Chocolate, Salted Caramel Sauce (versatile). Lengkap dengan opsi Gluten Free & Regular.",
     "componentsEn": "Classic and double chocolate dough, salted caramel sauce, regular and gluten-free options.",
-    "gallery": ["/bakes/57.webp", "/bakes/64.webp", "/bakes/25.webp"],
+    "gallery": [
+      "/bakes/57.webp",
+      "/bakes/64.webp",
+      "/bakes/25.webp"
+    ],
     "badge": "Best Seller",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option"
+    ]
   },
   {
     "id": "5",
@@ -69,10 +93,14 @@
     "descriptionEn": "Tangy, tender red velvet cake in a cookie, with a crunchy crinkle crust. Can also be made without filling.",
     "components": "Red velvet cookie dough (tanpa perisa/pasta), cream cheese filling",
     "componentsEn": "Red velvet dough without added flavouring and cream cheese filling.",
-    "gallery": ["/bakes/53.webp", "/bakes/54.webp"],
+    "gallery": [
+      "/bakes/53.webp",
+      "/bakes/54.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "6",
@@ -84,10 +112,16 @@
     "descriptionEn": "A no-mixer, soft-baked cookie with moist chewy centres and a crunchy crust. Change the toppings to adapt the base dough.",
     "components": "Caramelized white chocolate (dari white chocolate biasa, versatile), adonan base rasa matcha & deep cocoa",
     "componentsEn": "Caramelised white chocolate, matcha and cocoa dough.",
-    "gallery": ["/bakes/50.webp", "/bakes/49.webp"],
+    "gallery": [
+      "/bakes/50.webp",
+      "/bakes/49.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "no-mixer"
+    ]
   },
   {
     "id": "7",
@@ -99,10 +133,13 @@
     "descriptionEn": "Chewy, mint-flavoured, brownie-like cookies with marshmallow filling.",
     "components": "Cookie cokelat peppermint bertekstur seperti brownie dengan isian marshmallow.",
     "componentsEn": "Chocolate peppermint cookie dough and marshmallow filling.",
-    "gallery": ["/bakes/29.webp"],
+    "gallery": [
+      "/bakes/29.webp"
+    ],
     "badge": "Christmas Special",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "8",
@@ -114,10 +151,13 @@
     "descriptionEn": "Soft, cakey gingerbread cookies with warm spices and maple glaze.",
     "components": "Gingerbread cookie dough, maple glaze",
     "componentsEn": "Gingerbread dough and maple glaze.",
-    "gallery": ["/bakes/05.webp"],
+    "gallery": [
+      "/bakes/05.webp"
+    ],
     "badge": "Christmas Special",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "9",
@@ -129,10 +169,16 @@
     "descriptionEn": "Chewy gluten-free cookies topped with rolled oats. Adapt with other toppings; regular flour measurements are also included.",
     "components": "Chewy oatmeal cookie dengan chocolate chip dan topping rolled oats. Ada takaran untuk versi gluten-free dan tepung terigu biasa.",
     "componentsEn": "Oatmeal dough, chocolate chips and rolled oats.",
-    "gallery": ["/bakes/00.webp", "/bakes/01.webp"],
+    "gallery": [
+      "/bakes/00.webp",
+      "/bakes/01.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free"
+    ]
   },
   {
     "id": "10",
@@ -144,10 +190,16 @@
     "descriptionEn": "Gluten-free, made into 2 textures: chewy or crunchy brittle, or cut-out cracker style cookies. Regular flour measurements are also included.",
     "components": "Dark chocolate, almond, dan oatmeal dalam bentuk chewy bark, crunchy brittle, atau cut-out cracker.",
     "componentsEn": "Oatmeal bark, almond brittle and cut-out crackers with regular and gluten-free options.",
-    "gallery": ["/bakes/03.webp", "/bakes/33.webp"],
+    "gallery": [
+      "/bakes/03.webp",
+      "/bakes/33.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free"
+    ]
   },
   {
     "id": "11",
@@ -159,10 +211,16 @@
     "descriptionEn": "Gluten-free crunchy thumbprints and crisscross cookies for jar storage, plus fudgy bars stored chilled. Regular flour measurements are included.",
     "components": "Gluten-free Peanut Butter Cookie Dough, dapat dibuat menjadi 3 jenis cookie: Thumbprint Peanut Butter & Jelly, Classic Crisscross, dan Peanut Butter & Jelly Chocolate Bars",
     "componentsEn": "Peanut butter thumbprints, crisscross cookies and chocolate PB&J bars.",
-    "gallery": ["/bakes/63.webp", "/bakes/62.webp"],
+    "gallery": [
+      "/bakes/63.webp",
+      "/bakes/62.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free"
+    ]
   },
   {
     "id": "12",
@@ -182,7 +240,11 @@
     ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free",
+      "eggless"
+    ]
   },
   {
     "id": "13",
@@ -202,7 +264,11 @@
     ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free",
+      "no-mixer"
+    ]
   },
   {
     "id": "14",
@@ -214,10 +280,17 @@
     "descriptionEn": "No-mixer crunchy cookies for longer storage, adaptable with other flavours and fillings. Includes gluten-free and regular options.",
     "components": "Dark Chocolate Orange Sandwich Cookie, Matcha Black Sesame Sandwich Cookie, Hojicha White Chocolate Sandwich Cookie",
     "componentsEn": "Dark chocolate orange, matcha black sesame and hojicha white chocolate sandwiches.",
-    "gallery": ["/bakes/11.webp", "/bakes/10.webp"],
+    "gallery": [
+      "/bakes/11.webp",
+      "/bakes/10.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option",
+      "no-mixer"
+    ]
   },
   {
     "id": "15",
@@ -229,10 +302,16 @@
     "descriptionEn": "Buttery, crunchy chocolate cookies with mint cream filling and a dark chocolate coating. Includes gluten-free and regular options.",
     "components": "Buttery & crunchy chocolate cookie base, mint cream filling, dark chocolate coating",
     "componentsEn": "Chocolate biscuit, mint cream and dark chocolate coating.",
-    "gallery": ["/bakes/26.webp", "/bakes/28.webp"],
+    "gallery": [
+      "/bakes/26.webp",
+      "/bakes/28.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option"
+    ]
   },
   {
     "id": "16",
@@ -244,10 +323,13 @@
     "descriptionEn": "Dense, fudge-like, deeply chocolatey and moist, with a crunchy top crust.",
     "components": "Fudge brownie berbahan dark chocolate dan sea salt, dengan bagian tengah padat dan lapisan atas renyah.",
     "componentsEn": "Dark chocolate fudge brownie with sea salt.",
-    "gallery": ["/bakes/65.webp"],
+    "gallery": [
+      "/bakes/65.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "17",
@@ -259,10 +341,13 @@
     "descriptionEn": "Dense, fudgy bars with sweet and tangy baked cheesecake. Served chilled.",
     "components": "Adonan Red Velvet fudge base (tanpa perisa/ pasta red velvet), cheesecake topping, marbling method",
     "componentsEn": "Red velvet fudge base, baked cheesecake and marbling.",
-    "gallery": ["/bakes/09.webp"],
+    "gallery": [
+      "/bakes/09.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "18",
@@ -274,10 +359,18 @@
     "descriptionEn": "Dense, moist gluten-free chewy brownies with a shiny crust, plus a crisp dry brittle version. No mixer needed; regular flour measurements are included.",
     "components": "Chewy brownie matcha–white chocolate dan dark chocolate, serta crunchy brownie brittle. Ada takaran untuk versi gluten-free dan tepung terigu biasa.",
     "componentsEn": "Matcha white chocolate, dark chocolate brownies and brownie brittle. Includes gluten-free measurements.",
-    "gallery": ["/bakes/52.webp", "/bakes/51.webp", "/bakes/48.webp"],
+    "gallery": [
+      "/bakes/52.webp",
+      "/bakes/51.webp",
+      "/bakes/48.webp"
+    ],
     "badge": "Best Seller",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free",
+      "no-mixer"
+    ]
   },
   {
     "id": "19",
@@ -289,10 +382,18 @@
     "descriptionEn": "Learn poolish starter, windowpane kneading, handling high-hydration dough, and adding wet and dry fillings.",
     "components": "Poolish starter, windowpane kneading, cara handling high hydration dough, filling keju susu, cara mengisi adonan dengan filling basah dan kering",
     "componentsEn": "Poolish, windowpane test, high hydration dough, cheese and milk filling, wet and dry fillings.",
-    "gallery": ["/bakes/32.webp", "/bakes/31.webp"],
+    "gallery": [
+      "/bakes/32.webp",
+      "/bakes/31.webp"
+    ],
     "badge": null,
-    "facilities": ["Jadwal pembuatan per jam"],
-    "facilitiesEn": ["Hourly baking schedule"]
+    "facilities": [
+      "Jadwal pembuatan per jam"
+    ],
+    "facilitiesEn": [
+      "Hourly baking schedule"
+    ],
+    "tags": []
   },
   {
     "id": "20",
@@ -304,10 +405,19 @@
     "descriptionEn": "Bread-making basics with one dough shaped into several types of bread. Suitable for beginners.",
     "components": "Adonan milk bread (windowpane kneading dengan mixer), rounding adonan, shaping dan pemanggangan untuk 5 macam roti: Roti manis, Roti kasur, Roti sisir, Bread bowl, dan Cinnamon Rolls (+ cream cheese frosting).",
     "componentsEn": "Milk bread dough (windowpane kneading with mixer), rounding, shaping and baking 5 bread types: sweet buns, pull-apart bread, roti sisir, bread bowls and cinnamon rolls (+ cream cheese frosting).",
-    "gallery": ["/bakes/66.webp"],
+    "gallery": [
+      "/bakes/66.webp"
+    ],
     "badge": "Best Seller",
-    "facilities": ["Tabel perhitungan jumlah adonan untuk berbagai ukuran loyang"],
-    "facilitiesEn": ["Dough quantity calculation chart for different tin sizes"]
+    "facilities": [
+      "Tabel perhitungan jumlah adonan untuk berbagai ukuran loyang"
+    ],
+    "facilitiesEn": [
+      "Dough quantity calculation chart for different tin sizes"
+    ],
+    "tags": [
+      "beginner"
+    ]
   },
   {
     "id": "21",
@@ -319,10 +429,14 @@
     "descriptionEn": "Soft, buttery buns with sweet and savoury flavours. Adapt the brioche dough into other shapes and change the toppings or fillings.",
     "components": "Express brioche dough, milky mayonnaise filling, nori floss topping",
     "componentsEn": "Express brioche dough, milky mayonnaise and nori floss.",
-    "gallery": ["/bakes/27.webp", "/bakes/36.webp"],
+    "gallery": [
+      "/bakes/27.webp",
+      "/bakes/36.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "27",
@@ -334,10 +448,17 @@
     "descriptionEn": "Beginner-level bagels made with a hand mixer. Without butter, milk or eggs. Vegan-friendly recipe.",
     "components": "Classic NY-Style Plain Bagel, Everything Bagel, Smoked Beef & Cheddar Bagel, Matcha Cranberry White Chocolate Bagel, Double Chocolate Bagel, Blueberry Cream Cheese Bagel, [NEW] Salted Butter Bagel",
     "componentsEn": "Plain, everything, smoked beef cheddar, matcha cranberry white chocolate, double chocolate, blueberry cream cheese and [NEW] salted butter bagel.",
-    "gallery": ["/bakes/13.webp", "/bakes/12.webp"],
+    "gallery": [
+      "/bakes/13.webp",
+      "/bakes/12.webp"
+    ],
     "badge": "New flavor",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "vegan",
+      "beginner"
+    ]
   },
   {
     "id": "22",
@@ -349,10 +470,17 @@
     "descriptionEn": "Buttery, flaky scones with moist doughy centres and a crunchy crust. No mixer needed; a vegan option is included. Adapt with other flavours or toppings.",
     "components": "Plain Scones, Earl Grey Scones + Vanilla Glaze, Triple Chocolate Sea Salt Scones, Bacon & Cheddar Scones",
     "componentsEn": "Plain, Earl Grey with vanilla glaze, triple chocolate sea salt and bacon cheddar.",
-    "gallery": ["/bakes/56.webp", "/bakes/55.webp"],
+    "gallery": [
+      "/bakes/56.webp",
+      "/bakes/55.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "no-mixer",
+      "vegan-option"
+    ]
   },
   {
     "id": "23",
@@ -364,10 +492,16 @@
     "descriptionEn": "Choux au craquelin with a cookie topping and cream filling variations. Includes gluten-free and regular options.",
     "components": "Basic choux pastry, cookie topping, pastry cream/ vla (versatile), cream puff filling + variasi Deluxe Chocolate & Matcha",
     "componentsEn": "Choux pastry, craquelin and three pastry cream fillings.",
-    "gallery": ["/bakes/39.webp", "/bakes/40.webp"],
+    "gallery": [
+      "/bakes/39.webp",
+      "/bakes/40.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option"
+    ]
   },
   {
     "id": "24",
@@ -379,10 +513,16 @@
     "descriptionEn": "Flaky, crisp pastry layers with soft creamy egg custard. No mixer needed. Adapt the puff pastry into other shapes.",
     "components": "Rough puff pastry dough (versatile), egg custard filling",
     "componentsEn": "Rough puff pastry and egg custard.",
-    "gallery": ["/bakes/16.webp", "/bakes/15.webp"],
+    "gallery": [
+      "/bakes/16.webp",
+      "/bakes/15.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "no-mixer"
+    ]
   },
   {
     "id": "28",
@@ -394,10 +534,16 @@
     "descriptionEn": "Classic carrot cake with almond crumble and brown butter cream cheese frosting. Includes gluten-free and regular options.",
     "components": "Classic Carrot Cake, almond crumble topping, brown butter cream cheese frosting",
     "componentsEn": "Carrot cake, almond crumble and brown butter cream cheese frosting.",
-    "gallery": ["/bakes/60.webp", "/bakes/58.webp"],
+    "gallery": [
+      "/bakes/60.webp",
+      "/bakes/58.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option"
+    ]
   },
   {
     "id": "29",
@@ -409,10 +555,17 @@
     "descriptionEn": "Naturally gluten-free, flourless, no-mixer cheesecake. Includes tips for matcha, cookies & cream, dark chocolate, and ube variations.",
     "components": "Classic Basque Cheesecake, Lotus Biscoff Basque Cheesecake. Tips modifikasi: Matcha Cheesecake, Cookies & Cream Cheesecake, Dark Chocolate Cheesecake, Ube Cheesecake.",
     "componentsEn": "Classic and Biscoff cheesecakes with tips for matcha, cookies and cream, dark chocolate and ube.",
-    "gallery": ["/bakes/18.webp", "/bakes/17.webp"],
+    "gallery": [
+      "/bakes/18.webp",
+      "/bakes/17.webp"
+    ],
     "badge": "Best Seller",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gluten-free",
+      "no-mixer"
+    ]
   },
   {
     "id": "30",
@@ -424,10 +577,17 @@
     "descriptionEn": "Ladyfingers from scratch with mascarpone cream filling. Includes gluten-free and regular options.",
     "components": "Ladyfingers from scratch, mascarpone cream filling, assembly",
     "componentsEn": "Homemade ladyfingers, mascarpone cream and assembly.",
-    "gallery": ["/bakes/08.webp", "/bakes/06.webp", "/bakes/07.webp"],
+    "gallery": [
+      "/bakes/08.webp",
+      "/bakes/06.webp",
+      "/bakes/07.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": [
+      "gf-option"
+    ]
   },
   {
     "id": "31",
@@ -439,10 +599,14 @@
     "descriptionEn": "Moist dark chocolate butter cake, dark chocolate fudge filling, dark cocoa syrup, and eleven-layer assembly.",
     "components": "Moist Dark Chocolate Butter Cake, Dark Chocolate Fudge Filling, Dark Cocoa Syrup, 11 Layers Assembly",
     "componentsEn": "Dark chocolate butter cake, fudge filling, dark cocoa syrup and eleven-layer assembly.",
-    "gallery": ["/bakes/34.webp", "/bakes/35.webp"],
+    "gallery": [
+      "/bakes/34.webp",
+      "/bakes/35.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "32",
@@ -454,10 +618,15 @@
     "descriptionEn": "London Chocolate Cake: ten layers of dark chocolate butter cake, whipped salted caramel, extra dark chocolate fudge, and a chocolate ganache cover.",
     "components": "Moist Dark Chocolate Butter Cake, Whipped Salted Caramel, Extra Dark Chocolate Fudge Filling, Dark Cocoa Syrup, 10 layers assembly, Chocolate Ganache Cover",
     "componentsEn": "Chocolate butter cake, whipped salted caramel, extra dark fudge, cocoa syrup, 10 layers assembly and ganache.",
-    "gallery": ["/bakes/47.webp", "/bakes/46.webp", "/bakes/45.webp"],
+    "gallery": [
+      "/bakes/47.webp",
+      "/bakes/46.webp",
+      "/bakes/45.webp"
+    ],
     "badge": "New",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "33",
@@ -469,10 +638,14 @@
     "descriptionEn": "Chiffon-method dark chocolate sponge, mint chocolate cream, chocolate ganache, dark chocolate syrup, assembly and decoration.",
     "components": "Dark Chocolate Sponge Cake – Chiffon Method, Mint Chocolate Cream, Chocolate Ganache, Dark Chocolate Syrup, Assembly & Decoration",
     "componentsEn": "Dark Chocolate Sponge Cake – Chiffon Method, Mint Chocolate Cream, Chocolate Ganache, Dark Chocolate Syrup, Assembly & Decoration",
-    "gallery": ["/bakes/38.webp", "/bakes/37.webp"],
+    "gallery": [
+      "/bakes/38.webp",
+      "/bakes/37.webp"
+    ],
     "badge": "New",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "25",
@@ -484,10 +657,14 @@
     "descriptionEn": "Sweet and tangy, without red velvet flavouring or paste.",
     "components": "Red Velvet pie crust, no-bake cheesecake filling, nougat topping",
     "componentsEn": "Red velvet pie crust, no-bake cheesecake and nougat.",
-    "gallery": ["/bakes/59.webp", "/bakes/02.webp"],
+    "gallery": [
+      "/bakes/59.webp",
+      "/bakes/02.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "26",
@@ -499,10 +676,14 @@
     "descriptionEn": "A two-menu bundle: Brown Butter Chocolate Cookie Birthday Cake and Cookie Bars.",
     "components": "Brown butter, brown butter cookie dough, whipped dark chocolate ganache (versatile), decoration cookie cake",
     "componentsEn": "Brown butter dough, whipped ganache, cake decoration and cookie bars.",
-    "gallery": ["/bakes/30.webp", "/bakes/67.webp"],
+    "gallery": [
+      "/bakes/30.webp",
+      "/bakes/67.webp"
+    ],
     "badge": "Bundle",
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   },
   {
     "id": "34",
@@ -514,9 +695,12 @@
     "descriptionEn": "The Cookie Bars-only option from Brown Butter Chocolate Cookie Birthday Cake + Cookie Bars.",
     "components": "Brown butter chocolate cookie bars.",
     "componentsEn": "Brown butter chocolate cookie bars.",
-    "gallery": ["/bakes/67.webp"],
+    "gallery": [
+      "/bakes/67.webp"
+    ],
     "badge": null,
     "facilities": [],
-    "facilitiesEn": []
+    "facilitiesEn": [],
+    "tags": []
   }
 ]
