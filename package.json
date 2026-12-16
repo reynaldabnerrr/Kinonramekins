@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "dev": "next dev",
+    "dev": "concurrently --kill-others-on-fail npm:dev:web npm:studio",
     "start": "next start",
     "lint": "eslint src studio/*.js studio/*.mjs",
     "studio:dev": "npm --prefix studio run dev",
@@ -16,7 +16,8 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "studio": "cd studio && npx sanity dev"
+    "studio": "cd studio && npx sanity dev",
+    "dev:web": "next dev"
   },
   "dependencies": {
     "@fontsource-variable/quicksand": "^5.3.1",
@@ -35,6 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "concurrently": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
     "prettier": "^3.10.3",
