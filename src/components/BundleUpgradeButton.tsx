@@ -8,32 +8,26 @@ import { useCart } from "./CartContext";
 export default function BundleUpgradeButton({
   fromId,
   bundleCourse,
-  en,
   compact = false,
   placement = "product_detail",
 }: {
   fromId: string;
   bundleCourse: Course;
-  en: boolean;
   compact?: boolean;
   placement?: BundlePlacement;
 }) {
-  const { items, upgradeBundle } = useCart();
+  const { items, upgradeBundle, setOpen } = useCart();
   const hasBundle = items.some((i) => i.id === bundleCourse.id);
   const label = hasBundle
-    ? en
-      ? "Bundle in cart · View"
-      : "Paket di keranjang · Lihat"
-    : en
-      ? `Switch to bundle — ${formatPrice(bundleCourse.price)}`
-      : `Ambil paket bundle — ${formatPrice(bundleCourse.price)}`;
+    ? "Paket di keranjang · Lihat"
+    : `Ambil paket — ${formatPrice(bundleCourse.price)}`;
   const Icon = hasBundle ? Check : ShoppingBag;
 
   return (
     <button
       type="button"
       className={compact ? "button bundle-button-compact" : "button"}
-      onClick={() => {
+      onClick={(event) => {
         trackBundleClick({
           bundleName: bundleCourse.name,
           courses: [bundleCourse],
@@ -41,7 +35,8 @@ export default function BundleUpgradeButton({
           placement,
           action: hasBundle ? "view_cart" : "add_bundle",
         });
-        upgradeBundle(fromId, bundleCourse);
+        if (hasBundle) setOpen(true);
+        else upgradeBundle(fromId, bundleCourse, event.currentTarget);
       }}
     >
       <Icon size={18} aria-hidden="true" />

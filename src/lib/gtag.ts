@@ -1,5 +1,8 @@
 import type { AppliedBundle } from "@/lib/bundle";
-import { trackFirstPartyEvent, trackFirstPartyEvents } from "@/lib/analytics/client";
+import {
+  trackFirstPartyEvent,
+  trackFirstPartyEvents,
+} from "@/lib/analytics/client";
 import type { Course } from "@/types";
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -24,14 +27,9 @@ export interface GA4Item {
 }
 
 export type WhatsAppPlacement =
-  | "cart_checkout"
-  | "footer"
-  | "registration_page"
-  | (string & {});
+  "cart_checkout" | "footer" | "registration_page" | (string & {});
 
 export type BundlePlacement = "home_bundle_section" | "product_detail";
-
-export type LanguageChoiceSource = "language_prompt" | "header_selector";
 
 declare global {
   interface Window {
@@ -349,9 +347,7 @@ export function trackBundleClick({
     bundle_action: action,
     currency: "IDR",
     value: bundlePrice,
-    items: courses.map((course, idx) =>
-      toGAItem(course, { index: idx + 1 }),
-    ),
+    items: courses.map((course, idx) => toGAItem(course, { index: idx + 1 })),
   });
 }
 
@@ -378,59 +374,4 @@ export function trackCategoryView({
     category_type: categoryType,
     item_count: itemCount,
   });
-}
-
-export function trackLanguageChange(
-  {
-    previousLanguage,
-    newLanguage,
-    source,
-    changed,
-  }: {
-    previousLanguage: "id" | "en";
-    newLanguage: "id" | "en";
-    source: LanguageChoiceSource;
-    changed: boolean;
-  },
-  options?: { persistAcrossReload?: boolean },
-) {
-  trackFirstPartyEvent({
-    eventName: "language_change",
-    preferBeacon: Boolean(options?.persistAcrossReload),
-    meta: {
-      previousLanguage,
-      newLanguage,
-      source,
-      changed,
-    },
-  });
-  const params = {
-    previous_language: previousLanguage,
-    new_language: newLanguage,
-    language_source: source,
-    language_changed: changed,
-  };
-  if (typeof window === "undefined" || !GA_MEASUREMENT_ID) return;
-
-  if (options?.persistAcrossReload) {
-    const gtagLoaded =
-      typeof window.gtag === "function" && !window.gtag.__kinonStub;
-    if (gtagLoaded) {
-      event("language_change", { ...params, transport_type: "beacon" });
-      return;
-    }
-    try {
-      const existingRaw = window.sessionStorage.getItem(PENDING_EVENTS_KEY);
-      const existing = existingRaw ? JSON.parse(existingRaw) : [];
-      const next = Array.isArray(existing) ? existing : [];
-      next.push({ action: "language_change", params });
-      window.sessionStorage.setItem(PENDING_EVENTS_KEY, JSON.stringify(next));
-      return;
-    } catch {
-      event("language_change", { ...params, transport_type: "beacon" });
-      return;
-    }
-  }
-
-  event("language_change", params);
 }

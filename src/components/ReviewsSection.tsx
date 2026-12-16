@@ -17,12 +17,10 @@ const DEFAULT_COLUMNS: [number, number][] = [
 ];
 
 export default function ReviewsSection({
-  en,
   title,
   entries = reviews,
   columns = DEFAULT_COLUMNS,
 }: {
-  en: boolean;
   title: string;
   entries?: ReviewImage[];
   columns?: number[][];
@@ -253,9 +251,7 @@ export default function ReviewsSection({
                     track.scrollLeft - Math.max(260, track.clientWidth * 0.68),
                   );
                 }}
-                aria-label={
-                  en ? "Scroll testimonials left" : "Geser testimoni ke kiri"
-                }
+                aria-label="Geser testimoni ke kiri"
               >
                 <ArrowLeft size={18} aria-hidden="true" />
               </button>
@@ -270,9 +266,7 @@ export default function ReviewsSection({
                     track.scrollLeft + Math.max(260, track.clientWidth * 0.68),
                   );
                 }}
-                aria-label={
-                  en ? "Scroll testimonials right" : "Geser testimoni ke kanan"
-                }
+                aria-label="Geser testimoni ke kanan"
               >
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
@@ -307,7 +301,7 @@ export default function ReviewsSection({
                       className="review-shot"
                       draggable={false}
                       onClick={() => setSelected(index)}
-                      aria-label={`${en ? "Read testimonial" : "Baca testimoni"} ${index + 1}`}
+                      aria-label={`Baca testimoni ${index + 1}`}
                     >
                       <OrderedImage
                         order={colIndex * 2 + rowIndex}
@@ -350,13 +344,12 @@ export default function ReviewsSection({
         <div className="review-dialog-inner">
           <div className="review-dialog-header">
             <h2 id="review-dialog-title">
-              {en ? "Testimonial" : "Testimoni"} {(selected ?? 0) + 1} /{" "}
-              {entries.length}
+              Testimoni {(selected ?? 0) + 1} / {entries.length}
             </h2>
             <button
               type="button"
               className="round"
-              aria-label={en ? "Close" : "Tutup"}
+              aria-label="Tutup"
               onClick={() => dialog.current?.close()}
             >
               <X size={20} />
@@ -377,7 +370,7 @@ export default function ReviewsSection({
             <button
               type="button"
               className="round"
-              aria-label={en ? "Previous testimonial" : "Testimoni sebelumnya"}
+              aria-label="Testimoni sebelumnya"
               onClick={() =>
                 setSelected(
                   ((selected ?? 0) - 1 + entries.length) % entries.length,
@@ -389,7 +382,7 @@ export default function ReviewsSection({
             <button
               type="button"
               className="round"
-              aria-label={en ? "Next testimonial" : "Testimoni berikutnya"}
+              aria-label="Testimoni berikutnya"
               onClick={() =>
                 setSelected(((selected ?? 0) + 1) % entries.length)
               }

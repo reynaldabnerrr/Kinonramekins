@@ -1,9 +1,16 @@
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createClient } from "@sanity/client";
+import { indonesianCopy } from "@/data/indonesian-copy";
 import courses from "@/data/courses.json";
 import defaults from "@/data/site.json";
-import type { BundleDeal, Category, Course, ReviewImage, SeoMetadata } from "@/types";
+import type {
+  BundleDeal,
+  Category,
+  Course,
+  ReviewImage,
+  SeoMetadata,
+} from "@/types";
 import { extractCourseTags, resolveCourseTags } from "@/lib/catalog";
 import { courseBadge } from "@/data/home-menus.mjs";
 
@@ -12,7 +19,6 @@ import { previewQuery, query, seoQuery } from "@/data/query.mjs";
 type HomeSection = {
   hidden?: boolean | null;
   title?: string | null;
-  titleEn?: string | null;
 };
 type MenuSection = HomeSection & { courses?: (string | null)[] | null };
 type HomeSettings = {
@@ -25,12 +31,12 @@ type HomeSettings = {
   reviews?: (HomeSection & { items?: ReviewImage[] | null }) | null;
 };
 type Content = {
-  categories: (typeof defaults.categories[number] & {
+  categories: ((typeof defaults.categories)[number] & {
     updatedAt?: string;
     seo?: SeoMetadata | null;
   })[];
   bundles: ((typeof defaults.bundles)[number] & { id?: string })[];
-  courses: (typeof courses[number] & {
+  courses: ((typeof courses)[number] & {
     galleryAlts?: (string | null)[];
     updatedAt?: string;
     seo?: SeoMetadata | null;
@@ -121,7 +127,7 @@ const readSeoMetadata = cache(async (): Promise<SeoPayload | null> => {
 });
 
 export const getSite = cache(async (includePreviews = false) => {
-  const en = (await cookies()).get("lang")?.value === "en";
+  await connection();
   const [content, previews, seoPayload] = await Promise.all([
     readContent(),
     includePreviews ? readPreviews() : [],
@@ -143,7 +149,12 @@ export const getSite = cache(async (includePreviews = false) => {
       const preview = previewById.get(c.id);
       const seoMeta = courseSeoById.get(c.id);
       return {
-        ...c,
+        id: c.id,
+        name: c.name,
+        category: c.category,
+        price: c.price,
+        kind: c.kind,
+        gallery: c.gallery,
         galleryAlts: Array.isArray(seoMeta?.galleryAlts)
           ? seoMeta.galleryAlts
           : undefined,
@@ -156,20 +167,15 @@ export const getSite = cache(async (includePreviews = false) => {
             }
           : undefined,
         badge: courseBadge(c),
-        description: (en && c.descriptionEn) || c.description,
-        components: (en && c.componentsEn) || c.components,
+        description: indonesianCopy(c.description),
+        components: indonesianCopy(c.components),
         tags: Array.isArray(c.tags)
-          ? resolveCourseTags(c.tags, en)
-          : extractCourseTags(c, en),
+          ? resolveCourseTags(c.tags)
+          : extractCourseTags(c),
         facilities: [
-          ...((c.kind === "class"
-            ? en && settings.facilitiesEn?.length
-              ? settings.facilitiesEn
-              : settings.facilities
-            : []) ?? []),
-          ...((en && c.facilitiesEn?.length ? c.facilitiesEn : c.facilities) ??
-            []),
-        ],
+          ...(c.kind === "class" ? (settings.facilities ?? []) : []),
+          ...(c.facilities ?? []),
+        ].map(indonesianCopy),
       };
     });
   const find = (id: string) => entries.find((c) => c.id === id);
@@ -199,24 +205,21 @@ export const getSite = cache(async (includePreviews = false) => {
       });
     }
   }
-  function translate<
-    T extends {
-      title: string;
-      titleEn?: string;
-      text: string;
-      textEn?: string;
-    },
-  >(row: T) {
-    return {
-      ...row,
-      title: (en && row.titleEn) || row.title,
-      text: (en && row.textEn) || row.text,
-    };
+  function translate(row: { title: string; text: string }) {
+    return { title: indonesianCopy(row.title), text: indonesianCopy(row.text) };
   }
   const heroes = (settings.heroes ?? []).flatMap((row) => {
     const item = find(row.course);
     return item
-      ? [{ ...translate(row), item, photo: row.photo || item.gallery[0] }]
+      ? [
+          {
+            title: row.title,
+            text: row.text,
+            style: row.style,
+            item,
+            photo: row.photo || item.gallery[0],
+          },
+        ]
       : [];
   });
   const picks = (settings.picks ?? []).flatMap((id) => find(id) ?? []);
@@ -229,7 +232,6 @@ export const getSite = cache(async (includePreviews = false) => {
     };
   });
   return {
-    en,
     categories: enrichedCategories,
     courses: entries,
     bundles: bundleDeals,

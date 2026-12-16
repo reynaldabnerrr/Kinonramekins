@@ -13,22 +13,16 @@ export default function CatalogAddButton({
   small?: boolean;
   bundlePlacement?: BundlePlacement;
 }) {
-  const { items, en, add } = useCart();
+  const { items, add, setOpen } = useCart();
   const added = items.some((i) => i.id === course.id);
-  const label = added
-    ? en
-      ? "View cart"
-      : "Lihat keranjang"
-    : en
-      ? "Add to cart"
-      : "Tambah ke keranjang";
+  const label = added ? "Lihat keranjang" : "Tambah ke keranjang";
   const Icon = added ? Check : Plus;
   return (
     <button
       className={small ? "round add" : "button"}
       aria-label={label + " " + course.name}
       title={label}
-      onClick={() => {
+      onClick={(event) => {
         if (bundlePlacement) {
           trackBundleClick({
             bundleName: course.name,
@@ -38,7 +32,8 @@ export default function CatalogAddButton({
             action: added ? "view_cart" : "add_bundle",
           });
         }
-        add(course);
+        if (added) setOpen(true);
+        else add(course, event.currentTarget);
       }}
     >
       <Icon size={19} />

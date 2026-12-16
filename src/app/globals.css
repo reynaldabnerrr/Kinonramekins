@@ -90,7 +90,6 @@ summary {
 .header,
 .header nav,
 .tools,
-.language,
 .cart-toggle,
 .button,
 .actions,
@@ -140,8 +139,6 @@ summary {
   text-decoration: underline;
   color: var(--foreground);
 }
-.nav-language { border-left: 1px solid var(--line); padding-left: 14px; }
-.nav-language > span { display: none; }
 .cart-toggle, .mobile-toggle {
   display: grid;
   place-items: center;
@@ -151,6 +148,20 @@ summary {
   border-radius: 50%;
 }
 .cart-toggle svg { width: 21px; height: 21px; }
+.cart-flight {
+  position: fixed;
+  z-index: 12;
+  pointer-events: none;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--foreground);
+  color: var(--background);
+  border: 1px solid var(--background);
+  border-radius: 50%;
+}
 .cart-quantity {
   position: absolute;
   top: 0;
@@ -1096,16 +1107,6 @@ details[open] svg {
     box-shadow: 0 10px 16px #24120d0c;
   }
   .header nav a { min-height: 46px; }
-  .nav-language {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 4px;
-    padding: 6px 0 0;
-    border: 0;
-    border-top: 1px solid var(--line);
-  }
-  .nav-language > span { display: block; }
 
   .hero {
     display: flex;
@@ -2448,10 +2449,9 @@ body:has(.cart-drawer[open]) {
 .review-expanded img {
   object-fit: contain;
 }
-body:has(.language-modal[open], .review-dialog[open]) {
+body:has(.review-dialog[open]) {
   overflow: hidden;
 }
-.language-modal,
 .review-dialog {
   position: fixed;
   inset: 0;
@@ -2462,64 +2462,9 @@ body:has(.language-modal[open], .review-dialog[open]) {
   background: var(--background);
   color: var(--foreground);
 }
-.language-modal::backdrop,
 .review-dialog::backdrop {
   background: #110d0b70;
   backdrop-filter: blur(4px);
-}
-.language-modal {
-  width: min(90%, 440px);
-  padding: clamp(24px, 4vw, 36px);
-}
-.language-modal-icon {
-  margin-bottom: 24px;
-}
-.language-modal h2 {
-  font-size: 32px;
-  letter-spacing: -0.025em;
-  margin-bottom: 8px;
-}
-.language-modal p {
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-.language-choices {
-  display: grid;
-  gap: 12px;
-  margin-top: 28px;
-}
-.language-choices button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 70px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  font-size: 17px;
-  text-align: left;
-  transition:
-    background 0.18s,
-    border-color 0.18s;
-}
-.language-choices button:hover {
-  border-color: var(--foreground);
-  background: var(--hover);
-}
-.language-choices button > svg {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-.language-code {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--foreground);
-  color: var(--background);
-  font-size: 13px;
 }
 .review-dialog {
   width: min(94%, 960px);

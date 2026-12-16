@@ -37,7 +37,7 @@ function CardSkeleton() {
 
 export function HomeSkeleton() {
   return (
-    <main id="konten" aria-busy="true" aria-label="Loading content">
+    <main id="konten" aria-busy="true" aria-label="Memuat konten">
       <section className="feature light">
         <div className="shell hero">
           <div className="hero-copy">
@@ -93,7 +93,7 @@ export function MenuSkeleton() {
       id="konten"
       className="shell page catalog-page"
       aria-busy="true"
-      aria-label="Loading menu"
+      aria-label="Memuat menu"
     >
       <div className="catalog-top">
         <div>
@@ -110,7 +110,12 @@ export function MenuSkeleton() {
       </div>
       <div className="categories sk-pills">
         {Array.from({ length: 8 }, (_, i) => (
-          <Line key={i} width={i < 3 ? "92px" : "116px"} height={44} radius={50} />
+          <Line
+            key={i}
+            width={i < 3 ? "92px" : "116px"}
+            height={44}
+            radius={50}
+          />
         ))}
       </div>
       <div className="catalog-results-heading">
@@ -134,7 +139,7 @@ export function MenuDetailSkeleton() {
       id="konten"
       className="shell detail"
       aria-busy="true"
-      aria-label="Loading menu details"
+      aria-label="Memuat detail menu"
     >
       <Line width="140px" height={18} className="sk-mb-md" />
       <div className="split">
@@ -175,7 +180,7 @@ export function GuideSkeleton() {
       id="konten"
       className="shell page guide"
       aria-busy="true"
-      aria-label="Loading guide"
+      aria-label="Memuat panduan"
     >
       <section className="split guide-top">
         <div>

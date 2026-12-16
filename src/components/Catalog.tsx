@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { isNewMenu } from "@/lib/catalog";
+import { categoryLabel, isNewMenu } from "@/lib/catalog";
 import { trackCategoryView, trackViewItemList } from "@/lib/gtag";
 import type { Site } from "@/lib/site";
 import type { Course } from "@/types";
@@ -14,7 +14,13 @@ import Select from "./Select";
 function TabIcon({ theme }: { theme?: string }) {
   if (theme === "best-seller") {
     return (
-      <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <svg
+        width={15}
+        height={15}
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
           d="M8 1.6l1.75 3.55 3.92.57-2.83 2.76.67 3.9L8 10.54l-3.51 1.84.67-3.9L2.33 5.72l3.92-.57L8 1.6Z"
           fill="currentColor"
@@ -24,7 +30,13 @@ function TabIcon({ theme }: { theme?: string }) {
   }
   if (theme === "new") {
     return (
-      <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <svg
+        width={15}
+        height={15}
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
           d="M8 1.5L9.45 6.55L14.5 8L9.45 9.45L8 14.5L6.55 9.45L1.5 8L6.55 6.55L8 1.5Z"
           fill="currentColor"
@@ -35,29 +47,41 @@ function TabIcon({ theme }: { theme?: string }) {
   }
   if (theme === "christmas") {
     return (
-      <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <svg
+        width={15}
+        height={15}
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
           d="M8 1.5L11.6 6.2H9.4L12.6 10.2H9.8L13.2 13.5H2.8L6.2 10.2H3.4L6.6 6.2H4.4L8 1.5Z"
           fill="currentColor"
         />
-        <rect x="7" y="13.2" width="2" height="2" rx="0.4" fill="currentColor" />
+        <rect
+          x="7"
+          y="13.2"
+          width="2"
+          height="2"
+          rx="0.4"
+          fill="currentColor"
+        />
       </svg>
     );
   }
   return null;
 }
 export default function Catalog({
-  en,
   courses,
   categories,
-}: Pick<Site, "en" | "courses" | "categories">) {
+}: Pick<Site, "courses" | "categories">) {
   const params = useSearchParams();
   const results = useRef<HTMLDivElement>(null);
   const kind = params.get("jenis") ?? "";
   const tagFilter = params.get("kriteria") ?? "";
   const sort = params.get("urutan") ?? "";
-  const filterLabel = en ? "Filter menus" : "Filter menu";
-  const sortLabel = en ? "Sort by" : "Urutkan";
+  const filterLabel = "Saring menu";
+  const sortLabel = "Urutkan";
   const badgeTabs = [
     {
       slug: "best-seller",
@@ -81,12 +105,11 @@ export default function Catalog({
     },
   ].filter(
     (tab) =>
-      !categories.some((c) => c.slug === tab.slug) &&
-      courses.some(tab.match),
+      !categories.some((c) => c.slug === tab.slug) && courses.some(tab.match),
   );
   const categoryTabs = categories.map((c) => ({
     slug: c.slug,
-    name: c.name,
+    name: categoryLabel(c.name),
     theme: undefined as string | undefined,
     match: (course: Course) => course.category === c.name,
   }));
@@ -110,12 +133,12 @@ export default function Catalog({
     window.history.pushState(null, "", url);
   }
   const tagOptions = [
-    { value: "gluten-free", label: en ? "Gluten-free" : "Bebas gluten" },
-    { value: "no-mixer", label: "No-Mixer" },
-    { value: "vegan", label: "Vegan / Eggless" },
+    { value: "gluten-free", label: "Bebas gluten" },
+    { value: "no-mixer", label: "Tanpa mikser" },
+    { value: "vegan", label: "Vegan / Tanpa telur" },
     {
       value: "beginner",
-      label: en ? "Beginner Friendly" : "Cocok Pemula",
+      label: "Cocok Pemula",
     },
   ].filter((opt) =>
     courses.some((c) => c.tags?.some((t) => t.filter === opt.value)),
@@ -146,11 +169,7 @@ export default function Catalog({
   const paginated = visible.slice(start, start + pageSize);
 
   const listId = selected ? `catalog_${selected.slug}` : "catalog_all";
-  const listName = selected
-    ? selected.name
-    : en
-      ? "All menus"
-      : "Semua menu";
+  const listName = selected ? selected.name : "Semua menu";
   const paginatedIds = paginated.map((c) => c.id).join(",");
 
   const lastCategorySlugRef = useRef<string | null>(null);
@@ -184,7 +203,17 @@ export default function Catalog({
       courses: paginated,
       startIndex: start,
     });
-  }, [listId, listName, kind, validTag, sort, page, paginatedIds, paginated, start]);
+  }, [
+    listId,
+    listName,
+    kind,
+    validTag,
+    sort,
+    page,
+    paginatedIds,
+    paginated,
+    start,
+  ]);
 
   function focusResults() {
     results.current?.focus({ preventScroll: true });
@@ -199,7 +228,7 @@ export default function Catalog({
             {categoryTabs.length > 0 && (
               <div className="mobile-category-select">
                 <Select
-                  label={en ? "Category" : "Kategori"}
+                  label="Kategori"
                   value={
                     categoryTabs.some((c) => c.slug === selected?.slug)
                       ? (selected?.slug ?? "")
@@ -209,8 +238,8 @@ export default function Catalog({
                   options={[
                     {
                       value: "",
-                      label: en ? "All categories" : "Semua kategori",
-                      shortLabel: en ? "Category" : "Kategori",
+                      label: "Semua kategori",
+                      shortLabel: "Kategori",
                     },
                     ...categoryTabs.map((c) => ({
                       value: c.slug,
@@ -222,15 +251,15 @@ export default function Catalog({
             )}
             {courses.some((c) => c.kind === "recipe") && (
               <Select
-                label={en ? "Type" : "Tipe"}
+                label="Tipe"
                 value={kind}
                 onChange={(value) => updateFilter("jenis", value)}
                 options={[
-                  { value: "", label: en ? "All formats" : "Semua tipe" },
-                  { value: "class", label: en ? "Video classes" : "Kelas video" },
+                  { value: "", label: "Semua tipe" },
+                  { value: "class", label: "Kelas video" },
                   {
                     value: "recipe",
-                    label: en ? "Recipes only" : "Resep tertulis",
+                    label: "Resep tertulis",
                   },
                 ]}
               />
@@ -243,7 +272,7 @@ export default function Catalog({
                 options={[
                   {
                     value: "",
-                    label: en ? "Show all" : "Tampilkan semua",
+                    label: "Tampilkan semua",
                     shortLabel: filterLabel,
                   },
                   ...tagOptions,
@@ -256,17 +285,17 @@ export default function Catalog({
               onChange={(value) => updateFilter("urutan", value)}
               options={[
                 { value: "", label: sortLabel },
-                { value: "asc", label: en ? "Lowest price" : "Harga terendah" },
+                { value: "asc", label: "Harga terendah" },
                 {
                   value: "desc",
-                  label: en ? "Highest price" : "Harga tertinggi",
+                  label: "Harga tertinggi",
                 },
               ]}
             />
           </div>
         </div>
       </div>
-      <nav className="categories" aria-label={en ? "Categories" : "Kategori"}>
+      <nav className="categories" aria-label="Kategori">
         <div className="categories-bar">
           <div className="categories-group">
             <Link
@@ -274,7 +303,7 @@ export default function Catalog({
               href={href({ kategori: "" })}
               aria-current={!selected ? "page" : undefined}
             >
-              {en ? "All" : "Semua"}
+              Semua
             </Link>
             {badgeTabs.map((c) => (
               <Link
@@ -298,7 +327,9 @@ export default function Catalog({
                     scroll={false}
                     key={c.slug}
                     href={href({ kategori: c.slug })}
-                    aria-current={selected?.slug === c.slug ? "page" : undefined}
+                    aria-current={
+                      selected?.slug === c.slug ? "page" : undefined
+                    }
                   >
                     {c.name}
                   </Link>
@@ -310,17 +341,17 @@ export default function Catalog({
       </nav>
       <div className="catalog-results-heading" ref={results} tabIndex={-1}>
         <div>
-          <h2>{selected?.name ?? (en ? "All menus" : "Semua menu")}</h2>
+          <h2>{selected?.name ?? "Semua menu"}</h2>
           <p className="catalog-count" role="status" aria-atomic="true">
             {visible.length ? `${start + 1}–${start + paginated.length}` : "0"}
-            {en ? " of " : " dari "}
-            {visible.length} {en ? "options" : "menu"}
+            {" dari "}
+            {visible.length} menu
           </p>
         </div>
         {(kind || validTag || sort || selected) && (
           <Link href="/menu" scroll={false} className="reset-filters">
             <X size={16} aria-hidden="true" />
-            {en ? "Reset filters" : "Reset filter"}
+            Hapus penyaring
           </Link>
         )}
       </div>
@@ -332,7 +363,6 @@ export default function Catalog({
             <CourseCard
               key={course.id}
               course={course}
-              en={en}
               order={index}
               eager={index < 4}
               listId={listId}
@@ -343,17 +373,14 @@ export default function Catalog({
         </div>
       </LoadOrderProvider>
       {pages > 1 && (
-        <nav
-          className="pagination"
-          aria-label={en ? "Menu pages" : "Halaman menu"}
-        >
+        <nav className="pagination" aria-label="Halaman menu">
           {page > 1 ? (
             <Link
               className="page-arrow"
               href={href({ halaman: String(page - 1) })}
               scroll={false}
               onClick={focusResults}
-              aria-label={en ? "Previous page" : "Halaman sebelumnya"}
+              aria-label="Halaman sebelumnya"
             >
               <ArrowLeft size={18} aria-hidden="true" />
             </Link>
@@ -370,7 +397,7 @@ export default function Catalog({
                 scroll={false}
                 onClick={focusResults}
                 aria-current={page === number ? "page" : undefined}
-                aria-label={(en ? "Page " : "Halaman ") + number}
+                aria-label={"Halaman " + number}
               >
                 {number}
               </Link>
@@ -382,7 +409,7 @@ export default function Catalog({
               href={href({ halaman: String(page + 1) })}
               scroll={false}
               onClick={focusResults}
-              aria-label={en ? "Next page" : "Halaman berikutnya"}
+              aria-label="Halaman berikutnya"
             >
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
@@ -395,14 +422,10 @@ export default function Catalog({
       )}
       {!visible.length && (
         <div className="empty-results">
-          <h2>{en ? "No menus found" : "Menu yang dicari belum ada"}</h2>
-          <p>
-            {en
-              ? "Try another word or category."
-              : "Coba kata kunci lain atau cek kategori lain."}
-          </p>
+          <h2>Menu yang dicari belum ada</h2>
+          <p>Coba kata kunci lain atau cek kategori lain.</p>
           <Link className="link" href="/menu">
-            {en ? "Show all menus" : "Lihat semua menu"}
+            Lihat semua menu
           </Link>
         </div>
       )}

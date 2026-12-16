@@ -9,11 +9,9 @@ import JsonLd from "@/components/JsonLd";
 import WhatsAppLink from "@/components/WhatsAppLink";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { en } = await getSite();
-  const title = en ? "How to Enroll & FAQ" : "Cara Pendaftaran & FAQ";
-  const description = en
-    ? "Learn how to order Kinonramekins online baking classes via WhatsApp, access Google Drive video guides, and join WhatsApp Q&A."
-    : "Panduan cara daftar kelas baking online Kinonramekins lewat WhatsApp, akses materi Google Drive tanpa batas waktu, dan tanya jawab.";
+  const title = "Cara Pendaftaran dan Tanya Jawab";
+  const description =
+    "Panduan cara daftar kelas membuat kue daring Kinonramekins lewat WhatsApp, akses materi Google Drive tanpa batas waktu, dan tanya jawab.";
   const canonical = absoluteUrl("/cara-pendaftaran");
   const indexable = isIndexingEnabled();
 
@@ -26,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
-      locale: en ? "en_US" : "id_ID",
+      locale: "id_ID",
       images: [
         {
           url: "/images/og-thumbnail.jpg",
@@ -46,15 +44,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Guide() {
-  const { steps, faq, en, whatsapp } = await getSite();
+  const { steps, faq, whatsapp } = await getSite();
   const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
   return (
     <main className="shell page guide" id="konten">
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: en ? "Home" : "Beranda", pathname: "/" },
+          { name: "Beranda", pathname: "/" },
           {
-            name: en ? "How to enroll" : "Cara daftar",
+            name: "Cara daftar",
             pathname: "/cara-pendaftaran",
           },
         ])}
@@ -62,15 +60,13 @@ export default async function Guide() {
       {faq.length > 0 && <JsonLd data={buildFaqJsonLd(faq)} />}
       <section className="split guide-top">
         <div>
-          <h1>{en ? "How to enroll" : "Cara Daftar"}</h1>
+          <h1>Cara Daftar</h1>
           <p className="guide-intro">
-            {en
-              ? "Order on WhatsApp. We’ll help with payment and access."
-              : "Checkout lewat WhatsApp. Admin siap bantu proses bayar dan kirim akses kelasnya."}
+            Pesan lewat WhatsApp. Admin siap bantu proses bayar dan kirim akses
+            kelasnya.
           </p>
           <Link href="/menu" className="button">
-            {en ? "Explore the menu" : "Lihat Menu"}{" "}
-            <ArrowUpRight size={18} />
+            Lihat Menu <ArrowUpRight size={18} />
           </Link>
         </div>
         <ol className="guide-steps">
@@ -88,13 +84,10 @@ export default async function Guide() {
       {faq.length > 0 && (
         <section className="guide-faq" aria-labelledby="faq-title">
           <div className="guide-faq-aside">
-            <h2 id="faq-title">
-              {en ? "Questions" : "Yang sering ditanya"}
-            </h2>
+            <h2 id="faq-title">FAQ</h2>
             <p>
-              {en
-                ? "Still unsure before joining? Reach out to us directly on WhatsApp."
-                : "Masih ada yang mau ditanyain sebelum daftar? Chat langsung ke WhatsApp kami."}
+              Masih ada yang mau ditanyain sebelum daftar? Hubungi kami lewat
+              WhatsApp.
             </p>
             <WhatsAppLink
               className="link"

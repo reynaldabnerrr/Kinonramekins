@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/catalog";
+import { categoryLabel, formatPrice } from "@/lib/catalog";
 import { absoluteUrl, getSiteUrl } from "@/lib/site-url";
 import type { Category, Course } from "@/types";
 
@@ -28,19 +28,19 @@ export function buildOrganizationJsonLd({
     contactPoint: {
       "@type": "ContactPoint",
       telephone: whatsapp,
-      contactType: "customer service",
-      availableLanguage: ["Indonesian", "English"],
+      contactType: "layanan pelanggan",
+      availableLanguage: ["id"],
     },
   };
 }
 
-export function buildWebsiteJsonLd(en: boolean) {
+export function buildWebsiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Kinonramekins",
     url: getSiteUrl(),
-    inLanguage: en ? "en" : "id",
+    inLanguage: "id",
   };
 }
 
@@ -71,7 +71,7 @@ export function buildProductJsonLd(course: Course) {
     name: course.name,
     description: course.description,
     sku: course.id,
-    category: course.category,
+    category: categoryLabel(course.category),
     image: images,
     url,
     brand: {
@@ -115,9 +115,7 @@ export function buildItemListJsonLd({
   };
 }
 
-export function buildFaqJsonLd(
-  faq: Array<{ title: string; text: string }>,
-) {
+export function buildFaqJsonLd(faq: Array<{ title: string; text: string }>) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -132,23 +130,21 @@ export function buildFaqJsonLd(
   };
 }
 
-export function buildCategoryDescription(category: Category, count: number, en: boolean): string {
+export function buildCategoryDescription(
+  category: Category,
+  count: number,
+): string {
   if (category.seo?.description?.trim()) return category.seo.description.trim();
-  if (en) {
-    return `Explore ${count} Kinonramekins online baking classes and recipes in the ${category.name} category, complete with step-by-step videos, written recipes, and WhatsApp support.`;
-  }
-  return `Pilihan ${count} kelas baking online dan resep tertulis Kinonramekins kategori ${category.name}, lengkap dengan video panduan langkah demi langkah dan konsultasi WhatsApp.`;
+  return `Pilihan ${count} kelas membuat kue daring dan resep tertulis Kinonramekins kategori ${categoryLabel(category.name)}, lengkap dengan video panduan langkah demi langkah dan konsultasi WhatsApp.`;
 }
 
-export function buildCourseMetaDescription(course: Course, en: boolean): string {
+export function buildCourseMetaDescription(course: Course): string {
   if (course.seo?.description?.trim()) return course.seo.description.trim();
   const base = course.description.trim();
   if (base.length >= 85) {
     return base.length <= 160 ? base : `${base.slice(0, 157).trimEnd()}…`;
   }
-  const suffix = en
-    ? `${course.kind === "recipe" ? "Written recipe" : "Online baking class"} (${formatPrice(course.price)}) by Kinonramekins with video guide & WhatsApp Q&A.`
-    : `${course.kind === "recipe" ? "Resep tertulis" : "Kelas baking online"} ${course.category} (${formatPrice(course.price)}) di Kinonramekins dengan panduan video & tanya jawab WhatsApp.`;
+  const suffix = `${course.kind === "recipe" ? "Resep tertulis" : "Kelas membuat kue daring"} ${categoryLabel(course.category)} (${formatPrice(course.price)}) di Kinonramekins dengan panduan video & tanya jawab WhatsApp.`;
   const combined = base ? `${base.replace(/[.!?]+$/, "")}. ${suffix}` : suffix;
   return combined.length <= 160
     ? combined

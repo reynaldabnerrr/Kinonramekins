@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { formatPrice } from "@/lib/catalog";
+import { categoryLabel, formatPrice } from "@/lib/catalog";
 import { trackSelectItem } from "@/lib/gtag";
 import type { Course } from "@/types";
 import CatalogAddButton from "./CatalogAddButton";
@@ -14,11 +14,9 @@ import Reveal from "./Reveal";
 function FavoriteVideo({
   preview,
   name,
-  en,
 }: {
   preview: NonNullable<Course["preview"]>;
   name: string;
-  en: boolean;
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const pausedByUser = useRef(false);
@@ -68,7 +66,7 @@ function FavoriteVideo({
       />
       <button
         className="video-toggle"
-        aria-label={`${playing ? (en ? "Pause" : "Jeda") : en ? "Play" : "Putar"} ${name}`}
+        aria-label={`${playing ? "Jeda" : "Putar"} ${name}`}
         onClick={() => {
           const video = player.current;
           if (!video) return;
@@ -91,13 +89,13 @@ function FavoriteVideo({
 function VideoCard({
   course,
   index,
-  en,
+
   listId,
   listName,
 }: {
   course: Course;
   index: number;
-  en: boolean;
+
   listId: string;
   listName: string;
 }) {
@@ -112,7 +110,6 @@ function VideoCard({
               poster: course.preview.poster || course.gallery[0],
             }}
             name={course.name}
-            en={en}
           />
         ) : (
           <Image
@@ -127,7 +124,7 @@ function VideoCard({
         )}
       </div>
       <div className="video-meta">
-        <small>{course.category}</small>
+        <small>{categoryLabel(course.category)}</small>
         <Link
           href={`/menu/${course.id}`}
           className="video-caption"
@@ -149,9 +146,7 @@ function VideoCard({
           <strong>{formatPrice(course.price)}</strong>
           {course.bundleWith && (
             <span className="card-bundle-note">
-              {en
-                ? `Bundle ${formatPrice(course.bundleWith.bundlePrice)}`
-                : `Paket ${formatPrice(course.bundleWith.bundlePrice)}`}
+              {`Paket ${formatPrice(course.bundleWith.bundlePrice)}`}
             </span>
           )}
         </div>
@@ -162,11 +157,9 @@ function VideoCard({
 }
 
 export default function VideoSection({
-  en,
   courses,
   title,
 }: {
-  en: boolean;
   courses: Course[];
   title: string;
 }) {
@@ -194,7 +187,7 @@ export default function VideoSection({
       <div className="section-heading">
         <h2 id="video-title">{title}</h2>
         <Link className="link" href="/menu?kategori=best-seller">
-          {en ? "See all menus" : "Lihat semua menu"}
+          Lihat semua menu
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </div>
@@ -204,7 +197,6 @@ export default function VideoSection({
             key={course.id}
             course={course}
             index={index}
-            en={en}
             listId={listId}
             listName={title}
           />

@@ -6,11 +6,9 @@ import Catalog from "@/components/Catalog";
 import JsonLd from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { en, courses } = await getSite();
-  const title = en ? "Classes & Recipes" : "Kelas & Resep";
-  const description = en
-    ? `Browse ${courses.length} online baking classes and written recipes from Kinonramekins: cookies, bars & brownies, breads, pastries, and layer cakes.`
-    : `Jelajahi ${courses.length} pilihan kelas baking online dan resep tertulis Kinonramekins: cookies, bars & brownies, roti, pastry, dan cake.`;
+  const { courses } = await getSite();
+  const title = "Kelas & Resep";
+  const description = `Jelajahi ${courses.length} pilihan kelas membuat kue daring dan resep tertulis Kinonramekins: kue kering, kue potong, brownies, roti, pastri, dan bolu.`;
   const canonical = absoluteUrl("/menu");
   const indexable = isIndexingEnabled();
 
@@ -23,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
-      locale: en ? "en_US" : "id_ID",
+      locale: "id_ID",
       images: [
         {
           url: "/images/og-thumbnail.jpg",
@@ -43,23 +41,23 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MenuPage() {
-  const { en, courses, categories } = await getSite();
+  const { courses, categories } = await getSite();
   return (
     <main id="konten" className="shell page catalog-page">
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: en ? "Home" : "Beranda", pathname: "/" },
+          { name: "Beranda", pathname: "/" },
           { name: "Menu", pathname: "/menu" },
         ])}
       />
       <JsonLd
         data={buildItemListJsonLd({
-          name: en ? "Kinonramekins Menu Catalog" : "Katalog Menu Kinonramekins",
+          name: "Katalog Menu Kinonramekins",
           pathname: "/menu",
           courses,
         })}
       />
-      <Catalog {...{ en, courses, categories }} />
+      <Catalog {...{ courses, categories }} />
     </main>
   );
 }

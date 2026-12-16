@@ -39,7 +39,7 @@ npm run studio:dev
 
 ## Edit beranda dan video menu
 
-Buka **Beranda & pengaturan toko → Beranda** di Studio. Pilih tab **Menu Favorit**, **Menu Natal**, **Baru rilis**, atau **Paket**. Daftarnya berisi item yang sedang ditampilkan. Tambah, hapus, atau geser item, lalu klik **Publish**. Tab **Sorotan utama** memuat satu hero. Batasnya lima menu favorit, empat menu Natal, empat menu baru, satu paket diskon, dan satu produk bundling.
+Buka **Beranda & pengaturan toko → Beranda** di Studio. Pilih tab **Menu Favorit**, **Menu Natal**, **Menu Terbaru**, atau **Paket**. Daftarnya berisi item yang sedang ditampilkan. Tambah, hapus, atau geser item, lalu klik **Publish**. Tab **Sorotan utama** memuat satu hero. Batasnya lima menu favorit, empat menu Natal, empat menu baru, satu paket diskon, dan satu produk bundling.
 
 Buka **Menu → pilih menu → Foto & video** untuk mengunggah satu cuplikan publik MP4 maksimal 20 MB. Gunakan H.264 dengan durasi sekitar 10–30 detik. Video dan sampulnya diambil dari Sanity. Setelah klik **Publish**, video tersedia di detail menu dan di kartu yang dipilih untuk Menu Favorit. Jika video dihapus, kartu Menu Favorit memakai foto pertama menu.
 

@@ -80,7 +80,10 @@ function useVideoFrame(src?: string) {
         if (context && src) {
           context.drawImage(video, 0, 0, canvas.width, canvas.height);
           attempt++;
-          if (isDarkFrame(context, canvas.width, canvas.height) && attempt < ratios.length) {
+          if (
+            isDarkFrame(context, canvas.width, canvas.height) &&
+            attempt < ratios.length
+          ) {
             seekNext();
             return;
           }
@@ -107,13 +110,11 @@ export default function Gallery({
   alts,
   name,
   preview,
-  en,
 }: {
   images: string[];
   alts?: (string | null)[];
   name: string;
   preview?: Course["preview"];
-  en: boolean;
 }) {
   const [current, setCurrent] = useState(0);
   const track = useRef<HTMLDivElement>(null);
@@ -127,8 +128,8 @@ export default function Gallery({
   const media = preview ? [...images, videoPoster] : images;
   const videoIndex = preview ? images.length : -1;
   const canSwipe = media.length > 1;
-  const label = en ? "Product gallery" : "Galeri produk";
-  const videoLabel = en ? "Preview video" : "Video pratinjau";
+  const label = "Galeri produk";
+  const videoLabel = "Video pratinjau";
 
   function select(index: number) {
     const gallery = track.current;
@@ -186,7 +187,6 @@ export default function Gallery({
               src={preview.src}
               poster={videoPoster}
               active={current === videoIndex}
-              en={en}
             />
           </div>
         )}
@@ -199,11 +199,7 @@ export default function Gallery({
               key={i}
               onClick={() => select(i)}
               aria-pressed={i === current}
-              aria-label={
-                i === videoIndex
-                  ? videoLabel
-                  : (en ? "Photo " : "Foto ") + (i + 1)
-              }
+              aria-label={i === videoIndex ? videoLabel : "Foto " + (i + 1)}
             >
               {url ? (
                 <Image alt="" src={url} fill sizes="76px" />

@@ -8,17 +8,15 @@ export default function ProductVideoPreview({
   src,
   poster,
   active,
-  en,
 }: {
   src: string;
   poster?: string;
   active: boolean;
-  en: boolean;
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const previewSeekedRef = useRef(false);
   const [state, setState] = useState<"ready" | "playing" | "error">("ready");
-  const title = en ? "Preview video" : "Video pratinjau";
+  const title = "Video pratinjau";
 
   useEffect(() => {
     if (!active) player.current?.pause();
@@ -63,7 +61,10 @@ export default function ProductVideoPreview({
           video.currentTime =
             video.duration <= 1.2
               ? video.duration * 0.5
-              : Math.min(Math.max(1.8, video.duration * 0.25), video.duration - 0.35);
+              : Math.min(
+                  Math.max(1.8, video.duration * 0.25),
+                  video.duration - 0.35,
+                );
         }}
         onError={() => setState("error")}
       />
@@ -79,22 +80,22 @@ export default function ProductVideoPreview({
           )}
           {state === "error" ? (
             <p className="detail-video-error" role="status">
-              {en ? "Could not play the video." : "Video belum bisa diputar."}{" "}
+              Video belum bisa diputar.{" "}
               <button className="link" type="button" onClick={start}>
-                {en ? "Try again" : "Coba lagi"}
+                Coba lagi
               </button>
             </p>
           ) : (
             <button
               type="button"
               className="detail-preview-button"
-              aria-label={en ? "Play preview video" : "Putar video pratinjau"}
+              aria-label="Putar video pratinjau"
               onClick={start}
             >
               <span className="detail-preview-play">
                 <Play size={13} fill="currentColor" aria-hidden="true" />
               </span>
-              <span>{en ? "Play video" : "Putar video"}</span>
+              <span>Putar video</span>
             </button>
           )}
         </>

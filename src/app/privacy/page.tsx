@@ -5,9 +5,9 @@ import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 export async function generateMetadata(): Promise<Metadata> {
   const canonical = absoluteUrl("/privacy");
   const indexable = isIndexingEnabled();
-  const title = "Privacy Policy";
+  const title = "Kebijakan Privasi";
   const description =
-    "How Kinonramekins handles personal data and Google user data.";
+    "Cara Kinonramekins mengelola data pribadi dan data pengguna Google.";
 
   return {
     title,
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
-      locale: "en_US",
+      locale: "id_ID",
       images: [{ url: "/images/og-thumbnail.jpg", alt: title }],
     },
     twitter: {
@@ -34,70 +34,77 @@ export default function PrivacyPage() {
   return (
     <main
       id="konten"
-      lang="en"
       className="max-w-2xl mx-auto px-6 py-16 text-gray-700 leading-relaxed"
     >
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600">
-        ← Kinonramekins Online Baking Class
+        ← Beranda Kinonramekins
       </Link>
       <h1 className="font-serif text-3xl text-black mt-6 mb-2">
-        Privacy Policy
+        Kebijakan Privasi
       </h1>
       <p className="text-sm text-gray-400 mb-10">
-        Last updated: 12 October 2026
+        Diperbarui pada 16 Desember 2026
       </p>
 
-      <h2 className="font-semibold text-black mt-8 mb-2">Who we are</h2>
+      <h2 className="font-semibold text-black mt-8 mb-2">Tentang kami</h2>
       <p>
-        Kinonramekins runs online baking classes. This policy explains how we
-        handle data on this website and in the internal tools we use to run the
-        business.
+        Kinonramekins menyelenggarakan kelas membuat kue secara daring.
+        Kebijakan ini menjelaskan cara kami mengelola data di situs ini dan
+        melalui alat internal yang kami gunakan untuk menjalankan usaha.
       </p>
 
-      <h2 className="font-semibold text-black mt-8 mb-2">Class purchases</h2>
+      <h2 className="font-semibold text-black mt-8 mb-2">Pembelian kelas</h2>
       <p>
-        When you buy a class, we use your name, email address and WhatsApp
-        number only to give you access to the class materials and to support
-        you. We do not sell your data.
+        Saat kamu membeli kelas, kami menggunakan nama, alamat surel, dan nomor
+        WhatsApp hanya untuk memberikan akses ke materi kelas dan membantu kamu
+        selama belajar. Kami tidak menjual datamu.
       </p>
 
-      <h2 className="font-semibold text-black mt-8 mb-2">Google user data</h2>
+      <h2 className="font-semibold text-black mt-8 mb-2">
+        Data pengguna Google
+      </h2>
       <p>
-        We use a private, internal tool that connects only to our own Google
-        account. It requests read-only access to Google Drive and Drive
-        Activity, and reads the activity on our own class folders so we can
-        count class sign-ups for our business reporting.
+        Alat internal kami terhubung hanya ke akun Google milik Kinonramekins.
+        Alat ini meminta akses baca ke Google Drive dan Drive Activity untuk
+        menghitung pendaftaran berdasarkan aktivitas di folder kelas kami.
       </p>
       <ul className="list-disc pl-6 mt-3 space-y-1">
-        <li>It does not create, modify, delete or share any files.</li>
         <li>
-          It is not offered to the public and does not access anyone else&apos;s
-          Google account.
+          Alat ini tidak membuat, mengubah, menghapus, atau membagikan berkas.
         </li>
         <li>
-          Data obtained through Google APIs is used only for the reporting
-          described above, is not sold, and is not shared with third parties.
+          Alat ini hanya digunakan secara internal dan tidak mengakses akun
+          Google orang lain.
+        </li>
+        <li>
+          Data yang diperoleh melalui API Google hanya digunakan untuk laporan
+          pendaftaran tersebut. Kami tidak menjual atau membagikannya kepada
+          pihak ketiga.
         </li>
       </ul>
       <p className="mt-3">
-        Our use of information received from Google APIs adheres to the Google
-        API Services User Data Policy, including the Limited Use requirements.
+        Penggunaan informasi dari API Google mengikuti kebijakan data pengguna
+        layanan API Google, termasuk ketentuan penggunaan terbatas.
       </p>
 
-      <h2 className="font-semibold text-black mt-8 mb-2">Your preferences</h2>
+      <h2 className="font-semibold text-black mt-8 mb-2">
+        Penyimpanan keranjang
+      </h2>
       <p>
-        We use a cookie for your language preference and store your cart
-        selections in your browser. You can clear them in your browser settings.
+        Pilihan menu di keranjang disimpan di perambanmu. Kamu dapat
+        menghapusnya melalui pengaturan peramban.
       </p>
-      <h2 className="font-semibold text-black mt-8 mb-2">Analytics</h2>
+      <h2 className="font-semibold text-black mt-8 mb-2">
+        Statistik kunjungan
+      </h2>
       <p>
-        This website uses Meta Pixel and Google Analytics to understand visits
-        and measure our ads.
+        Kami mencatat interaksi di situs serta menggunakan Meta Pixel dan Google
+        Analytics untuk memahami kunjungan dan mengukur kinerja iklan.
       </p>
 
-      <h2 className="font-semibold text-black mt-8 mb-2">Contact</h2>
+      <h2 className="font-semibold text-black mt-8 mb-2">Kontak</h2>
       <p>
-        Questions or requests to delete your data:{" "}
+        Untuk bertanya atau meminta penghapusan data, hubungi kami melalui{" "}
         <a href="mailto:kinonramekins@gmail.com" className="underline">
           kinonramekins@gmail.com
         </a>

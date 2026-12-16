@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { formatPrice as price } from "@/lib/catalog";
+import { categoryLabel, formatPrice as price } from "@/lib/catalog";
 import {
   trackBeginCheckout,
   trackViewCart,
@@ -30,7 +30,6 @@ export default function CartDrawer() {
     add,
     upgradeBundle,
     remove,
-    en,
     whatsapp,
     open,
     setOpen,
@@ -98,11 +97,9 @@ export default function CartDrawer() {
       wasOpenRef.current = false;
     }
   }, [open, items, total]);
-  const title = en ? "Cart" : "Keranjang";
+  const title = "Keranjang";
   const message = [
-    en
-      ? "Hi Kinonramekins! I’d like to order the following."
-      : "Halo Kinonramekins, saya mau daftar menu berikut:",
+    "Halo Kinonramekins, saya mau daftar menu berikut:",
     "",
     ...items.map((c, i) => i + 1 + ". " + c.name + " — " + price(c.price)),
     "",
@@ -110,14 +107,12 @@ export default function CartDrawer() {
     ...(discount
       ? [
           "Subtotal " + price(subtotal),
-          (en ? "Bundle discount" : "Potongan paket") + " −" + price(discount),
+          "Potongan paket" + " −" + price(discount),
         ]
       : []),
     "*Total " + price(total) + "*",
     "",
-    en
-      ? "How can I pay and access the materials? Thank you!"
-      : "Boleh info cara bayar dan akses materinya ya? Terima kasih!",
+    "Boleh info cara bayar dan akses materinya ya? Terima kasih!",
   ].join("\n");
   const checkoutUrl =
     "https://wa.me/" +
@@ -167,6 +162,7 @@ export default function CartDrawer() {
   return (
     <>
       <button
+        id="cart-toggle"
         className="cart-toggle"
         aria-haspopup="dialog"
         aria-label={title + " (" + items.length + ")"}
@@ -190,14 +186,11 @@ export default function CartDrawer() {
           <header className="drawer-header">
             <div className="cart-heading">
               <h2 id="cart-title">{title}</h2>
-              <span aria-live="polite">
-                {items.length}{" "}
-                {en ? (items.length === 1 ? "item" : "items") : "menu"}
-              </span>
+              <span aria-live="polite">{items.length} menu</span>
             </div>
             <button
               className="icon-button"
-              aria-label={en ? "Close" : "Tutup"}
+              aria-label="Tutup"
               onClick={() => setOpen(false)}
             >
               <X />
@@ -206,25 +199,18 @@ export default function CartDrawer() {
           {!items.length ? (
             <div className="cart-body cart-empty-body">
               <div className="cart-empty">
-                <span className="cart-empty-eyebrow">
-                  {en ? "Oven’s waiting" : "Dapurmu sudah siap?"}
-                </span>
-                <h3>
-                  {en
-                    ? "Ready to bake something warm at home?"
-                    : "Ayo, mulai bake di rumahmu hari ini."}
-                </h3>
+                <span className="cart-empty-eyebrow">Dapurmu sudah siap?</span>
+                <h3>Ayo, mulai bake di rumahmu hari ini.</h3>
                 <p>
-                  {en
-                    ? "Pick your favourite video classes and recipes—from gooey cookies to layer cakes—and bake on your own schedule."
-                    : "Pilih kelas video & resep favoritmu—dari cookies lumer sampai layer cake—lalu ikuti panduannya sesuai waktumu."}
+                  Pilih kelas video dan resep favoritmu—dari kue kering sampai
+                  kue lapis—lalu ikuti panduannya sesuai waktumu.
                 </p>
                 <Link
                   href="/menu"
                   className="button"
                   onClick={() => setOpen(false)}
                 >
-                  {en ? "Explore the menu" : "Pilih kelas & resep"}
+                  Pilih kelas &amp; resep
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
                 <Link
@@ -232,17 +218,14 @@ export default function CartDrawer() {
                   className="link"
                   onClick={() => setOpen(false)}
                 >
-                  {en ? "See crowd favorites" : "Lihat menu favorit"}
+                  Lihat menu favorit
                 </Link>
               </div>
             </div>
           ) : (
             <>
               <div className="cart-body" ref={cartBody}>
-                <ul
-                  className="cart-items"
-                  aria-label={en ? "Items in your cart" : "Isi keranjang"}
-                >
+                <ul className="cart-items" aria-label="Isi keranjang">
                   {items.map((c) => (
                     <li key={c.id}>
                       <Image
@@ -253,13 +236,13 @@ export default function CartDrawer() {
                         height={96}
                       />
                       <div className="cart-item-copy">
-                        <small>{c.category}</small>
+                        <small>{categoryLabel(c.category)}</small>
                         <p>{c.name}</p>
                         <span>{price(c.price)}</span>
                       </div>
                       <button
                         className="icon-button"
-                        aria-label={(en ? "Remove " : "Hapus ") + c.name}
+                        aria-label={"Hapus " + c.name}
                         onClick={() => remove(c.id)}
                       >
                         <Trash2 size={18} />
@@ -275,10 +258,7 @@ export default function CartDrawer() {
                     </div>
                     {bundles.map((b) => (
                       <div key={b.courses[0].id}>
-                        <dt>
-                          {en ? "Bundle discount" : "Potongan paket"} ·{" "}
-                          {b.label}
-                        </dt>
+                        <dt>Potongan paket · {b.label}</dt>
                         <dd>−{price(b.saving)}</dd>
                       </div>
                     ))}
@@ -289,9 +269,7 @@ export default function CartDrawer() {
                   bundleSuggestions.length > 0) && (
                   <details className="cart-recommendations">
                     <summary>
-                      {en
-                        ? "Bundle offers & suggestions"
-                        : "Tawaran paket & saran menu"}
+                      Tawaran paket &amp; saran menu
                       <ChevronDown size={17} aria-hidden="true" />
                     </summary>
                     <div className="cart-upsells">
@@ -306,9 +284,7 @@ export default function CartDrawer() {
                           />
                           <div className="cart-upsell-copy">
                             <p>
-                              {en
-                                ? `Pair with ${partner.name} for ${price(bundlePrice)} total (save ${price(saving)})`
-                                : `Tambah ${partner.name} jadi ${price(bundlePrice)} berdua (potongan ${price(saving)})`}
+                              {`Tambah ${partner.name} jadi ${price(bundlePrice)} berdua (potongan ${price(saving)})`}
                             </p>
                           </div>
                           <button
@@ -317,7 +293,7 @@ export default function CartDrawer() {
                             onClick={() => add(partner)}
                           >
                             <Plus size={15} aria-hidden="true" />
-                            <span>{en ? "Add" : "Tambah"}</span>
+                            <span>Tambah</span>
                           </button>
                         </div>
                       ))}
@@ -332,9 +308,7 @@ export default function CartDrawer() {
                           />
                           <div className="cart-upsell-copy">
                             <p>
-                              {en
-                                ? `Switch to ${cookieBundleUpgrade.name} for ${price(cookieBundleUpgrade.price)} (+${price(cookieBundleUpgrade.price - singleCookieBars.price)} for 2 menus)`
-                                : `Ambil sekalian paket ${cookieBundleUpgrade.name} jadi ${price(cookieBundleUpgrade.price)} (+${price(cookieBundleUpgrade.price - singleCookieBars.price)} dapat 2 menu)`}
+                              {`Ambil sekalian paket ${cookieBundleUpgrade.name} jadi ${price(cookieBundleUpgrade.price)} (+${price(cookieBundleUpgrade.price - singleCookieBars.price)} dapat 2 menu)`}
                             </p>
                           </div>
                           <button
@@ -345,16 +319,14 @@ export default function CartDrawer() {
                             }
                           >
                             <Plus size={15} aria-hidden="true" />
-                            <span>{en ? "Switch" : "Paket"}</span>
+                            <span>Paket</span>
                           </button>
                         </div>
                       )}
                       {bundleSuggestions.length > 0 && (
                         <>
                           <span className="cart-upsell-label">
-                            {en
-                              ? "Suggested with your bundle"
-                              : "Saran pelengkap paketmu"}
+                            Saran pelengkap paketmu
                           </span>
                           {bundleSuggestions.map((suggested) => (
                             <div key={suggested.id} className="cart-upsell">
@@ -386,7 +358,7 @@ export default function CartDrawer() {
                                 onClick={() => add(suggested)}
                               >
                                 <Plus size={15} aria-hidden="true" />
-                                <span>{en ? "Add" : "Tambah"}</span>
+                                <span>Tambah</span>
                               </button>
                             </div>
                           ))}
@@ -406,7 +378,7 @@ export default function CartDrawer() {
                   className="button"
                   onClick={() => void handleCheckout()}
                 >
-                  {en ? "Order on WhatsApp" : "Checkout lewat WhatsApp"}
+                  Pesan lewat WhatsApp
                   <ArrowUpRight size={18} />
                 </button>
               </div>

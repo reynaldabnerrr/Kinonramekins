@@ -5,6 +5,7 @@ import { TrendUpwardIcon } from "@sanity/icons";
 import { TAG_DEFINITIONS } from "../src/lib/tag-rules.mjs";
 import { TagCheckboxes } from "./TagCheckboxes.js";
 import { SeoPreviewInput } from "./SeoPreviewInput.jsx";
+import { homeDefaults } from "../src/data/home-defaults.mjs";
 import { homeLimits, previewMaxBytes } from "../src/data/content-limits.mjs";
 
 const AnalyticsTool = lazy(() => import("./AnalyticsTool.jsx"));
@@ -170,7 +171,7 @@ const course = doc(
           list: [
             { title: "Best Seller", value: "Best Seller" },
             { title: "New", value: "New" },
-            { title: "New flavor", value: "New flavor" },
+            { title: "New Varian", value: "New flavor" },
             { title: "Christmas Special", value: "Christmas Special" },
             { title: "Bundle", value: "Bundle" },
           ],
@@ -349,7 +350,7 @@ const settings = doc(
       groups: [
         { name: "videos", title: "Menu Favorit", default: true },
         { name: "christmas", title: "Menu Natal" },
-        { name: "latest", title: "Baru rilis" },
+        { name: "latest", title: homeDefaults.latest.title },
         { name: "bundles", title: "Paket" },
         { ...ALL_FIELDS_GROUP, hidden: true },
       ],
@@ -372,7 +373,7 @@ const settings = doc(
             "Pilih hingga 4 menu dan geser untuk mengurutkan.",
           ),
         ]),
-        homeSection("latest", "Baru Rilis", [
+        homeSection("latest", homeDefaults.latest.title, [
           homeMenus(
             "Menu yang tampil",
             homeLimits.menus,

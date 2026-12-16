@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getSite } from "@/lib/site";
-import { formatPrice } from "@/lib/catalog";
+import { categoryLabel, formatPrice } from "@/lib/catalog";
 import {
   buildBreadcrumbJsonLd,
   buildCourseMetaDescription,
@@ -24,20 +24,28 @@ import type { Course } from "@/types";
 type Props = { params: Promise<{ id: string }> };
 async function detail({ params }: Props) {
   const { id } = await params;
-  const { en, courses, categories, bundles } = await getSite(true);
+  const { courses, categories, bundles } = await getSite(true);
   const course = courses.find((c) => c.id === id);
   if (!course) notFound();
   return {
     course,
-    en,
+
     categories,
     courses,
     bundles,
     partner: courses.find((c) => c.id === course.bundleWith?.courseId),
   };
 }
-function getBundleSuggestions(current: Course, courses: Course[], excludeId?: string) {
-  const excluded = new Set([current.id, ...(excludeId ? [excludeId] : []), ...(current.id === "26" ? ["34"] : [])]);
+function getBundleSuggestions(
+  current: Course,
+  courses: Course[],
+  excludeId?: string,
+) {
+  const excluded = new Set([
+    current.id,
+    ...(excludeId ? [excludeId] : []),
+    ...(current.id === "26" ? ["34"] : []),
+  ]);
   const pool = courses.filter((item) => !excluded.has(item.id));
   const bestSellers = pool.filter(
     (item) => item.badge?.trim().toLowerCase() === "best seller",
@@ -45,14 +53,16 @@ function getBundleSuggestions(current: Course, courses: Course[], excludeId?: st
   const prioritized = [
     ...bestSellers.filter((item) => item.category !== current.category),
     ...bestSellers.filter((item) => item.category === current.category),
-    ...pool.filter((item) => item.badge?.trim().toLowerCase() !== "best seller"),
+    ...pool.filter(
+      (item) => item.badge?.trim().toLowerCase() !== "best seller",
+    ),
   ];
   return prioritized.slice(0, 4);
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { course, en } = await detail(props);
+  const { course } = await detail(props);
   const title = course.seo?.title?.trim() || course.name;
-  const description = buildCourseMetaDescription(course, en);
+  const description = buildCourseMetaDescription(course);
   const image =
     course.seo?.image || course.gallery[0] || "/images/og-thumbnail.jpg";
   const canonical = absoluteUrl(`/menu/${course.id}`);
@@ -67,7 +77,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: `${title} | Kinonramekins`,
       description,
       url: canonical,
-      locale: en ? "en_US" : "id_ID",
+      locale: "id_ID",
       images: [{ url: image, alt: course.galleryAlts?.[0]?.trim() || title }],
     },
     twitter: {
@@ -79,8 +89,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 export default async function Page(props: Props) {
-  const { course: c, en, categories, courses, bundles, partner } =
-    await detail(props);
+  const {
+    course: c,
+    categories,
+    courses,
+    bundles,
+    partner,
+  } = await detail(props);
   const category = categories.find((x) => x.name === c.category);
   const isBundleCourse =
     c.id === "26" || /^bundle/i.test(c.badge?.trim() ?? "");
@@ -94,22 +109,22 @@ export default async function Page(props: Props) {
       ? getBundleSuggestions(c, courses, partner?.id)
       : [];
   const factLabels = {
-    "gluten-free": en ? "Recipe" : "Resep",
-    vegan: en ? "Ingredients" : "Bahan",
-    "no-mixer": en ? "Equipment" : "Peralatan",
-    beginner: en ? "Level" : "Tingkat",
+    "gluten-free": "Resep",
+    vegan: "Bahan",
+    "no-mixer": "Peralatan",
+    beginner: "Tingkat",
   };
   return (
     <main id="konten" className="shell detail">
       <JsonLd data={buildProductJsonLd(c)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
-          { name: en ? "Home" : "Beranda", pathname: "/" },
+          { name: "Beranda", pathname: "/" },
           { name: "Menu", pathname: "/menu" },
           ...(category
             ? [
                 {
-                  name: category.name,
+                  name: categoryLabel(category.name),
                   pathname: `/menu/kategori/${category.slug}`,
                 },
               ]
@@ -131,7 +146,7 @@ export default async function Page(props: Props) {
         href={category ? `/menu/kategori/${category.slug}` : "/menu"}
       >
         <ArrowLeft size={17} />
-        {category?.name}
+        {category && categoryLabel(category.name)}
       </Link>
       <div className="split">
         <Gallery
@@ -140,17 +155,12 @@ export default async function Page(props: Props) {
           alts={c.galleryAlts}
           name={c.name}
           preview={c.preview}
-          en={en}
         />
         <article>
           <p className="detail-format">
             {c.kind === "recipe"
-              ? en
-                ? "Written recipe"
-                : "Resep tertulis"
-              : en
-                ? "Online baking class"
-                : "Kelas baking online"}
+              ? "Resep tertulis"
+              : "Kelas membuat kue daring"}
           </p>
           <h1>{c.name}</h1>
           <p>{c.description}</p>
@@ -161,9 +171,7 @@ export default async function Page(props: Props) {
                   <dt>{factLabels[tag.filter]}</dt>
                   <dd>
                     {tag.key === "gf-option"
-                      ? en
-                        ? "Regular and gluten-free versions"
-                        : "Versi reguler dan bebas gluten"
+                      ? "Versi reguler dan bebas gluten"
                       : tag.label}
                   </dd>
                 </div>
@@ -186,7 +194,7 @@ export default async function Page(props: Props) {
                 />
                 <div className="bundle-offer-copy">
                   <p>
-                    {en ? "Pair with " : "Beli paket bareng "}
+                    {"Beli paket bareng "}
                     <TrackedCourseLink
                       className="link"
                       course={partner}
@@ -199,9 +207,7 @@ export default async function Page(props: Props) {
                     · <strong>{formatPrice(c.bundleWith.bundlePrice)}</strong>{" "}
                     <span>
                       (
-                      {en
-                        ? `${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)} off`
-                        : `potongan ${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)}`}
+                      {`potongan ${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)}`}
                       )
                     </span>
                   </p>
@@ -211,7 +217,6 @@ export default async function Page(props: Props) {
                 first={c}
                 second={partner}
                 bundlePrice={c.bundleWith.bundlePrice}
-                en={en}
                 compact
                 placement="product_detail"
               />
@@ -229,7 +234,7 @@ export default async function Page(props: Props) {
                 />
                 <div className="bundle-offer-copy">
                   <p>
-                    {en ? "Get the bundle with " : "Ambil paket bundlenya bareng "}
+                    {"Ambil paket bersama "}
                     <TrackedCourseLink
                       className="link"
                       course={cookieBundle}
@@ -242,9 +247,7 @@ export default async function Page(props: Props) {
                     · <strong>{formatPrice(cookieBundle.price)}</strong>{" "}
                     <span>
                       (
-                      {en
-                        ? `+${formatPrice(cookieBundle.price - c.price)} for 2 menus`
-                        : `+${formatPrice(cookieBundle.price - c.price)} dapat 2 menu`}
+                      {`+${formatPrice(cookieBundle.price - c.price)} dapat 2 menu`}
                       )
                     </span>
                   </p>
@@ -253,7 +256,6 @@ export default async function Page(props: Props) {
               <BundleUpgradeButton
                 fromId={c.id}
                 bundleCourse={cookieBundle}
-                en={en}
                 compact
                 placement="product_detail"
               />
@@ -271,9 +273,7 @@ export default async function Page(props: Props) {
                 />
                 <div className="bundle-offer-copy">
                   <p>
-                    {en
-                      ? "Adding another bundle? Pair with "
-                      : "Tambah paket lainnya: "}
+                    {"Tambah paket lainnya: "}
                     <TrackedCourseLink
                       className="link"
                       course={altBundle.first}
@@ -284,13 +284,7 @@ export default async function Page(props: Props) {
                       {altBundle.label}
                     </TrackedCourseLink>{" "}
                     · <strong>{formatPrice(altBundle.bundlePrice)}</strong>{" "}
-                    <span>
-                      (
-                      {en
-                        ? `save ${formatPrice(altBundle.saving)}`
-                        : `hemat ${formatPrice(altBundle.saving)}`}
-                      )
-                    </span>
+                    <span>({`hemat ${formatPrice(altBundle.saving)}`})</span>
                   </p>
                 </div>
               </div>
@@ -298,17 +292,16 @@ export default async function Page(props: Props) {
                 first={altBundle.first}
                 second={altBundle.second}
                 bundlePrice={altBundle.bundlePrice}
-                en={en}
                 compact
                 placement="product_detail"
               />
             </div>
           )}
-          <h2>{en ? "What you’ll make" : "Yang bakal kamu bikin"}</h2>
-          <p>{c.components}</p>
+          <h2>Yang bakal kamu bikin</h2>
+          <p>{c.components.replace(/\[(?:NEW|BARU)\]/gi, "(baru)")}</p>
           {!!c.facilities.length && (
             <>
-              <h2>{en ? "What’s included" : "Yang kamu dapat"}</h2>
+              <h2>Yang kamu dapat</h2>
               <ul>
                 {c.facilities.map((f) => (
                   <li key={f}>
@@ -328,17 +321,11 @@ export default async function Page(props: Props) {
         >
           <div className="detail-suggestions-head">
             <div>
-              <h2 id="bundle-suggestions-title">
-                {en ? "Suggested with this bundle" : "Saran menu bareng paket ini"}
-              </h2>
-              <p>
-                {en
-                  ? "Popular classes that pair well alongside your bundle."
-                  : "Menu favorit yang cocok melengkapi paket bundling kamu."}
-              </p>
+              <h2 id="bundle-suggestions-title">Saran menu bareng paket ini</h2>
+              <p>Menu favorit yang cocok melengkapi paketmu.</p>
             </div>
             <Link href="/menu?kategori=best-seller" className="link">
-              {en ? "See all favorites" : "Lihat semua favorit"}
+              Lihat semua favorit
             </Link>
           </div>
           <LoadOrderProvider>
@@ -347,7 +334,6 @@ export default async function Page(props: Props) {
                 <CourseCard
                   key={course.id}
                   course={course}
-                  en={en}
                   order={index}
                   listId="product_bundle_suggestions"
                   listName="Bundle Suggestions"

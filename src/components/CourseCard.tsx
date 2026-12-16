@@ -3,9 +3,9 @@ import type { Course, CourseTag } from "@/types";
 import CatalogAddButton from "./CatalogAddButton";
 import { OrderedImage } from "./LoadOrder";
 import TrackedCourseLink from "./TrackedCourseLink";
-import { formatPrice } from "@/lib/catalog";
+import { categoryLabel, formatPrice } from "@/lib/catalog";
 
-function StatusBanner({ badge, en }: { badge: string; en: boolean }) {
+function StatusBanner({ badge }: { badge: string }) {
   const key = badge.trim().toLowerCase();
   if (key === "best seller") {
     return <span className="menu-ribbon menu-ribbon-best">Best Seller</span>;
@@ -14,7 +14,7 @@ function StatusBanner({ badge, en }: { badge: string; en: boolean }) {
   if (key === "new" || isNewFlavor) {
     return (
       <span className="menu-ribbon menu-ribbon-new">
-        {isNewFlavor ? (en ? "New flavor" : "Varian baru") : "New"}
+        {isNewFlavor ? "New Varian" : "New"}
       </span>
     );
   }
@@ -28,7 +28,13 @@ function ChristmasStamp() {
       role="img"
       aria-label="Christmas Special"
     >
-      <svg viewBox="0 0 88 88" width="70" height="70" fill="none" aria-hidden="true">
+      <svg
+        viewBox="0 0 88 88"
+        width="70"
+        height="70"
+        fill="none"
+        aria-hidden="true"
+      >
         <circle
           cx="44"
           cy="44"
@@ -140,34 +146,44 @@ function buildScallopPath(
 
 const SEAL_PATH = buildScallopPath(44, 44, 28, 43, 39.2);
 
-function tagBadgeLines(key: CourseTag["key"], en: boolean): [string, string?] {
+function tagBadgeLines(key: CourseTag["key"]): [string, string?] {
   switch (key) {
     case "gf-option":
-      return en ? ["GLUTEN FREE", "OPTIONS"] : ["OPSI BEBAS", "GLUTEN"];
+      return ["OPSI BEBAS", "GLUTEN"];
     case "gluten-free":
-      return en ? ["GLUTEN", "FREE"] : ["BEBAS", "GLUTEN"];
+      return ["BEBAS", "GLUTEN"];
     case "no-mixer":
-      return en ? ["NO MIXER", "NEEDED"] : ["TANPA", "MIKSER"];
+      return ["TANPA", "MIKSER"];
     case "vegan":
       return ["VEGAN"];
     case "vegan-option":
-      return en ? ["VEGAN", "OPTION"] : ["OPSI", "VEGAN"];
+      return ["OPSI", "VEGAN"];
     case "eggless":
-      return en ? ["EGGLESS"] : ["TANPA", "TELUR"];
+      return ["TANPA", "TELUR"];
     case "beginner":
-      return en ? ["BEGINNER", "FRIENDLY"] : ["COCOK", "PEMULA"];
+      return ["COCOK", "PEMULA"];
   }
 }
 
-function TagSeal({ tag, en }: { tag: CourseTag; en: boolean }) {
-  const [line1, line2] = tagBadgeLines(tag.key, en);
+function TagSeal({ tag }: { tag: CourseTag }) {
+  const [line1, line2] = tagBadgeLines(tag.key);
   const sealColor = "#110d0b";
   const creamColor = "#fff9ee";
 
   if (tag.key === "beginner") {
     return (
-      <div className="card-stamp card-tag-seal" role="img" aria-label={tag.label}>
-        <svg viewBox="0 0 88 88" width="68" height="68" fill="none" aria-hidden="true">
+      <div
+        className="card-stamp card-tag-seal"
+        role="img"
+        aria-label={tag.label}
+      >
+        <svg
+          viewBox="0 0 88 88"
+          width="68"
+          height="68"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d={SEAL_PATH}
             fill={sealColor}
@@ -175,8 +191,20 @@ function TagSeal({ tag, en }: { tag: CourseTag; en: boolean }) {
             strokeWidth="1.2"
             strokeLinejoin="round"
           />
-          <circle cx="44" cy="44" r="35.5" stroke={creamColor} strokeWidth="1.2" />
-          <circle cx="44" cy="44" r="32" stroke={creamColor} strokeWidth="1.1" />
+          <circle
+            cx="44"
+            cy="44"
+            r="35.5"
+            stroke={creamColor}
+            strokeWidth="1.2"
+          />
+          <circle
+            cx="44"
+            cy="44"
+            r="32"
+            stroke={creamColor}
+            strokeWidth="1.1"
+          />
           <text
             x="44"
             y="41.5"
@@ -210,7 +238,13 @@ function TagSeal({ tag, en }: { tag: CourseTag; en: boolean }) {
 
   return (
     <div className="card-stamp card-tag-seal" role="img" aria-label={tag.label}>
-      <svg viewBox="0 0 88 88" width="68" height="68" fill="none" aria-hidden="true">
+      <svg
+        viewBox="0 0 88 88"
+        width="68"
+        height="68"
+        fill="none"
+        aria-hidden="true"
+      >
         <path
           d={SEAL_PATH}
           fill={sealColor}
@@ -218,7 +252,13 @@ function TagSeal({ tag, en }: { tag: CourseTag; en: boolean }) {
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        <circle cx="44" cy="44" r="35.5" stroke={creamColor} strokeWidth="1.2" />
+        <circle
+          cx="44"
+          cy="44"
+          r="35.5"
+          stroke={creamColor}
+          strokeWidth="1.2"
+        />
         <path d="M8.5 44A35.5 35.5 0 0 1 79.5 44Z" fill={creamColor} />
         <TagSealIcon tagKey={tag.key} color={sealColor} />
         {line2 ? (
@@ -269,7 +309,7 @@ function TagSeal({ tag, en }: { tag: CourseTag; en: boolean }) {
 
 export default function CourseCard({
   course,
-  en,
+
   order = 0,
   eager = false,
   listId,
@@ -277,7 +317,6 @@ export default function CourseCard({
   index,
 }: {
   course: Course;
-  en: boolean;
   order?: number;
   eager?: boolean;
   listId?: string;
@@ -289,7 +328,7 @@ export default function CourseCard({
   const isBundle = badge === "bundle";
   const newFlavor =
     isNewFlavor &&
-    course.components?.match(/\[NEW\]\s*([^,.;]+)/i)?.[1];
+    course.components?.match(/\[(?:NEW|BARU)\]\s*([^,.;]+)/i)?.[1];
   const tags = course.tags ?? [];
   const isChristmas = badge?.includes("christmas") ?? false;
 
@@ -310,22 +349,18 @@ export default function CourseCard({
           />
           {isChristmas && <ChristmasStamp />}
           {!isChristmas && !isBundle && course.badge && (
-            <StatusBanner badge={course.badge} en={en} />
+            <StatusBanner badge={course.badge} />
           )}
           {tags.length > 0 && (
             <div className="card-stamps">
               {tags.map((tag) => (
-                <TagSeal key={tag.key} tag={tag} en={en} />
+                <TagSeal key={tag.key} tag={tag} />
               ))}
             </div>
           )}
         </div>
         <small>
-          {course.kind === "recipe"
-            ? en
-              ? "Recipe"
-              : "Resep"
-            : course.category}
+          {course.kind === "recipe" ? "Resep" : categoryLabel(course.category)}
         </small>
         <h3>
           <TrackedCourseLink
@@ -345,9 +380,7 @@ export default function CourseCard({
           <strong>{formatPrice(course.price)}</strong>
           {course.bundleWith && (
             <span className="card-bundle-note">
-              {en
-                ? `Bundle ${formatPrice(course.bundleWith.bundlePrice)}`
-                : `Paket ${formatPrice(course.bundleWith.bundlePrice)}`}
+              {`Paket ${formatPrice(course.bundleWith.bundlePrice)}`}
             </span>
           )}
         </div>

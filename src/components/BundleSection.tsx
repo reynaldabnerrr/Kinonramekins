@@ -10,13 +10,12 @@ export default function BundleSection({
   bundles,
   menuBundles,
   courses = [],
-  en,
+
   title,
 }: {
   bundles: BundleDeal[];
   menuBundles: Course[];
   courses?: Course[];
-  en: boolean;
   title: string;
 }) {
   if (!bundles.length && !menuBundles.length) return null;
@@ -64,15 +63,11 @@ export default function BundleSection({
               <div className="bundle-summary">
                 <div className="bundle-meta">
                   <span className="bundle-pill">
-                    {en
-                      ? `Save ${formatPrice(bundle.saving)}`
-                      : `Hemat ${formatPrice(bundle.saving)}`}
+                    {`Hemat ${formatPrice(bundle.saving)}`}
                   </span>
                   <h3>{bundle.label}</h3>
                   <p className="bundle-desc">
-                    {en
-                      ? "2 classes · discount applies in cart"
-                      : "2 kelas · potongan otomatis di keranjang"}
+                    2 kelas · potongan otomatis di keranjang
                   </p>
                 </div>
                 <div className="bundle-footer">
@@ -84,7 +79,6 @@ export default function BundleSection({
                     first={bundle.first}
                     second={bundle.second}
                     bundlePrice={bundle.bundlePrice}
-                    en={en}
                     compact
                     placement="home_bundle_section"
                   />
@@ -109,9 +103,7 @@ export default function BundleSection({
                     const cardTitle = isCookieCakeBundle
                       ? index === 0
                         ? "Brown Butter Cookie Birthday Cake"
-                        : en
-                          ? "Cookie Bars only"
-                          : "Cookie Bars saja"
+                        : "Cookie Bars saja"
                       : course.name;
                     return (
                       <TrackedCourseLink
@@ -144,9 +136,7 @@ export default function BundleSection({
               </div>
               <div className="bundle-summary">
                 <div className="bundle-meta">
-                  <span className="bundle-pill">
-                    {en ? "2-in-1 bundle" : "Paket 2 menu"}
-                  </span>
+                  <span className="bundle-pill">Paket 2 menu</span>
                   <h3>
                     <TrackedCourseLink
                       course={course}
@@ -159,9 +149,7 @@ export default function BundleSection({
                   </h3>
                   <p className="bundle-desc">
                     {isCookieCakeBundle && cookieBarsOnly
-                      ? en
-                        ? `Or get Cookie Bars only for ${formatPrice(cookieBarsOnly.price)}`
-                        : `Atau Cookie Bars saja ${formatPrice(cookieBarsOnly.price)}`
+                      ? `Atau Cookie Bars saja ${formatPrice(cookieBarsOnly.price)}`
                       : course.description}
                   </p>
                 </div>

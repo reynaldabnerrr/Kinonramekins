@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Site } from "@/lib/site";
 
-export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
+export default function Spotlight({ heroes }: Pick<Site, "heroes">) {
   const hero = heroes[0];
   if (!hero) return null;
   const { title, text, item, photo, style } = hero;
@@ -15,10 +15,7 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
       ? "/images/hero-cookie.webp"
       : photo;
   return (
-    <section
-      className={"feature " + style}
-      aria-label={en ? "Featured classes" : "Kelas unggulan"}
-    >
+    <section className={"feature " + style} aria-label="Kelas unggulan">
       {dark && (
         <Image
           src={photo}
@@ -39,11 +36,11 @@ export default function Spotlight({ heroes, en }: Pick<Site, "heroes" | "en">) {
             <p>{text}</p>
             <div className="actions">
               <Link className="button" href="/menu">
-                {en ? "Explore the menu" : "Lihat Pilihan Menu"}
+                Lihat Pilihan Menu
                 <ArrowUpRight size={19} />
               </Link>
               <Link className="link" href="/cara-pendaftaran">
-                {en ? "How to enroll" : "Cara Pendaftaran"}
+                Cara Pendaftaran
               </Link>
             </div>
           </div>

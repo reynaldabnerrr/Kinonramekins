@@ -60,17 +60,13 @@ function toTrackable(course: {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { en, homeSeo } = await getSite();
+  const { homeSeo } = await getSite();
   const title =
     homeSeo?.title?.trim() ||
-    (en
-      ? "Kinonramekins — Online Baking Classes & Written Recipes"
-      : "Kinonramekins — Kelas Baking Online & Resep Kue");
+    "Kinonramekins — Kelas Membuat Kue Daring & Resep Kue";
   const description =
     homeSeo?.description?.trim() ||
-    (en
-      ? "Bake cookies, cakes, breads, and pastries from home at your own pace—complete with step-by-step videos, written recipes, and WhatsApp support."
-      : "Belajar membuat cookies, cake, roti, dan pastry dari rumah sesuai waktumu—lengkap dengan video panduan, resep tertulis, dan konsultasi via WhatsApp.");
+    "Belajar membuat kue kering, bolu, roti, dan pastri dari rumah sesuai waktumu—lengkap dengan video panduan, resep tertulis, dan konsultasi via WhatsApp.";
   const image = homeSeo?.image || "/images/og-thumbnail.jpg";
   const canonical = absoluteUrl("/");
   const noIndex = !isIndexingEnabled() || Boolean(homeSeo?.noIndex);
@@ -84,7 +80,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      locale: en ? "en_US" : "id_ID",
+      locale: "id_ID",
       images: [{ url: image, alt: title }],
     },
     twitter: {
@@ -97,7 +93,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { en, heroes, picks, courses, bundles, home, instagram, whatsapp } =
+  const { heroes, picks, courses, bundles, home, instagram, whatsapp } =
     await getSite(true);
   const automatic = defaultHomeMenus(
     courses,
@@ -114,23 +110,24 @@ export default async function Home() {
       : fallback;
   }
   function sectionTitle(
-    section:
-      { title?: string | null; titleEn?: string | null } | null | undefined,
-    defaults: { title: string; titleEn: string },
+    section: { title?: string | null } | null | undefined,
+    defaults: { title: string },
   ) {
-    return (
-      (en && section?.titleEn?.trim()) ||
-      section?.title?.trim() ||
-      (en ? defaults.titleEn : defaults.title)
-    );
+    return section?.title?.trim() || defaults.title;
   }
-  const videoCourses = selectMenus(home?.videos?.courses, automatic.videos)
-    .slice(0, homeLimits.videos);
+  const videoCourses = selectMenus(
+    home?.videos?.courses,
+    automatic.videos,
+  ).slice(0, homeLimits.videos);
   const newCourses = selectMenus(home?.latest?.courses, automatic.latest).slice(
     0,
     homeLimits.menus,
   );
-  const newTitle = sectionTitle(home?.latest, homeDefaults.latest);
+  const latestTitle = home?.latest?.title?.trim();
+  const newTitle =
+    latestTitle && latestTitle !== "Baru Rilis"
+      ? latestTitle
+      : homeDefaults.latest.title;
   const christmasCourses = selectMenus(
     home?.christmas?.courses,
     automatic.christmas,
@@ -161,11 +158,10 @@ export default async function Home() {
   return (
     <main id="konten">
       <JsonLd data={buildOrganizationJsonLd({ instagram, whatsapp })} />
-      <JsonLd data={buildWebsiteJsonLd(en)} />
-      <Spotlight heroes={heroes} en={en} />
+      <JsonLd data={buildWebsiteJsonLd()} />
+      <Spotlight heroes={heroes} />
       {!home?.videos?.hidden && (
         <VideoSection
-          en={en}
           courses={videoCourses}
           title={sectionTitle(home?.videos, homeDefaults.videos)}
         />
@@ -187,7 +183,7 @@ export default async function Home() {
               <h2 id="christmas-title">{christmasTitle}</h2>
               <ChristmasScene />
               <Link className="link" href="/menu?kategori=christmas">
-                {en ? "See holiday cookies" : "Lihat menu Natal"}
+                Lihat menu Natal
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
@@ -196,7 +192,6 @@ export default async function Home() {
                 {christmasCourses.map((course, index) => (
                   <CourseCard
                     course={course}
-                    en={en}
                     key={course.id}
                     order={index}
                     eager
@@ -215,7 +210,6 @@ export default async function Home() {
           bundles={bundleOffer ? [bundleOffer] : []}
           menuBundles={bundledMenu ? [bundledMenu] : []}
           courses={courses}
-          en={en}
           title={sectionTitle(home?.bundles, homeDefaults.bundles)}
         />
       )}
@@ -229,7 +223,7 @@ export default async function Home() {
           <div className="section-heading">
             <h2>{newTitle}</h2>
             <Link className="link" href="/menu?kategori=new">
-              {en ? "See all menus" : "Lihat semua menu"}
+              Lihat semua menu
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
@@ -243,7 +237,6 @@ export default async function Home() {
               {newCourses.map((course, index) => (
                 <CourseCard
                   course={course}
-                  en={en}
                   key={course.id}
                   order={index}
                   listId="home_new"
@@ -257,10 +250,8 @@ export default async function Home() {
       )}
       {!home?.reviews?.hidden && (
         <ReviewsSection
-          en={en}
           title={sectionTitle(home?.reviews, {
             title: "Kata mereka",
-            titleEn: "What people said",
           })}
           entries={reviewColumns.length ? reviewItems : undefined}
           columns={

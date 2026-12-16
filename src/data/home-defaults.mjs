@@ -5,7 +5,7 @@ export const homeDefaults = {
     title: "Edisi Spesial Natal",
     titleEn: "Baked for Christmas",
   },
-  latest: { hidden: false, title: "Baru Rilis", titleEn: "Just added" },
+  latest: { hidden: false, title: "Menu Terbaru", titleEn: "Just added" },
   bundles: {
     hidden: false,
     title: "Paket Bundling",

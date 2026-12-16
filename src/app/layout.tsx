@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import { Instagram } from "lucide-react";
 import "@fontsource-variable/quicksand";
 import "./globals.css";
 import { CartProvider } from "@/components/CartContext";
 import CatalogHeader from "@/components/CatalogHeader";
-import LanguagePrompt from "@/components/LanguagePrompt";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import FirstPartyPageTracker from "@/components/FirstPartyPageTracker";
 import MetaPixel from "@/components/MetaPixel";
@@ -21,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const indexable = isIndexingEnabled();
   const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
   const description =
-    "Belajar membuat cookies, cake, roti, dan pastry dari rumah dengan video panduan, resep tertulis, dan konsultasi WhatsApp.";
+    "Belajar membuat kue kering, bolu, roti, dan pastri dari rumah dengan video panduan, resep tertulis, dan konsultasi WhatsApp.";
   return {
     metadataBase,
     title: {
@@ -50,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/images/og-thumbnail.jpg",
           width: 1200,
           height: 630,
-          alt: "Kinonramekins — Kelas Baking Online & Resep Kue",
+          alt: "Kinonramekins — Kelas Membuat Kue Daring & Resep Kue",
         },
       ],
     },
@@ -67,7 +65,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { en, courses, instagram, whatsapp } = await getSite();
+  const { courses, instagram, whatsapp } = await getSite();
   const cartCourses: CartCourse[] = courses.map((c) => ({
     id: c.id,
     name: c.name,
@@ -78,14 +76,13 @@ export default async function RootLayout({
     badge: c.badge,
     bundleWith: c.bundleWith,
   }));
-  const needsLanguage = !(await cookies()).has("language-chosen");
   const instagramHandle = instagram.trim().replace(/^@/, "");
   const instagramHref = /^https?:\/\//i.test(instagramHandle)
     ? instagramHandle
     : `https://www.instagram.com/${instagramHandle}`;
   const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
   return (
-    <html lang={en ? "en" : "id"}>
+    <html lang="id">
       <head>
         <link
           rel="preconnect"
@@ -109,12 +106,11 @@ export default async function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <LanguagePrompt required={needsLanguage} />
         <a href="#konten" className="skip">
-          {en ? "Skip to content" : "Lewati ke konten"}
+          Lewati ke konten
         </a>
-        <CartProvider courses={cartCourses} en={en} whatsapp={whatsapp}>
-          <CatalogHeader en={en} />
+        <CartProvider courses={cartCourses} whatsapp={whatsapp}>
+          <CatalogHeader />
           {children}
         </CartProvider>
         <footer className="shell">
@@ -144,7 +140,7 @@ export default async function RootLayout({
             </svg>
             {whatsapp}
           </WhatsAppLink>
-          <p>© 2026 Kinonramekins. All rights reserved.</p>
+          <p>© 2026 Kinonramekins. Hak cipta dilindungi.</p>
         </footer>
         <Suspense fallback={null}>
           <MetaPixel />

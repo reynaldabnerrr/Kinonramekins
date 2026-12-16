@@ -2,22 +2,20 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Globe, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import CartDrawer from "./CartDrawer";
-import Select from "./Select";
-import { chooseLanguage } from "@/lib/language";
 
-export default function CatalogHeader({ en }: { en: boolean }) {
+export default function CatalogHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const links = [
-    ["/", en ? "Home" : "Beranda"],
+    ["/", "Beranda"],
     ["/menu", "Menu"],
-    ["/cara-pendaftaran", "FAQ"],
+    ["/cara-pendaftaran", "Cara daftar"],
   ];
   useEffect(() => {
     if (!open) return;
@@ -68,15 +66,7 @@ export default function CatalogHeader({ en }: { en: boolean }) {
           ref={toggle}
           className="mobile-toggle"
           aria-controls="navigation"
-          aria-label={
-            open
-              ? en
-                ? "Close navigation"
-                : "Tutup navigasi"
-              : en
-                ? "Open navigation"
-                : "Buka navigasi"
-          }
+          aria-label={open ? "Tutup navigasi" : "Buka navigasi"}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
@@ -85,7 +75,7 @@ export default function CatalogHeader({ en }: { en: boolean }) {
         <nav
           id="navigation"
           className={open ? "visible" : ""}
-          aria-label={en ? "Main navigation" : "Navigasi utama"}
+          aria-label="Navigasi utama"
         >
           {links.map(([url, label]) => (
             <Link
@@ -102,23 +92,6 @@ export default function CatalogHeader({ en }: { en: boolean }) {
               {label}
             </Link>
           ))}
-          <div className="nav-language">
-            <span>{en ? "Language" : "Bahasa"}</span>
-            <Select
-              label={en ? "Language" : "Bahasa"}
-              value={en ? "en" : "id"}
-              compact
-              icon={<Globe size={16} aria-hidden="true" />}
-              options={[
-                { value: "id", label: "Bahasa Indonesia", shortLabel: "ID" },
-                { value: "en", label: "English", shortLabel: "EN" },
-              ]}
-              onChange={(value) => {
-                setOpen(false);
-                chooseLanguage(value, "header_selector");
-              }}
-            />
-          </div>
         </nav>
         <div className="nav-cart" onFocus={() => setOpen(false)}>
           <CartDrawer />

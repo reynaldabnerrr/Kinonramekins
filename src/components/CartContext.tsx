@@ -45,7 +45,43 @@ function read(data: string): string[] {
     return [];
   }
 }
-function useCartState(courses: CartCourse[], en: boolean, whatsapp: string) {
+function animateToCart(source?: HTMLButtonElement) {
+  const target = document.getElementById("cart-toggle");
+  if (
+    !source ||
+    !target ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+
+  const start = source.getBoundingClientRect();
+  const end = target.getBoundingClientRect();
+  const x = start.left + start.width / 2;
+  const y = start.top + start.height / 2;
+  const dx = end.left + end.width / 2 - x;
+  // When the header is above the viewport, fly just past its top edge.
+  const dy = Math.max(-16, end.top + end.height / 2) - y;
+  const marker = document.createElement("span");
+  marker.className = "cart-flight";
+  marker.textContent = "✓";
+  marker.setAttribute("aria-hidden", "true");
+  marker.style.left = x + "px";
+  marker.style.top = y + "px";
+  document.body.append(marker);
+  const flight = marker.animate(
+    [
+      { transform: "translate(0, 0) scale(.8)" },
+      {
+        transform: `translate(${dx * 0.45}px, ${dy * 0.55 - 20}px) scale(1)`,
+        offset: 0.45,
+      },
+      { transform: `translate(${dx}px, ${dy}px) scale(.45)`, opacity: 0 },
+    ],
+    { duration: 540, easing: "ease-in-out" },
+  );
+  flight.onfinish = flight.oncancel = () => marker.remove();
+}
+function useCartState(courses: CartCourse[], whatsapp: string) {
   const saved = useSyncExternalStore(subscribe, snapshot, () => "[]");
   const items = read(saved).flatMap(
     (id) => courses.find((c) => c.id === id) ?? [],
@@ -54,9 +90,10 @@ function useCartState(courses: CartCourse[], en: boolean, whatsapp: string) {
   const bundles = getAppliedBundles(items as Course[]);
   const discount = bundles.reduce((a, b) => a + b.saving, 0);
   const [open, setOpen] = useState(false);
-  function add(course: CartCourse) {
+  function add(course: CartCourse, source?: HTMLButtonElement) {
     if (!items.some((i) => i.id === course.id)) {
       save([...items, course]);
+      animateToCart(source);
       trackAddToCart([course], course.price);
       void import("@/lib/fpixel").then((p) =>
         p.track("AddToCart", {
@@ -66,14 +103,18 @@ function useCartState(courses: CartCourse[], en: boolean, whatsapp: string) {
         }),
       );
     }
-    setOpen(true);
   }
-  function addBundle(first: CartCourse, second: CartCourse) {
+  function addBundle(
+    first: CartCourse,
+    second: CartCourse,
+    source: HTMLButtonElement,
+  ) {
     const missing = [first, second].filter(
       (course) => !items.some((i) => i.id === course.id),
     );
     if (missing.length) {
       save([...items, ...missing]);
+      animateToCart(source);
       const addedValue = missing.reduce((sum, c) => sum + c.price, 0);
       trackAddToCart(missing, addedValue);
       void import("@/lib/fpixel").then((p) =>
@@ -84,20 +125,24 @@ function useCartState(courses: CartCourse[], en: boolean, whatsapp: string) {
         }),
       );
     }
-    setOpen(true);
   }
   function remove(id: string) {
     const removed = items.find((c) => c.id === id);
     save(items.filter((c) => c.id !== id));
     if (removed) trackRemoveFromCart(removed);
   }
-  function upgradeBundle(fromId: string, bundleCourse: CartCourse) {
+  function upgradeBundle(
+    fromId: string,
+    bundleCourse: CartCourse,
+    source?: HTMLButtonElement,
+  ) {
     const withoutSingle = items.filter((c) => c.id !== fromId);
     const alreadyInCart = withoutSingle.some((c) => c.id === bundleCourse.id);
     if (!alreadyInCart || withoutSingle.length !== items.length) {
       save(alreadyInCart ? withoutSingle : [...withoutSingle, bundleCourse]);
     }
     if (!alreadyInCart) {
+      animateToCart(source);
       trackAddToCart([bundleCourse], bundleCourse.price);
       void import("@/lib/fpixel").then((p) =>
         p.track("AddToCart", {
@@ -107,10 +152,8 @@ function useCartState(courses: CartCourse[], en: boolean, whatsapp: string) {
         }),
       );
     }
-    setOpen(true);
   }
   return {
-    en,
     whatsapp,
     courses,
     items,
@@ -130,15 +173,13 @@ const Cart = createContext<ReturnType<typeof useCartState> | null>(null);
 export function CartProvider({
   children,
   courses,
-  en,
   whatsapp,
 }: {
   children: ReactNode;
   courses: CartCourse[];
-  en: boolean;
   whatsapp: string;
 }) {
-  const state = useCartState(courses, en, whatsapp);
+  const state = useCartState(courses, whatsapp);
   return <Cart.Provider value={state}>{children}</Cart.Provider>;
 }
 export function useCart() {
