@@ -273,10 +273,11 @@ summary {
   margin-top: clamp(30px, 3vw, 48px);
 }
 .cookie {
-  grid-area: 1/2;
+  grid-area: 1/2/3/3;
+  align-self: center;
   display: grid;
   place-items: center;
-  margin: -3% -7% 0 -4%;
+  margin: 0 -6% 0 -2%;
 }
 .cookie img {
   width: 100%;
