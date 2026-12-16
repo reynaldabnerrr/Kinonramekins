@@ -49,7 +49,9 @@ export default function ReviewsSection({
     const track = trackRef.current;
     if (!track) return;
     const sway = swayRef.current;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animateSway = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
     sway.lastLeft = track.scrollLeft;
     sway.lastInputTime = performance.now();
 
@@ -88,20 +90,21 @@ export default function ReviewsSection({
 
     function onScroll() {
       if (!track) return;
+      syncControls();
+      if (!animateSway.matches) return;
       const now = performance.now();
       const dt = Math.max(8, now - sway.lastInputTime);
       const dx = track.scrollLeft - sway.lastLeft;
       sway.lastLeft = track.scrollLeft;
       sway.lastInputTime = now;
 
-      if (!reducedMotion.matches && Math.abs(dx) > 0.2) {
+      if (Math.abs(dx) > 0.2) {
         const speed = dx / dt;
         sway.target = Math.max(-3.2, Math.min(3.2, speed * 2.4));
         if (sway.rafId === null) {
           sway.rafId = requestAnimationFrame(stepSway);
         }
       }
-      syncControls();
     }
 
     function syncControls() {
@@ -166,11 +169,11 @@ export default function ReviewsSection({
   }
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    stopMotion();
     if (event.pointerType !== "mouse" || event.button !== 0) return;
     const track = trackRef.current;
     if (!track) return;
 
-    stopMotion();
     dragMovedRef.current = false;
     const startX = event.clientX;
     const startScrollLeft = track.scrollLeft;

@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
+const indexableFlag = (
+  process.env.SITE_INDEXABLE ??
+  process.env.NEXT_PUBLIC_SITE_INDEXABLE ??
+  ""
+)
+  .trim()
+  .toLowerCase();
 const isIndexable =
-  (process.env.SITE_INDEXABLE ?? process.env.NEXT_PUBLIC_SITE_INDEXABLE ?? "")
-    .trim()
-    .toLowerCase() === "true";
+  indexableFlag === "true" ||
+  (indexableFlag !== "false" && process.env.NODE_ENV === "production");
 
 const studioOrigin = (() => {
   const raw = process.env.NEXT_PUBLIC_SANITY_STUDIO_URL?.trim();
@@ -55,6 +61,16 @@ const nextConfig: NextConfig = {
             ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
             : []),
         ],
+      },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: ".*\\.workers\\.dev",
+          },
+        ],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
         source: "/studio",

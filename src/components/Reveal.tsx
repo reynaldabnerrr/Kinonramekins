@@ -20,7 +20,9 @@ export default function Reveal({
     const el = ref.current;
     if (
       !el ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia(
+        "(max-width: 720px), (pointer: coarse), (prefers-reduced-motion: reduce)",
+      ).matches ||
       !("IntersectionObserver" in window)
     ) {
       return;

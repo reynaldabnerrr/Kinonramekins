@@ -1,6 +1,13 @@
 export const PRODUCTION_SITE_URL = "https://kinonramekins.com";
-const DEFAULT_PREVIEW_URL = "https://kinonramekins.reynaldabnertananda.workers.dev";
 const DEFAULT_STUDIO_URL = "https://kinonramekins.sanity.studio";
+
+function isWorkersDevOrigin(origin: string): boolean {
+  try {
+    return new URL(origin).hostname.toLowerCase().endsWith(".workers.dev");
+  } catch {
+    return false;
+  }
+}
 
 function normalizeOrigin(raw: string | undefined): string | null {
   const trimmed = raw?.trim();
@@ -17,18 +24,19 @@ function normalizeOrigin(raw: string | undefined): string | null {
 
 /**
  * Returns the canonical public website origin from environment configuration,
- * falling back to the preview Workers URL or localhost in development.
+ * defaulting to the production domain outside development and ignoring any
+ * workers.dev preview hostname so production SEO URLs stay canonical.
  */
 export function getSiteUrl(): string {
   const configured =
     normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL) ??
     normalizeOrigin(process.env.SITE_URL);
-  if (configured) return configured;
+  if (configured && !isWorkersDevOrigin(configured)) return configured;
 
   if (process.env.NODE_ENV === "development") {
     return "http://localhost:3000";
   }
-  return DEFAULT_PREVIEW_URL;
+  return PRODUCTION_SITE_URL;
 }
 
 export function getStudioUrl(): string {
@@ -39,13 +47,20 @@ export function getStudioUrl(): string {
 }
 
 /**
- * Public search engine indexing is disabled by default so preview deployments
- * are never indexed until explicitly enabled at launch via SITE_INDEXABLE=true.
+ * Search indexing is enabled in production builds unless explicitly disabled
+ * via SITE_INDEXABLE=false, while local development remains noindex by default.
  */
 export function isIndexingEnabled(): boolean {
-  const flag =
-    process.env.SITE_INDEXABLE ?? process.env.NEXT_PUBLIC_SITE_INDEXABLE ?? "";
-  return flag.trim().toLowerCase() === "true";
+  const flag = (
+    process.env.SITE_INDEXABLE ??
+    process.env.NEXT_PUBLIC_SITE_INDEXABLE ??
+    ""
+  )
+    .trim()
+    .toLowerCase();
+  if (flag === "false") return false;
+  if (flag === "true") return true;
+  return process.env.NODE_ENV === "production";
 }
 
 export function absoluteUrl(pathname = "/"): string {

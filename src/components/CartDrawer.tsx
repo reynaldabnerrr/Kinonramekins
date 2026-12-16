@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowUpRight,
+  Check,
   ChevronDown,
   Plus,
   ShoppingBag,
@@ -18,6 +19,7 @@ import {
 } from "@/lib/gtag";
 import { useCart } from "./CartContext";
 import TrackedCourseLink from "./TrackedCourseLink";
+import type { CartCourse } from "@/types";
 
 export default function CartDrawer() {
   const {
@@ -59,12 +61,14 @@ export default function CartDrawer() {
     items.some(
       (item) => item.id === "26" || /^bundle/i.test(item.badge?.trim() ?? ""),
     );
+  const [recentUpsellIds, setRecentUpsellIds] = useState<string[]>([]);
   const bundleSuggestions =
     hasBundleSelected && uniqueUpsells.length === 0
       ? courses
           .filter(
             (candidate) =>
-              !items.some((inCart) => inCart.id === candidate.id) &&
+              (!items.some((inCart) => inCart.id === candidate.id) ||
+                recentUpsellIds.includes(candidate.id)) &&
               !(
                 items.some((inCart) => inCart.id === "26") &&
                 candidate.id === "34"
@@ -83,6 +87,20 @@ export default function CartDrawer() {
   const cartBody = useRef<HTMLDivElement>(null);
   const wasOpenRef = useRef(false);
   const checkingOutRef = useRef(false);
+
+  function handleSuggestionAdd(
+    course: CartCourse,
+    button: HTMLButtonElement,
+  ) {
+    if (items.some((item) => item.id === course.id)) return;
+    setRecentUpsellIds((prev) =>
+      prev.includes(course.id) ? prev : [...prev, course.id],
+    );
+    add(course, button);
+    window.setTimeout(() => {
+      setRecentUpsellIds((prev) => prev.filter((id) => id !== course.id));
+    }, 1200);
+  }
 
   useEffect(() => {
     if (open) {
@@ -290,7 +308,9 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             className="cart-upsell-add"
-                            onClick={() => add(partner)}
+                            onClick={(event) =>
+                              add(partner, event.currentTarget)
+                            }
                           >
                             <Plus size={15} aria-hidden="true" />
                             <span>Tambah</span>
@@ -314,8 +334,12 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             className="cart-upsell-add"
-                            onClick={() =>
-                              upgradeBundle("34", cookieBundleUpgrade)
+                            onClick={(event) =>
+                              upgradeBundle(
+                                "34",
+                                cookieBundleUpgrade,
+                                event.currentTarget,
+                              )
                             }
                           >
                             <Plus size={15} aria-hidden="true" />
@@ -328,40 +352,60 @@ export default function CartDrawer() {
                           <span className="cart-upsell-label">
                             Saran pelengkap paketmu
                           </span>
-                          {bundleSuggestions.map((suggested) => (
-                            <div key={suggested.id} className="cart-upsell">
-                              <Image
-                                className="cart-upsell-photo"
-                                src={suggested.gallery[0]}
-                                alt=""
-                                width={48}
-                                height={54}
-                              />
-                              <div className="cart-upsell-copy">
-                                <p>
-                                  <TrackedCourseLink
-                                    course={suggested}
-                                    listId="cart_bundle_suggestions"
-                                    listName="Cart Bundle Suggestions"
-                                    className="cart-upsell-link"
-                                    onClick={() => setOpen(false)}
-                                  >
-                                    {suggested.name}
-                                  </TrackedCourseLink>
-                                  {" · "}
-                                  <span>{price(suggested.price)}</span>
-                                </p>
+                          {bundleSuggestions.map((suggested) => {
+                            const isAdded = items.some(
+                              (inCart) => inCart.id === suggested.id,
+                            );
+                            return (
+                              <div key={suggested.id} className="cart-upsell">
+                                <Image
+                                  className="cart-upsell-photo"
+                                  src={suggested.gallery[0]}
+                                  alt=""
+                                  width={48}
+                                  height={54}
+                                />
+                                <div className="cart-upsell-copy">
+                                  <p>
+                                    <TrackedCourseLink
+                                      course={suggested}
+                                      listId="cart_bundle_suggestions"
+                                      listName="Cart Bundle Suggestions"
+                                      className="cart-upsell-link"
+                                      onClick={() => setOpen(false)}
+                                    >
+                                      {suggested.name}
+                                    </TrackedCourseLink>
+                                    {" · "}
+                                    <span>{price(suggested.price)}</span>
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="cart-upsell-add"
+                                  disabled={isAdded}
+                                  onClick={(event) =>
+                                    handleSuggestionAdd(
+                                      suggested,
+                                      event.currentTarget,
+                                    )
+                                  }
+                                >
+                                  {isAdded ? (
+                                    <>
+                                      <Check size={15} aria-hidden="true" />
+                                      <span>Ditambahkan</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Plus size={15} aria-hidden="true" />
+                                      <span>Tambah</span>
+                                    </>
+                                  )}
+                                </button>
                               </div>
-                              <button
-                                type="button"
-                                className="cart-upsell-add"
-                                onClick={() => add(suggested)}
-                              >
-                                <Plus size={15} aria-hidden="true" />
-                                <span>Tambah</span>
-                              </button>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </>
                       )}
                     </div>

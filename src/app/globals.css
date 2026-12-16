@@ -1042,7 +1042,7 @@ summary:hover {
 summary svg {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-details[open] svg {
+details[open] > summary svg {
   transform: rotate(45deg);
 }
 @media (max-width: 1020px) {
@@ -1574,9 +1574,15 @@ body:has(.cart-drawer[open]) {
     background 0.18s,
     color 0.18s;
 }
-.cart-upsell-add:hover {
+.cart-upsell-add:not(:disabled):hover {
   background: var(--foreground);
   color: var(--background);
+}
+.cart-upsell-add:disabled {
+  cursor: default;
+  background: var(--foreground);
+  color: var(--background);
+  opacity: 0.8;
 }
 .cart-summary {
   flex-shrink: 0;
@@ -2508,6 +2514,12 @@ body:has(.review-dialog[open]) {
   }
   .review-collage {
     grid-auto-columns: clamp(205px, 28vw, 250px);
+  }
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .favorites-grid,
+  .picks .cards.course-rail {
+    scroll-snap-type: none;
   }
 }
 @media (max-width: 720px) {
