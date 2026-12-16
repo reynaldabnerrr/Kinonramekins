@@ -16,6 +16,7 @@ export default function ProductVideoPreview({
   en: boolean;
 }) {
   const player = useRef<HTMLVideoElement>(null);
+  const previewSeekedRef = useRef(false);
   const [state, setState] = useState<"ready" | "playing" | "error">("ready");
   const title = en ? "Preview video" : "Video pratinjau";
 
@@ -27,7 +28,11 @@ export default function ProductVideoPreview({
     const video = player.current;
     if (!video) return;
     setState("playing");
-    video.src = src;
+    if (!video.getAttribute("src")) video.src = src;
+    else if (previewSeekedRef.current && video.paused) {
+      video.currentTime = 0;
+    }
+    video.muted = false;
     void video.play().catch(() => {
       // Native controls remain available if the browser requires another tap.
     });
@@ -35,16 +40,28 @@ export default function ProductVideoPreview({
   }
 
   return (
-    <div className="detail-inline-preview">
+    <div className="detail-inline-preview" data-state={state}>
       <video
         ref={player}
         className="detail-inline-video"
+        src={!poster || state === "playing" ? src : undefined}
         controls={state === "playing"}
+        muted={state !== "playing"}
         playsInline
-        preload="none"
+        preload={poster && state !== "playing" ? "none" : "auto"}
         tabIndex={state === "playing" ? 0 : -1}
         aria-label={title}
-        aria-hidden={state !== "playing"}
+        aria-hidden={state !== "playing" && Boolean(poster)}
+        onLoadedMetadata={(event) => {
+          if (state !== "ready" || poster || previewSeekedRef.current) return;
+          const video = event.currentTarget;
+          if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+          previewSeekedRef.current = true;
+          video.currentTime =
+            video.duration <= 1.2
+              ? video.duration * 0.5
+              : Math.min(Math.max(1.8, video.duration * 0.25), video.duration - 0.35);
+        }}
         onError={() => setState("error")}
       />
       {state !== "playing" && (

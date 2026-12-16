@@ -6,6 +6,27 @@ import { Play } from "lucide-react";
 import type { Course } from "@/types";
 import ProductVideoPreview from "./ProductVideoPreview";
 
+function previewTimestamp(duration: number, ratio = 0.25) {
+  if (!Number.isFinite(duration) || duration <= 0) return 0;
+  if (duration <= 1.2) return duration * 0.5;
+  return Math.min(Math.max(1.8, duration * ratio), duration - 0.35);
+}
+
+function isDarkFrame(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+) {
+  const { data } = context.getImageData(0, 0, width, height);
+  let sum = 0;
+  let count = 0;
+  for (let i = 0; i < data.length; i += 16) {
+    sum += (data[i] * 299 + data[i + 1] * 587 + data[i + 2] * 114) / 1000;
+    count++;
+  }
+  return count > 0 && sum / count < 18;
+}
+
 function useVideoFrame(src?: string) {
   const [frame, setFrame] = useState<{ src: string; image: string }>();
 
@@ -13,45 +34,66 @@ function useVideoFrame(src?: string) {
     if (!src) return;
     const video = document.createElement("video");
     video.crossOrigin = "anonymous";
-    video.preload = "metadata";
+    video.preload = "auto";
     video.muted = true;
     video.playsInline = true;
+    const ratios = [0.25, 0.45, 0.65, 0.8];
+    let attempt = 0;
+    let released = false;
 
     function release() {
-      video.removeEventListener("loadedmetadata", seek);
+      if (released) return;
+      released = true;
+      video.removeEventListener("loadedmetadata", seekNext);
       video.removeEventListener("seeked", capture);
       video.removeEventListener("error", release);
       video.removeAttribute("src");
       video.load();
     }
 
-    function seek() {
-      if (Number.isFinite(video.duration) && video.duration > 0)
-        video.currentTime = Math.min(0.6, video.duration / 3);
-      else release();
+    function seekNext() {
+      if (released) return;
+      if (
+        Number.isFinite(video.duration) &&
+        video.duration > 0 &&
+        attempt < ratios.length
+      ) {
+        video.currentTime = previewTimestamp(video.duration, ratios[attempt]);
+      } else {
+        release();
+      }
     }
 
     function capture() {
+      if (released) return;
       const { videoWidth, videoHeight } = video;
+      if (!videoWidth || !videoHeight) {
+        release();
+        return;
+      }
       const canvas = document.createElement("canvas");
       const scale = Math.min(1, 640 / Math.max(videoWidth, videoHeight));
       canvas.width = Math.max(1, Math.round(videoWidth * scale));
       canvas.height = Math.max(1, Math.round(videoHeight * scale));
       try {
-        const context = canvas.getContext("2d");
+        const context = canvas.getContext("2d", { willReadFrequently: true });
         if (context && src) {
           context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          attempt++;
+          if (isDarkFrame(context, canvas.width, canvas.height) && attempt < ratios.length) {
+            seekNext();
+            return;
+          }
           setFrame({ src, image: canvas.toDataURL("image/jpeg", 0.85) });
         }
       } catch {
-        // The play icon still identifies the video if a frame cannot be captured.
-      } finally {
-        release();
+        // Fallback <video> poster handles playback hosts without CORS.
       }
+      release();
     }
 
-    video.addEventListener("loadedmetadata", seek, { once: true });
-    video.addEventListener("seeked", capture, { once: true });
+    video.addEventListener("loadedmetadata", seekNext, { once: true });
+    video.addEventListener("seeked", capture);
     video.addEventListener("error", release, { once: true });
     video.src = src;
     return release;
@@ -163,7 +205,22 @@ export default function Gallery({
                   : (en ? "Photo " : "Foto ") + (i + 1)
               }
             >
-              {url && <Image alt="" src={url} fill sizes="76px" />}
+              {url ? (
+                <Image alt="" src={url} fill sizes="76px" />
+              ) : (
+                i === videoIndex &&
+                preview && (
+                  <video
+                    className="gallery-video-thumb"
+                    src={`${preview.src}#t=2`}
+                    preload="metadata"
+                    muted
+                    playsInline
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  />
+                )
+              )}
               {i === videoIndex && (
                 <span className="gallery-video-icon">
                   <Play size={13} fill="currentColor" aria-hidden="true" />
