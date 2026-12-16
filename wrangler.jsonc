@@ -31,11 +31,5 @@
    			"database_id": "61261690-90d6-4a99-8974-e7de9ddbfb97",
     		"migrations_dir": "migrations"
 		},
-		{
-			"binding": "kinonramekins_analytics",
-			"database_name": "kinonramekins-analytics",
-			"database_id": "61261690-90d6-4a99-8974-e7de9ddbfb97",
-			"remote": true
-		}
 	]
 }
