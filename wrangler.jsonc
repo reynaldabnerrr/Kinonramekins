@@ -1,35 +1,41 @@
 {
-    "$schema": "node_modules/wrangler/config-schema.json",
-    "main": ".open-next/worker.js",
-    "name": "kinonramekins",
-    "vars": {
-        "SANITY_STUDIO_PROJECT_ID": "2oz5bxaq",
-        "SANITY_STUDIO_DATASET": "production"
-    },
-    "compatibility_date": "2026-12-14",
-    "compatibility_flags": [
-        "nodejs_compat",
-        "global_fetch_strictly_public"
-    ],
-    "assets": {
-        "directory": ".open-next/assets",
-        "binding": "ASSETS"
-    },
-    "services": [
-        {
-            "binding": "WORKER_SELF_REFERENCE",
-            "service": "kinonramekins"
-        }
-    ],
-    "images": {
-        "binding": "IMAGES"
-    },
-    "d1_databases": [
-        {
-            "binding": "ANALYTICS_DB",
-            "database_name": "kinonramekins-analytics",
-            "database_id": "e4ec04c1-ce52-4088-84ae-b54991e87dec",
-            "migrations_dir": "migrations"
-        }
-    ]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "kinonramekins",
+	"vars": {
+		"SANITY_STUDIO_PROJECT_ID": "2oz5bxaq",
+		"SANITY_STUDIO_DATASET": "production"
+	},
+	"compatibility_date": "2026-12-14",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "kinonramekins"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"d1_databases": [
+		{
+			"binding": "ANALYTICS_DB",
+    		"database_name": "kinonramekins-analytics",
+   			"database_id": "61261690-90d6-4a99-8974-e7de9ddbfb97",
+    		"migrations_dir": "migrations"
+		},
+		{
+			"binding": "kinonramekins_analytics",
+			"database_name": "kinonramekins-analytics",
+			"database_id": "61261690-90d6-4a99-8974-e7de9ddbfb97",
+			"remote": true
+		}
+	]
 }
