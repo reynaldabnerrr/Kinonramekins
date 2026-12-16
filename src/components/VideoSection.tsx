@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { categoryLabel, formatPrice } from "@/lib/catalog";
+import { formatPrice } from "@/lib/catalog";
 import { trackSelectItem } from "@/lib/gtag";
 import type { Course } from "@/types";
 import CatalogAddButton from "./CatalogAddButton";
@@ -124,7 +124,7 @@ function VideoCard({
         )}
       </div>
       <div className="video-meta">
-        <small>{categoryLabel(course.category)}</small>
+        <small>{course.category}</small>
         <Link
           href={`/menu/${course.id}`}
           className="video-caption"

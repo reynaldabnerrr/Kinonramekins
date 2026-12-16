@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { categoryLabel, isNewMenu } from "@/lib/catalog";
+import { isNewMenu } from "@/lib/catalog";
 import { trackCategoryView, trackViewItemList } from "@/lib/gtag";
 import type { Site } from "@/lib/site";
 import type { Course } from "@/types";
@@ -80,7 +80,7 @@ export default function Catalog({
   const kind = params.get("jenis") ?? "";
   const tagFilter = params.get("kriteria") ?? "";
   const sort = params.get("urutan") ?? "";
-  const filterLabel = "Saring menu";
+  const filterLabel = "Filter menu";
   const sortLabel = "Urutkan";
   const badgeTabs = [
     {
@@ -109,7 +109,7 @@ export default function Catalog({
   );
   const categoryTabs = categories.map((c) => ({
     slug: c.slug,
-    name: categoryLabel(c.name),
+    name: c.name,
     theme: undefined as string | undefined,
     match: (course: Course) => course.category === c.name,
   }));
@@ -133,12 +133,12 @@ export default function Catalog({
     window.history.pushState(null, "", url);
   }
   const tagOptions = [
-    { value: "gluten-free", label: "Bebas gluten" },
-    { value: "no-mixer", label: "Tanpa mikser" },
-    { value: "vegan", label: "Vegan / Tanpa telur" },
+    { value: "gluten-free", label: "Gluten-free" },
+    { value: "no-mixer", label: "No-Mixer" },
+    { value: "vegan", label: "Vegan / Eggless" },
     {
       value: "beginner",
-      label: "Cocok Pemula",
+      label: "Beginner Friendly",
     },
   ].filter((opt) =>
     courses.some((c) => c.tags?.some((t) => t.filter === opt.value)),
@@ -351,7 +351,7 @@ export default function Catalog({
         {(kind || validTag || sort || selected) && (
           <Link href="/menu" scroll={false} className="reset-filters">
             <X size={16} aria-hidden="true" />
-            Hapus penyaring
+            Reset filters
           </Link>
         )}
       </div>

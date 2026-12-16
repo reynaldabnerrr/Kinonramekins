@@ -3,7 +3,7 @@ import type { Course, CourseTag } from "@/types";
 import CatalogAddButton from "./CatalogAddButton";
 import { OrderedImage } from "./LoadOrder";
 import TrackedCourseLink from "./TrackedCourseLink";
-import { categoryLabel, formatPrice } from "@/lib/catalog";
+import { formatPrice } from "@/lib/catalog";
 
 function StatusBanner({ badge }: { badge: string }) {
   const key = badge.trim().toLowerCase();
@@ -149,19 +149,19 @@ const SEAL_PATH = buildScallopPath(44, 44, 28, 43, 39.2);
 function tagBadgeLines(key: CourseTag["key"]): [string, string?] {
   switch (key) {
     case "gf-option":
-      return ["OPSI BEBAS", "GLUTEN"];
+      return ["GLUTEN FREE", "OPTIONS"];
     case "gluten-free":
-      return ["BEBAS", "GLUTEN"];
+      return ["GLUTEN", "FREE"];
     case "no-mixer":
-      return ["TANPA", "MIKSER"];
+      return ["NO MIXER", "NEEDED"];
     case "vegan":
       return ["VEGAN"];
     case "vegan-option":
-      return ["OPSI", "VEGAN"];
+      return ["VEGAN", "OPTION"];
     case "eggless":
-      return ["TANPA", "TELUR"];
+      return ["EGGLESS"];
     case "beginner":
-      return ["COCOK", "PEMULA"];
+      return ["BEGINNER", "FRIENDLY"];
   }
 }
 
@@ -360,7 +360,7 @@ export default function CourseCard({
           )}
         </div>
         <small>
-          {course.kind === "recipe" ? "Resep" : categoryLabel(course.category)}
+          {course.kind === "recipe" ? "Resep" : course.category}
         </small>
         <h3>
           <TrackedCourseLink

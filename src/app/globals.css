@@ -24,6 +24,7 @@
   --ink-soft: #624a4a;
   --hover: #f4e9d6;
   --serif: Kollektif, sans-serif;
+  --header-height: clamp(72px, 7vw, 92px);
 }
 body {
   background: var(--background);
@@ -84,8 +85,9 @@ summary {
 }
 .top {
   background: var(--background);
-  position: relative;
-  z-index: 3;
+  position: sticky;
+  top: 0;
+  z-index: 8;
 }
 .header,
 .header nav,
@@ -123,20 +125,36 @@ summary {
   grid-template-columns: 1fr auto auto;
   gap: 20px;
   align-items: center;
-  height: clamp(72px, 7vw, 92px);
+  height: var(--header-height);
 }
 .header > a { justify-self: start; }
 .logo { width: clamp(112px, 10vw, 145px); height: auto; }
-.header nav { gap: clamp(18px, 2vw, 32px); font-size: 15px; }
+.header nav {
+  position: relative;
+  gap: clamp(18px, 2vw, 32px);
+  font-size: 15px;
+}
+.header nav::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: var(--nav-width, 0px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--foreground);
+  transform: translateX(var(--nav-left, 0px));
+  pointer-events: none;
+  transition: transform 0.24s ease, width 0.24s ease;
+}
 .header nav a {
   display: flex;
   align-items: center;
   min-height: 44px;
   color: var(--ink-soft);
-  text-underline-offset: 7px;
+  transition: color 0.18s, background 0.18s;
 }
 .header nav a:is(:hover, [aria-current]) {
-  text-decoration: underline;
   color: var(--foreground);
 }
 .cart-toggle, .mobile-toggle {
@@ -985,7 +1003,7 @@ summary svg {
 #christmas-title,
 #reviews-title,
 #faq-title {
-  scroll-margin-top: 28px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
 }
 .guide-faq {
   display: grid;
@@ -998,7 +1016,7 @@ summary svg {
 }
 .guide-faq-aside {
   position: sticky;
-  top: 32px;
+  top: calc(var(--header-height) + 32px);
 }
 .guide-faq-aside h2 {
   font-size: clamp(32px, 3.6vw, 50px);
@@ -1084,6 +1102,7 @@ details[open] > summary svg {
   .hero, .dark .hero { min-height: calc(100svh - 72px); }
 }
 @media (max-width: 720px) {
+  :root { --header-height: 64px; }
   .header {
     height: 64px;
     grid-template-columns: auto 1fr auto;
@@ -1093,8 +1112,8 @@ details[open] > summary svg {
   .header > a { grid-column: 2; grid-row: 1; justify-self: start; }
   .header .logo { width: 106px; }
   .nav-cart { grid-column: 3; grid-row: 1; }
-  .header nav { display: none; }
-  .header nav.visible {
+  .header nav::after { display: none; }
+  .header nav {
     display: flex;
     position: absolute;
     inset: 100% 0 auto;
@@ -1105,8 +1124,23 @@ details[open] > summary svg {
     background: var(--background);
     border-block: 1px solid var(--line);
     box-shadow: 0 10px 16px #24120d0c;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s;
   }
-  .header nav a { min-height: 46px; }
+  .header nav.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+  .header nav a { min-height: 46px; border-radius: 8px; padding-inline: 12px; }
+  .header nav a[aria-current] { background: var(--hover); }
 
   .hero {
     display: flex;
@@ -1832,7 +1866,7 @@ body:has(.cart-drawer[open]) {
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
-  scroll-margin-top: 28px;
+  scroll-margin-top: calc(var(--header-height) + 20px);
 }
 .catalog-results-heading h2 {
   font-size: 28px;
@@ -1933,9 +1967,24 @@ body:has(.cart-drawer[open]) {
   border-radius: 16px;
   background: var(--background);
   color: var(--foreground);
+  transform-origin: var(--radix-select-content-transform-origin);
   box-shadow:
     0 12px 32px #24120d18,
     0 2px 6px #24120d08;
+}
+.select-content[data-state="open"] {
+  animation: select-open 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.select-content[data-state="closed"] {
+  animation: select-close 0.14s ease-in;
+}
+@keyframes select-open {
+  from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes select-close {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-4px) scale(0.98); }
 }
 .select-options {
   padding: 6px;
@@ -1954,6 +2003,7 @@ body:has(.cart-drawer[open]) {
     400 16px/1.4 Kollektif,
     sans-serif;
   outline: none;
+  transition: background 0.14s, color 0.14s;
 }
 .select-option[data-highlighted] {
   background: var(--hover);

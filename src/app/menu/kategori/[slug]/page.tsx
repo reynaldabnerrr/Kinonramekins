@@ -1,4 +1,3 @@
-import { categoryLabel } from "@/lib/catalog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!items.length) notFound();
   const title =
     category.seo?.title?.trim() ||
-    `Kelas dan Resep ${categoryLabel(category.name)}`;
+    `Kelas dan Resep ${category.name}`;
   const description = buildCategoryDescription(category, items.length);
   const image =
     category.seo?.image || items[0]?.gallery[0] || "/images/og-thumbnail.jpg";
@@ -74,14 +73,14 @@ export default async function CategoryPage({ params }: Props) {
           { name: "Beranda", pathname: "/" },
           { name: "Menu", pathname: "/menu" },
           {
-            name: categoryLabel(category.name),
+            name: category.name,
             pathname: `/menu/kategori/${category.slug}`,
           },
         ])}
       />
       <JsonLd
         data={buildItemListJsonLd({
-          name: categoryLabel(category.name),
+          name: category.name,
           pathname: `/menu/kategori/${category.slug}`,
           courses: items,
         })}
@@ -105,7 +104,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <div className="catalog-top">
         <div>
-          <h1>{categoryLabel(category.name)}</h1>
+          <h1>{category.name}</h1>
           <p className="section-sub">{description}</p>
         </div>
       </div>
@@ -123,7 +122,7 @@ export default async function CategoryPage({ params }: Props) {
                 href={`/menu/kategori/${c.slug}`}
                 aria-current={c.slug === category.slug ? "page" : undefined}
               >
-                {categoryLabel(c.name)}
+                {c.name}
               </Link>
             ))}
           </div>

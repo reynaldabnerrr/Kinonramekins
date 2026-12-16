@@ -1,4 +1,4 @@
-import { categoryLabel, formatPrice } from "@/lib/catalog";
+import { formatPrice } from "@/lib/catalog";
 import { absoluteUrl, getSiteUrl } from "@/lib/site-url";
 import type { Category, Course } from "@/types";
 
@@ -71,7 +71,7 @@ export function buildProductJsonLd(course: Course) {
     name: course.name,
     description: course.description,
     sku: course.id,
-    category: categoryLabel(course.category),
+    category: course.category,
     image: images,
     url,
     brand: {
@@ -135,7 +135,7 @@ export function buildCategoryDescription(
   count: number,
 ): string {
   if (category.seo?.description?.trim()) return category.seo.description.trim();
-  return `Pilihan ${count} kelas membuat kue daring dan resep tertulis Kinonramekins kategori ${categoryLabel(category.name)}, lengkap dengan video panduan langkah demi langkah dan konsultasi WhatsApp.`;
+  return `Pilihan ${count} kelas membuat kue daring dan resep tertulis Kinonramekins kategori ${category.name}, lengkap dengan video panduan langkah demi langkah dan konsultasi WhatsApp.`;
 }
 
 export function buildCourseMetaDescription(course: Course): string {
@@ -144,7 +144,7 @@ export function buildCourseMetaDescription(course: Course): string {
   if (base.length >= 85) {
     return base.length <= 160 ? base : `${base.slice(0, 157).trimEnd()}…`;
   }
-  const suffix = `${course.kind === "recipe" ? "Resep tertulis" : "Kelas membuat kue daring"} ${categoryLabel(course.category)} (${formatPrice(course.price)}) di Kinonramekins dengan panduan video & tanya jawab WhatsApp.`;
+  const suffix = `${course.kind === "recipe" ? "Resep tertulis" : "Kelas membuat kue daring"} ${course.category} (${formatPrice(course.price)}) di Kinonramekins dengan panduan video & tanya jawab WhatsApp.`;
   const combined = base ? `${base.replace(/[.!?]+$/, "")}. ${suffix}` : suffix;
   return combined.length <= 160
     ? combined

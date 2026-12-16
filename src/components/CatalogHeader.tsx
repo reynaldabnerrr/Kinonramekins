@@ -12,11 +12,27 @@ export default function CatalogHeader() {
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
   const links = [
     ["/", "Beranda"],
     ["/menu", "Menu"],
     ["/cara-pendaftaran", "Cara daftar"],
   ];
+  useEffect(() => {
+    const nav = navigation.current;
+    if (!nav) return;
+    function updateIndicator() {
+      if (!nav) return;
+      const active = nav.querySelector<HTMLElement>("[aria-current='page']");
+      if (!active) return;
+      nav.style.setProperty("--nav-left", active.offsetLeft + "px");
+      nav.style.setProperty("--nav-width", active.offsetWidth + "px");
+    }
+    updateIndicator();
+    const observer = new ResizeObserver(updateIndicator);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [pathname]);
   useEffect(() => {
     if (!open) return;
     function dismiss(event: Event) {
@@ -73,6 +89,7 @@ export default function CatalogHeader() {
           {open ? <X /> : <Menu />}
         </button>
         <nav
+          ref={navigation}
           id="navigation"
           className={open ? "visible" : ""}
           aria-label="Navigasi utama"

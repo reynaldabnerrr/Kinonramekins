@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getSite } from "@/lib/site";
-import { categoryLabel, formatPrice } from "@/lib/catalog";
+import { formatPrice } from "@/lib/catalog";
 import {
   buildBreadcrumbJsonLd,
   buildCourseMetaDescription,
@@ -124,7 +124,7 @@ export default async function Page(props: Props) {
           ...(category
             ? [
                 {
-                  name: categoryLabel(category.name),
+                  name: category.name,
                   pathname: `/menu/kategori/${category.slug}`,
                 },
               ]
@@ -146,7 +146,7 @@ export default async function Page(props: Props) {
         href={category ? `/menu/kategori/${category.slug}` : "/menu"}
       >
         <ArrowLeft size={17} />
-        {category && categoryLabel(category.name)}
+        {category?.name}
       </Link>
       <div className="split">
         <Gallery
@@ -171,7 +171,7 @@ export default async function Page(props: Props) {
                   <dt>{factLabels[tag.filter]}</dt>
                   <dd>
                     {tag.key === "gf-option"
-                      ? "Versi reguler dan bebas gluten"
+                      ? "Regular and gluten-free versions"
                       : tag.label}
                   </dd>
                 </div>

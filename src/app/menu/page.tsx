@@ -6,9 +6,10 @@ import Catalog from "@/components/Catalog";
 import JsonLd from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { courses } = await getSite();
+  const { courses, categories } = await getSite();
   const title = "Kelas & Resep";
-  const description = `Jelajahi ${courses.length} pilihan kelas membuat kue daring dan resep tertulis Kinonramekins: kue kering, kue potong, brownies, roti, pastri, dan bolu.`;
+  const categoryList = new Intl.ListFormat("id").format(categories.map(({ name }) => name));
+  const description = `Jelajahi ${courses.length} pilihan kelas membuat kue daring dan resep tertulis Kinonramekins${categoryList ? ` dalam kategori ${categoryList}` : ""}.`;
   const canonical = absoluteUrl("/menu");
   const indexable = isIndexingEnabled();
 

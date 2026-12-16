@@ -11,7 +11,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { categoryLabel, formatPrice as price } from "@/lib/catalog";
+import { formatPrice as price } from "@/lib/catalog";
 import {
   trackBeginCheckout,
   trackViewCart,
@@ -254,7 +254,7 @@ export default function CartDrawer() {
                         height={96}
                       />
                       <div className="cart-item-copy">
-                        <small>{categoryLabel(c.category)}</small>
+                        <small>{c.category}</small>
                         <p>{c.name}</p>
                         <span>{price(c.price)}</span>
                       </div>
