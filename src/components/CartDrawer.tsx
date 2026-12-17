@@ -103,15 +103,79 @@ export default function CartDrawer() {
   }
 
   useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     if (open) {
-      if (!dialog.current?.open) dialog.current?.showModal();
+      if (!el.open) {
+        delete el.dataset.state;
+        el.showModal();
+        if (prefersReducedMotion) {
+          el.dataset.state = "open";
+          return;
+        }
+        let raf1 = 0;
+        let raf2 = 0;
+        raf1 = window.requestAnimationFrame(() => {
+          raf2 = window.requestAnimationFrame(() => {
+            el.dataset.state = "open";
+          });
+        });
+        return () => {
+          window.cancelAnimationFrame(raf1);
+          window.cancelAnimationFrame(raf2);
+        };
+      }
+      el.dataset.state = "open";
+      return;
+    }
+
+    if (!el.open) return;
+
+    if (prefersReducedMotion || el.dataset.state !== "open") {
+      delete el.dataset.state;
+      el.close();
+      return;
+    }
+
+    let finished = false;
+    const finishClose = () => {
+      if (finished) return;
+      finished = true;
+      el.removeEventListener("transitionend", handleTransitionEnd);
+      window.clearTimeout(fallbackTimer);
+      delete el.dataset.state;
+      if (el.open) el.close();
+    };
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === el && event.propertyName === "transform") {
+        finishClose();
+      }
+    };
+
+    el.dataset.state = "closing";
+    el.addEventListener("transitionend", handleTransitionEnd);
+    const fallbackTimer = window.setTimeout(finishClose, 420);
+
+    return () => {
+      finished = true;
+      el.removeEventListener("transitionend", handleTransitionEnd);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
       if (!wasOpenRef.current) {
         wasOpenRef.current = true;
         if (cartBody.current) cartBody.current.scrollTop = 0;
         trackViewCart(items, total);
       }
     } else {
-      if (dialog.current?.open) dialog.current?.close();
       wasOpenRef.current = false;
     }
   }, [open, items, total]);
@@ -195,7 +259,14 @@ export default function CartDrawer() {
         ref={dialog}
         className="cart-drawer"
         aria-labelledby="cart-title"
-        onClose={() => setOpen(false)}
+        onCancel={(e) => {
+          e.preventDefault();
+          setOpen(false);
+        }}
+        onClose={() => {
+          if (dialog.current) delete dialog.current.dataset.state;
+          setOpen(false);
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) setOpen(false);
         }}

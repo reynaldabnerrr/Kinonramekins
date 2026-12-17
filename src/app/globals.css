@@ -1374,9 +1374,27 @@ details[open] > summary svg {
   overflow: hidden;
   background: var(--background);
   color: var(--foreground);
+  transform: translate3d(100%, 0, 0);
+  box-shadow: -16px 0 44px rgb(17 13 11 / 0%);
+  transition:
+    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+.cart-drawer[data-state="open"] {
+  transform: translate3d(0, 0, 0);
+  box-shadow: -16px 0 44px rgb(17 13 11 / 14%);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cart-drawer::backdrop {
+  background: rgb(25 22 17 / 0%);
+  transition: background-color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.cart-drawer[data-state="open"]::backdrop {
   background: rgb(25 22 17 / 54%);
+  transition: background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body:has(.cart-drawer[open]) {
   overflow: hidden;
