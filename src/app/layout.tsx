@@ -140,7 +140,7 @@ export default async function RootLayout({
             </svg>
             {whatsapp}
           </WhatsAppLink>
-          <p>© 2026 Kinonramekins. Hak cipta dilindungi.</p>
+          <p>© 2026 Kinonramekins. All rights reserved.</p>
         </footer>
         <Suspense fallback={null}>
           <MetaPixel />
