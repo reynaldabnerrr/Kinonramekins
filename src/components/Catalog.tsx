@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { isNewMenu } from "@/lib/catalog";
+import { rememberCatalogLocation } from "@/lib/catalog-navigation";
 import { trackCategoryView, trackViewItemList } from "@/lib/gtag";
 import type { Site } from "@/lib/site";
 import type { Course } from "@/types";
@@ -76,6 +77,9 @@ export default function Catalog({
   categories,
 }: Pick<Site, "courses" | "categories">) {
   const params = useSearchParams();
+  useEffect(() => {
+    rememberCatalogLocation(params.toString());
+  }, [params]);
   const results = useRef<HTMLDivElement>(null);
   const kind = params.get("jenis") ?? "";
   const tagFilter = params.get("kriteria") ?? "";

@@ -278,7 +278,7 @@ const course = doc(
         name: "extras",
         title: "Tambahan khusus menu (opsional)",
         description:
-          "Isi jika menu ini punya bonus atau fasilitas khusus. Poinnya tampil di bagian Yang kamu dapat. Daftar resep diisi lewat kolom Isi resep.",
+          "Isi jika menu ini punya bonus atau fasilitas khusus. Poinnya tampil di bagian What You Get. Daftar resep diisi lewat kolom Isi resep.",
         options: { collapsible: true, collapsed: true },
       },
     ],

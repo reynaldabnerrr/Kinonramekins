@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { trackSelectItem, type TrackableCourse } from "@/lib/gtag";
+import { rememberCatalogLocation } from "@/lib/catalog-navigation";
 
 export default function TrackedCourseLink({
   course,
@@ -31,6 +32,18 @@ export default function TrackedCourseLink({
       className={className}
       aria-label={ariaLabel}
       onClick={() => {
+        const categoryPath = "/menu/kategori/";
+        if (window.location.pathname === "/menu") {
+          rememberCatalogLocation(window.location.search.slice(1));
+        } else if (window.location.pathname.startsWith(categoryPath)) {
+          rememberCatalogLocation(
+            new URLSearchParams({
+              kategori: decodeURIComponent(
+                window.location.pathname.slice(categoryPath.length),
+              ),
+            }).toString(),
+          );
+        }
         trackSelectItem({ course, listId, listName, index });
         onClick?.();
       }}

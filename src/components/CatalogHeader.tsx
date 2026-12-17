@@ -14,7 +14,7 @@ export default function CatalogHeader() {
   const toggle = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);
   const links = [
-    ["/", "Beranda"],
+    ["/", "Home"],
     ["/menu", "Menu"],
     ["/cara-pendaftaran", "Cara daftar"],
   ];

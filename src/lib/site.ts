@@ -167,15 +167,15 @@ export const getSite = cache(async (includePreviews = false) => {
             }
           : undefined,
         badge: courseBadge(c),
-        description: indonesianCopy(c.description),
-        components: indonesianCopy(c.components),
+        description: c.description,
+        components: c.components,
         tags: Array.isArray(c.tags)
           ? resolveCourseTags(c.tags)
           : extractCourseTags(c),
         facilities: [
           ...(c.kind === "class" ? (settings.facilities ?? []) : []),
           ...(c.facilities ?? []),
-        ].map(indonesianCopy),
+        ],
       };
     });
   const find = (id: string) => entries.find((c) => c.id === id);

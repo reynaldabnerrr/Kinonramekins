@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { getSite } from "@/lib/site";
 import { formatPrice } from "@/lib/catalog";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/lib/jsonld";
 import { absoluteUrl, isIndexingEnabled } from "@/lib/site-url";
 import CatalogAddButton from "@/components/CatalogAddButton";
+import CatalogBackLink from "@/components/CatalogBackLink";
 import BundleAddButton from "@/components/BundleAddButton";
 import BundleUpgradeButton from "@/components/BundleUpgradeButton";
 import CourseCard from "@/components/CourseCard";
@@ -141,13 +142,7 @@ export default async function Page(props: Props) {
           price: c.price,
         }}
       />
-      <Link
-        className="back"
-        href={category ? `/menu/kategori/${category.slug}` : "/menu"}
-      >
-        <ArrowLeft size={17} />
-        {category?.name}
-      </Link>
+      <CatalogBackLink category={category?.slug} />
       <div className="split">
         <Gallery
           key={c.id}
@@ -160,7 +155,7 @@ export default async function Page(props: Props) {
           <p className="detail-format">
             {c.kind === "recipe"
               ? "Resep tertulis"
-              : "Kelas membuat kue daring"}
+              : "Online Baking Class"}
           </p>
           <h1>{c.name}</h1>
           <p>{c.description}</p>
@@ -297,11 +292,11 @@ export default async function Page(props: Props) {
               />
             </div>
           )}
-          <h2>Yang bakal kamu bikin</h2>
-          <p>{c.components.replace(/\[(?:NEW|BARU)\]/gi, "(baru)")}</p>
+          <h2>Component</h2>
+          <p>{c.components}</p>
           {!!c.facilities.length && (
             <>
-              <h2>Yang kamu dapat</h2>
+              <h2>What You Get</h2>
               <ul>
                 {c.facilities.map((f) => (
                   <li key={f}>
