@@ -380,7 +380,7 @@ export default function CourseCard({
           <strong>{formatPrice(course.price)}</strong>
           {course.bundleWith && (
             <span className="card-bundle-note">
-              {`Paket ${formatPrice(course.bundleWith.bundlePrice)}`}
+              {`Bundle ${formatPrice(course.bundleWith.bundlePrice)}`}
             </span>
           )}
         </div>
