@@ -189,7 +189,7 @@ export default async function Page(props: Props) {
                 />
                 <div className="bundle-offer-copy">
                   <p>
-                    {"Beli paket bareng "}
+                    {"Bundle dengan "}
                     <TrackedCourseLink
                       className="link"
                       course={partner}
@@ -202,7 +202,7 @@ export default async function Page(props: Props) {
                     · <strong>{formatPrice(c.bundleWith.bundlePrice)}</strong>{" "}
                     <span>
                       (
-                      {`potongan ${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)}`}
+                      {`hemat ${formatPrice(c.price + partner.price - c.bundleWith.bundlePrice)}`}
                       )
                     </span>
                   </p>
@@ -229,7 +229,7 @@ export default async function Page(props: Props) {
                 />
                 <div className="bundle-offer-copy">
                   <p>
-                    {"Ambil paket bersama "}
+                    {"Upgrade ke bundle "}
                     <TrackedCourseLink
                       className="link"
                       course={cookieBundle}
@@ -268,7 +268,7 @@ export default async function Page(props: Props) {
                 />
                 <div className="bundle-offer-copy">
                   <p>
-                    {"Tambah paket lainnya: "}
+                    {"Lihat bundle lainnya: "}
                     <TrackedCourseLink
                       className="link"
                       course={altBundle.first}

@@ -19,8 +19,8 @@ export default function BundleUpgradeButton({
   const { items, upgradeBundle, setOpen } = useCart();
   const hasBundle = items.some((i) => i.id === bundleCourse.id);
   const label = hasBundle
-    ? "Paket di keranjang · Lihat"
-    : `Ambil paket — ${formatPrice(bundleCourse.price)}`;
+    ? "Bundle di keranjang · Lihat"
+    : `Upgrade bundle — ${formatPrice(bundleCourse.price)}`;
   const Icon = hasBundle ? Check : ShoppingBag;
 
   return (

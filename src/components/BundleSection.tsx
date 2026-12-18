@@ -136,7 +136,7 @@ export default function BundleSection({
               </div>
               <div className="bundle-summary">
                 <div className="bundle-meta">
-                  <span className="bundle-pill">Paket 2 menu</span>
+                  <span className="bundle-pill">Bundle 2 menu</span>
                   <h3>
                     <TrackedCourseLink
                       course={course}

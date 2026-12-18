@@ -25,12 +25,10 @@ export default function BundleAddButton({
   const oneAdded = hasFirst !== hasSecond;
 
   const label = bothAdded
-    ? "Paket di keranjang · Lihat"
+    ? "Bundle di keranjang · Lihat"
     : oneAdded
-      ? `Lengkapi paket — ${formatPrice(bundlePrice)}`
-      : compact
-        ? `Ambil berdua — ${formatPrice(bundlePrice)}`
-        : `Ambil paket — ${formatPrice(bundlePrice)}`;
+      ? `Lengkapi bundle — ${formatPrice(bundlePrice)}`
+      : `Tambah bundle — ${formatPrice(bundlePrice)}`;
 
   const Icon = bothAdded ? Check : oneAdded ? Plus : ShoppingBag;
   const bundleName =

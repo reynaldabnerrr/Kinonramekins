@@ -347,7 +347,7 @@ export default function CartDrawer() {
                     </div>
                     {bundles.map((b) => (
                       <div key={b.courses[0].id}>
-                        <dt>Potongan paket · {b.label}</dt>
+                        <dt>Potongan bundle · {b.label}</dt>
                         <dd>−{price(b.saving)}</dd>
                       </div>
                     ))}
@@ -358,7 +358,7 @@ export default function CartDrawer() {
                   bundleSuggestions.length > 0) && (
                   <details className="cart-recommendations">
                     <summary>
-                      Tawaran paket &amp; saran menu
+                      Penawaran bundle &amp; saran menu
                       <ChevronDown size={17} aria-hidden="true" />
                     </summary>
                     <div className="cart-upsells">
@@ -373,7 +373,7 @@ export default function CartDrawer() {
                           />
                           <div className="cart-upsell-copy">
                             <p>
-                              {`Tambah ${partner.name} jadi ${price(bundlePrice)} berdua (potongan ${price(saving)})`}
+                              {`Tambah ${partner.name} untuk harga bundle ${price(bundlePrice)} (hemat ${price(saving)})`}
                             </p>
                           </div>
                           <button
@@ -399,7 +399,7 @@ export default function CartDrawer() {
                           />
                           <div className="cart-upsell-copy">
                             <p>
-                              {`Ambil sekalian paket ${cookieBundleUpgrade.name} jadi ${price(cookieBundleUpgrade.price)} (+${price(cookieBundleUpgrade.price - singleCookieBars.price)} dapat 2 menu)`}
+                              {`Upgrade ke bundle ${cookieBundleUpgrade.name} (${price(cookieBundleUpgrade.price)} · +${price(cookieBundleUpgrade.price - singleCookieBars.price)} dapat 2 menu)`}
                             </p>
                           </div>
                           <button
@@ -414,14 +414,14 @@ export default function CartDrawer() {
                             }
                           >
                             <Plus size={15} aria-hidden="true" />
-                            <span>Paket</span>
+                            <span>Upgrade</span>
                           </button>
                         </div>
                       )}
                       {bundleSuggestions.length > 0 && (
                         <>
                           <span className="cart-upsell-label">
-                            Saran pelengkap paketmu
+                            Pelengkap bundle kamu
                           </span>
                           {bundleSuggestions.map((suggested) => {
                             const isAdded = items.some(
