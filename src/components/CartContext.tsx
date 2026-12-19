@@ -95,13 +95,6 @@ function useCartState(courses: CartCourse[], whatsapp: string) {
       save([...items, course]);
       animateToCart(source);
       trackAddToCart([course], course.price);
-      void import("@/lib/fpixel").then((p) =>
-        p.track("AddToCart", {
-          content_name: course.name,
-          value: course.price,
-          currency: "IDR",
-        }),
-      );
     }
   }
   function addBundle(
@@ -117,13 +110,6 @@ function useCartState(courses: CartCourse[], whatsapp: string) {
       animateToCart(source);
       const addedValue = missing.reduce((sum, c) => sum + c.price, 0);
       trackAddToCart(missing, addedValue);
-      void import("@/lib/fpixel").then((p) =>
-        p.track("AddToCart", {
-          content_name: missing.map((c) => c.name).join(" + "),
-          value: addedValue,
-          currency: "IDR",
-        }),
-      );
     }
   }
   function remove(id: string) {
@@ -144,13 +130,6 @@ function useCartState(courses: CartCourse[], whatsapp: string) {
     if (!alreadyInCart) {
       animateToCart(source);
       trackAddToCart([bundleCourse], bundleCourse.price);
-      void import("@/lib/fpixel").then((p) =>
-        p.track("AddToCart", {
-          content_name: bundleCourse.name,
-          value: bundleCourse.price,
-          currency: "IDR",
-        }),
-      );
     }
   }
   return {

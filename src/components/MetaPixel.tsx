@@ -1,21 +1,27 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { FB_PIXEL_IDS } from "@/lib/fpixel";
 
 function MetaPixelTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const lastTrackedUrlRef = useRef<string | null>(null);
+  const query = searchParams.toString();
+  const url = query ? `${pathname}?${query}` : pathname;
 
   useEffect(() => {
+    if (!url || lastTrackedUrlRef.current === url) return;
+    lastTrackedUrlRef.current = url;
+
     import("@/lib/fpixel")
       .then((fpixel) => {
         fpixel.initPixel();
-        fpixel.pageview();
+        void fpixel.pageview();
       })
       .catch((err) => console.error("Failed to load fpixel utility", err));
-  }, [pathname, searchParams]);
+  }, [url]);
 
   return (
     <noscript>

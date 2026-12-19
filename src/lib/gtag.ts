@@ -3,6 +3,10 @@ import {
   trackFirstPartyEvent,
   trackFirstPartyEvents,
 } from "@/lib/analytics/client";
+import {
+  track as trackMeta,
+  trackCustom as trackMetaCustom,
+} from "@/lib/fpixel";
 import { pushDataLayerEvent, pushEcommerceEvent } from "@/lib/gtm";
 import type { Course } from "@/types";
 
@@ -112,6 +116,14 @@ export function toGAItem(
   return item;
 }
 
+function toMetaContents(courses: TrackableCourse[]) {
+  return courses.map((course) => ({
+    id: course.id,
+    quantity: 1,
+    item_price: course.price,
+  }));
+}
+
 export function trackViewItem(course: TrackableCourse) {
   trackFirstPartyEvent({
     eventName: "view_item",
@@ -123,6 +135,14 @@ export function trackViewItem(course: TrackableCourse) {
     value: course.price,
     items: [toGAItem(course)],
   };
+  void trackMeta("ViewContent", {
+    content_ids: [course.id],
+    content_name: course.name,
+    content_category: course.category,
+    content_type: "product",
+    value: course.price,
+    currency: "IDR",
+  });
   pushEcommerceEvent("view_item", params);
   event("view_item", params);
 }
@@ -207,6 +227,15 @@ export function trackAddToCart(courses: TrackableCourse[], value: number) {
     value,
     items: courses.map((course) => toGAItem(course)),
   };
+  void trackMeta("AddToCart", {
+    content_ids: courses.map((course) => course.id),
+    content_name: courses.map((course) => course.name).join(" + "),
+    content_type: "product",
+    contents: toMetaContents(courses),
+    num_items: courses.length,
+    value,
+    currency: "IDR",
+  });
   pushEcommerceEvent("add_to_cart", params);
   event("add_to_cart", params);
 }
@@ -246,7 +275,7 @@ export function trackBeginCheckout(
   value: number,
   bundles: AppliedBundle[],
   options?: { beacon?: boolean },
-) {
+): Promise<void> {
   trackFirstPartyEvent({
     eventName: "begin_checkout",
     productId: courses.length === 1 ? courses[0].id : null,
@@ -276,6 +305,14 @@ export function trackBeginCheckout(
     gtagParams.transport_type = "beacon";
   }
   event("begin_checkout", gtagParams);
+  return trackMeta("InitiateCheckout", {
+    content_ids: courses.map((course) => course.id),
+    content_type: "product",
+    contents: toMetaContents(courses),
+    num_items: courses.length,
+    value,
+    currency: "IDR",
+  });
 }
 
 export function trackWhatsAppClick({
@@ -294,7 +331,7 @@ export function trackWhatsAppClick({
   hasBundle?: boolean;
   courses?: TrackableCourse[];
   beacon?: boolean;
-}) {
+}): Promise<void> {
   trackFirstPartyEvent({
     eventName: "whatsapp_click",
     productId: courses?.length === 1 ? courses[0].id : null,
@@ -332,6 +369,19 @@ export function trackWhatsAppClick({
   const gtagParams: Record<string, unknown> = { ...sharedParams };
   if (beacon) gtagParams.transport_type = "beacon";
   event("whatsapp_click", gtagParams);
+
+  const metaParams: Record<string, unknown> = {
+    content_name: placement,
+  };
+  if (typeof value === "number") metaParams.value = value;
+  if (currency) metaParams.currency = currency;
+  if (typeof itemCount === "number") metaParams.num_items = itemCount;
+  if (courses?.length) {
+    metaParams.content_ids = courses.map((course) => course.id);
+    metaParams.content_type = "product";
+    metaParams.contents = toMetaContents(courses);
+  }
+  return trackMeta(placement === "cart_checkout" ? "Lead" : "Contact", metaParams);
 }
 
 export function trackBundleClick({
@@ -392,6 +442,12 @@ export function trackCategoryView({
     category_type: categoryType,
     item_count: itemCount,
   };
+  void trackMetaCustom("ViewCategory", {
+    content_id: categoryId,
+    content_category: categoryName,
+    content_type: categoryType,
+    num_items: itemCount,
+  });
   pushDataLayerEvent("category_view", params);
   event("category_view", params);
 }

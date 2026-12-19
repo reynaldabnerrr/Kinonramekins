@@ -206,8 +206,10 @@ export default function CartDrawer() {
     if (checkingOutRef.current) return;
     checkingOutRef.current = true;
 
-    trackBeginCheckout(items, total, bundles, { beacon: true });
-    trackWhatsAppClick({
+    const checkoutPixelPromise = trackBeginCheckout(items, total, bundles, {
+      beacon: true,
+    });
+    const waPixelPromise = trackWhatsAppClick({
       placement: "cart_checkout",
       value: total,
       currency: "IDR",
@@ -217,18 +219,8 @@ export default function CartDrawer() {
       beacon: true,
     });
 
-    const pixelPromise = import("@/lib/fpixel")
-      .then((p) =>
-        p.track("InitiateCheckout", {
-          num_items: items.length,
-          value: total,
-          currency: "IDR",
-        }),
-      )
-      .catch(() => {});
-
     await Promise.race([
-      pixelPromise,
+      Promise.allSettled([checkoutPixelPromise, waPixelPromise]),
       new Promise<void>((resolve) => {
         window.setTimeout(resolve, 120);
       }),
