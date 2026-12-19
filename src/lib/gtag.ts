@@ -3,6 +3,7 @@ import {
   trackFirstPartyEvent,
   trackFirstPartyEvents,
 } from "@/lib/analytics/client";
+import { pushDataLayerEvent, pushEcommerceEvent } from "@/lib/gtm";
 import type { Course } from "@/types";
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -117,11 +118,13 @@ export function trackViewItem(course: TrackableCourse) {
     productId: course.id,
     categoryId: course.category,
   });
-  event("view_item", {
+  const params = {
     currency: "IDR",
     value: course.price,
     items: [toGAItem(course)],
-  });
+  };
+  pushEcommerceEvent("view_item", params);
+  event("view_item", params);
 }
 
 export function trackViewItemList({
@@ -144,7 +147,7 @@ export function trackViewItemList({
       itemCount: courses.length,
     },
   });
-  event("view_item_list", {
+  const params = {
     item_list_id: listId,
     item_list_name: listName,
     items: courses.map((course, idx) =>
@@ -154,7 +157,9 @@ export function trackViewItemList({
         listName,
       }),
     ),
-  });
+  };
+  pushEcommerceEvent("view_item_list", params);
+  event("view_item_list", params);
 }
 
 export function trackSelectItem({
@@ -183,6 +188,7 @@ export function trackSelectItem({
   };
   if (listId) params.item_list_id = listId;
   if (listName) params.item_list_name = listName;
+  pushEcommerceEvent("select_item", params);
   event("select_item", params);
 }
 
@@ -196,11 +202,13 @@ export function trackAddToCart(courses: TrackableCourse[], value: number) {
       quantity: 1,
     })),
   );
-  event("add_to_cart", {
+  const params = {
     currency: "IDR",
     value,
     items: courses.map((course) => toGAItem(course)),
-  });
+  };
+  pushEcommerceEvent("add_to_cart", params);
+  event("add_to_cart", params);
 }
 
 export function trackRemoveFromCart(course: TrackableCourse) {
@@ -210,11 +218,13 @@ export function trackRemoveFromCart(course: TrackableCourse) {
     categoryId: course.category,
     quantity: 1,
   });
-  event("remove_from_cart", {
+  const params = {
     currency: "IDR",
     value: course.price,
     items: [toGAItem(course)],
-  });
+  };
+  pushEcommerceEvent("remove_from_cart", params);
+  event("remove_from_cart", params);
 }
 
 export function trackViewCart(courses: TrackableCourse[], value: number) {
@@ -222,11 +232,13 @@ export function trackViewCart(courses: TrackableCourse[], value: number) {
     eventName: "view_cart",
     quantity: courses.length,
   });
-  event("view_cart", {
+  const params = {
     currency: "IDR",
     value,
     items: courses.map((course, idx) => toGAItem(course, { index: idx + 1 })),
-  });
+  };
+  pushEcommerceEvent("view_cart", params);
+  event("view_cart", params);
 }
 
 export function trackBeginCheckout(
@@ -250,18 +262,20 @@ export function trackBeginCheckout(
       })),
     },
   });
-  const params: Record<string, unknown> = {
+  const ecommerceParams: Record<string, unknown> = {
     currency: "IDR",
     value,
     items: courses.map((course, idx) => toGAItem(course, { index: idx + 1 })),
   };
   if (bundles.length > 0) {
-    params.coupon = bundles.map((bundle) => bundle.label).join(", ");
+    ecommerceParams.coupon = bundles.map((bundle) => bundle.label).join(", ");
   }
+  pushEcommerceEvent("begin_checkout", ecommerceParams);
+  const gtagParams: Record<string, unknown> = { ...ecommerceParams };
   if (options?.beacon) {
-    params.transport_type = "beacon";
+    gtagParams.transport_type = "beacon";
   }
-  event("begin_checkout", params);
+  event("begin_checkout", gtagParams);
 }
 
 export function trackWhatsAppClick({
@@ -298,24 +312,26 @@ export function trackWhatsAppClick({
         }
       : undefined,
   });
-  const params: Record<string, unknown> = {
+  const sharedParams: Record<string, unknown> = {
     placement,
     cta_placement: placement,
   };
   if (typeof window !== "undefined") {
-    params.page_path = window.location.pathname;
+    sharedParams.page_path = window.location.pathname;
   }
-  if (typeof value === "number") params.value = value;
-  if (currency) params.currency = currency;
-  if (typeof itemCount === "number") params.item_count = itemCount;
-  if (typeof hasBundle === "boolean") params.has_bundle = hasBundle;
+  if (typeof value === "number") sharedParams.value = value;
+  if (currency) sharedParams.currency = currency;
+  if (typeof itemCount === "number") sharedParams.item_count = itemCount;
+  if (typeof hasBundle === "boolean") sharedParams.has_bundle = hasBundle;
   if (courses?.length) {
-    params.items = courses.map((course, idx) =>
+    sharedParams.items = courses.map((course, idx) =>
       toGAItem(course, { index: idx + 1 }),
     );
   }
-  if (beacon) params.transport_type = "beacon";
-  event("whatsapp_click", params);
+  pushDataLayerEvent("whatsapp_click", sharedParams);
+  const gtagParams: Record<string, unknown> = { ...sharedParams };
+  if (beacon) gtagParams.transport_type = "beacon";
+  event("whatsapp_click", gtagParams);
 }
 
 export function trackBundleClick({
@@ -341,14 +357,16 @@ export function trackBundleClick({
       courseIds: courses.map((c) => c.id),
     },
   });
-  event("bundle_click", {
+  const params = {
     bundle_name: bundleName,
     placement,
     bundle_action: action,
     currency: "IDR",
     value: bundlePrice,
     items: courses.map((course, idx) => toGAItem(course, { index: idx + 1 })),
-  });
+  };
+  pushDataLayerEvent("bundle_click", params);
+  event("bundle_click", params);
 }
 
 export function trackCategoryView({
@@ -368,10 +386,12 @@ export function trackCategoryView({
     quantity: itemCount,
     meta: { categoryName, categoryType },
   });
-  event("category_view", {
+  const params = {
     category_id: categoryId,
     category_name: categoryName,
     category_type: categoryType,
     item_count: itemCount,
-  });
+  };
+  pushDataLayerEvent("category_view", params);
+  event("category_view", params);
 }
