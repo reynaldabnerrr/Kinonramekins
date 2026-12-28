@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { getSite } from "@/lib/site";
 import { formatPrice } from "@/lib/catalog";
+import { isExcludedBundlePair } from "@/lib/promo";
 import {
   buildBreadcrumbJsonLd,
   buildCourseMetaDescription,
@@ -15,6 +16,7 @@ import CatalogAddButton from "@/components/CatalogAddButton";
 import CatalogBackLink from "@/components/CatalogBackLink";
 import BundleAddButton from "@/components/BundleAddButton";
 import BundleUpgradeButton from "@/components/BundleUpgradeButton";
+import PromoExclusionNote from "@/components/PromoExclusionNote";
 import CourseCard from "@/components/CourseCard";
 import Gallery from "@/components/Gallery";
 import JsonLd from "@/components/JsonLd";
@@ -215,6 +217,9 @@ export default async function Page(props: Props) {
                 compact
                 placement="product_detail"
               />
+              {isExcludedBundlePair(c.id, partner.id) && (
+                <PromoExclusionNote variant="detail" />
+              )}
             </div>
           )}
           {cookieBundle && (
@@ -290,6 +295,9 @@ export default async function Page(props: Props) {
                 compact
                 placement="product_detail"
               />
+              {isExcludedBundlePair(altBundle.first.id, altBundle.second.id) && (
+                <PromoExclusionNote variant="detail" />
+              )}
             </div>
           )}
           <h2>Component</h2>

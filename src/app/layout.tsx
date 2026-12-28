@@ -5,6 +5,8 @@ import "@fontsource-variable/quicksand";
 import "./globals.css";
 import { CartProvider } from "@/components/CartContext";
 import CatalogHeader from "@/components/CatalogHeader";
+import PromoBar from "@/components/PromoBar";
+import PromoPopup from "@/components/PromoPopup";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import FirstPartyPageTracker from "@/components/FirstPartyPageTracker";
 import MetaPixel from "@/components/MetaPixel";
@@ -110,7 +112,9 @@ export default async function RootLayout({
           Lewati ke konten
         </a>
         <CartProvider courses={cartCourses} whatsapp={whatsapp}>
+          <PromoBar />
           <CatalogHeader />
+          <PromoPopup />
           {children}
         </CartProvider>
         <footer className="shell">

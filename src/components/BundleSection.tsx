@@ -1,7 +1,9 @@
 import { formatPrice } from "@/lib/catalog";
+import { isExcludedBundlePair } from "@/lib/promo";
 import CatalogAddButton from "./CatalogAddButton";
 import type { BundleDeal, Course } from "@/types";
 import BundleAddButton from "./BundleAddButton";
+import PromoExclusionNote from "./PromoExclusionNote";
 import { LoadOrderProvider, OrderedImage } from "./LoadOrder";
 import Reveal from "./Reveal";
 import TrackedCourseLink from "./TrackedCourseLink";
@@ -69,6 +71,9 @@ export default function BundleSection({
                   <p className="bundle-desc">
                     2 kelas · potongan otomatis di keranjang
                   </p>
+                  {isExcludedBundlePair(bundle.first.id, bundle.second.id) && (
+                    <PromoExclusionNote variant="bundle-card" />
+                  )}
                 </div>
                 <div className="bundle-footer">
                   <div className="bundle-prices">

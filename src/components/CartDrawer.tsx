@@ -5,13 +5,23 @@ import Image from "next/image";
 import {
   ArrowUpRight,
   Check,
+  CheckCircle2,
   ChevronDown,
+  Info,
   Plus,
   ShoppingBag,
+  Tag,
   Trash2,
   X,
 } from "lucide-react";
 import { formatPrice as price } from "@/lib/catalog";
+import {
+  PROMO_DEADLINE_TEXT,
+  PROMO_DISCOUNT_PERCENT,
+  PROMO_MIN_SAVING,
+  PROMO_MIN_SUBTOTAL,
+  openPromoPopup,
+} from "@/lib/promo";
 import {
   trackBeginCheckout,
   trackViewCart,
@@ -29,6 +39,7 @@ export default function CartDrawer() {
     total,
     discount,
     bundles,
+    promo,
     add,
     upgradeBundle,
     remove,
@@ -179,6 +190,15 @@ export default function CartDrawer() {
       wasOpenRef.current = false;
     }
   }, [open, items, total]);
+  const hasAnyDiscount = discount > 0 || promo.discount > 0;
+  const totalSaving = discount + promo.discount;
+  const excludedIdSet = new Set(promo.excludedIds);
+  const excludedBundleSaving = bundles
+    .filter((b) => excludedIdSet.has(b.courses[0].id))
+    .reduce((sum, b) => sum + b.saving, 0);
+  const promoWaLabel = promo.hasExcludedBundle
+    ? `Promo ${PROMO_DISCOUNT_PERCENT}% (min. ${price(PROMO_MIN_SUBTOTAL)}, di luar bundle Matilda + London)`
+    : `Promo ${PROMO_DISCOUNT_PERCENT}% (min. ${price(PROMO_MIN_SUBTOTAL)})`;
   const title = "Keranjang";
   const message = [
     "Halo Kinonramekins, saya mau daftar menu berikut:",
@@ -186,10 +206,15 @@ export default function CartDrawer() {
     ...items.map((c, i) => i + 1 + ". " + c.name + " — " + price(c.price)),
     "",
     ...bundles.map((b) => b.label + " — " + price(b.bundlePrice)),
-    ...(discount
+    ...(hasAnyDiscount
       ? [
           "Subtotal " + price(subtotal),
-          "Potongan paket" + " −" + price(discount),
+          ...bundles.map(
+            (b) => "Potongan bundle (" + b.label + ") −" + price(b.saving),
+          ),
+          ...(promo.discount > 0
+            ? [promoWaLabel + " −" + price(promo.discount)]
+            : []),
         ]
       : []),
     "*Total " + price(total) + "*",
@@ -288,6 +313,39 @@ export default function CartDrawer() {
           {!items.length ? (
             <div className="cart-body cart-empty-body">
               <div className="cart-empty">
+                {promo.active && (
+                  <div className="cart-empty-promo-card">
+                    <div className="cart-empty-promo-top">
+                      <span className="cart-promo-badge">
+                        <Tag size={12} aria-hidden="true" />
+                        Promo {PROMO_DISCOUNT_PERCENT}%
+                      </span>
+                      <span className="cart-promo-deadline">
+                        s/d {PROMO_DEADLINE_TEXT}
+                      </span>
+                    </div>
+                    <p>
+                      Min. transaksi{" "}
+                      <strong>{price(PROMO_MIN_SUBTOTAL)}</strong> · hemat mulai{" "}
+                      <strong>{price(PROMO_MIN_SAVING)}</strong> otomatis di
+                      keranjang.
+                    </p>
+                    <small>
+                      Tidak termasuk bundle Matilda + London (tidak double
+                      diskon).{" "}
+                      <button
+                        type="button"
+                        className="promo-inline-link"
+                        onClick={() => {
+                          setOpen(false);
+                          openPromoPopup();
+                        }}
+                      >
+                        Detail S&amp;K
+                      </button>
+                    </small>
+                  </div>
+                )}
                 <span className="cart-empty-eyebrow">Dapurmu sudah siap?</span>
                 <h3>Ayo, mulai bake di rumahmu hari ini.</h3>
                 <p>
@@ -314,32 +372,114 @@ export default function CartDrawer() {
           ) : (
             <>
               <div className="cart-body" ref={cartBody}>
-                <ul className="cart-items" aria-label="Isi keranjang">
-                  {items.map((c) => (
-                    <li key={c.id}>
-                      <Image
-                        className="cart-photo"
-                        src={c.gallery[0]}
-                        alt=""
-                        width={84}
-                        height={96}
-                      />
-                      <div className="cart-item-copy">
-                        <small>{c.category}</small>
-                        <p>{c.name}</p>
-                        <span>{price(c.price)}</span>
+                {promo.active && (
+                  <div
+                    className={
+                      promo.qualified
+                        ? "cart-promo cart-promo-active"
+                        : "cart-promo"
+                    }
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <div className="cart-promo-head">
+                      <span className="cart-promo-badge">
+                        {promo.qualified ? (
+                          <CheckCircle2 size={12} aria-hidden="true" />
+                        ) : (
+                          <Tag size={12} aria-hidden="true" />
+                        )}
+                        {promo.qualified
+                          ? `Promo ${PROMO_DISCOUNT_PERCENT}% aktif`
+                          : `Promo ${PROMO_DISCOUNT_PERCENT}%`}
+                      </span>
+                      <span className="cart-promo-deadline">
+                        s/d {PROMO_DEADLINE_TEXT}
+                      </span>
+                    </div>
+                    <p className="cart-promo-copy">
+                      {promo.qualified ? (
+                        <>
+                          Potongan {PROMO_DISCOUNT_PERCENT}% sudah terpasang ·
+                          hemat <strong>−{price(promo.discount)}</strong>
+                        </>
+                      ) : promo.hasExcludedBundle &&
+                        promo.eligibleSubtotal === 0 ? (
+                        <>
+                          Bundle Matilda + London sudah hemat{" "}
+                          {price(excludedBundleSaving)}. Tambah menu lain min.{" "}
+                          <strong>{price(PROMO_MIN_SUBTOTAL)}</strong> untuk
+                          promo {PROMO_DISCOUNT_PERCENT}%.
+                        </>
+                      ) : (
+                        <>
+                          Tambah <strong>{price(promo.remaining)}</strong> lagi
+                          untuk buka potongan {PROMO_DISCOUNT_PERCENT}% (hemat
+                          mulai <strong>{price(PROMO_MIN_SAVING)}</strong>).
+                        </>
+                      )}
+                    </p>
+                    <div className="cart-promo-meter">
+                      <div className="cart-promo-track" aria-hidden="true">
+                        <span
+                          className="cart-promo-fill"
+                          style={{ width: `${promo.progress}%` }}
+                        />
                       </div>
-                      <button
-                        className="icon-button"
-                        aria-label={"Hapus " + c.name}
-                        onClick={() => remove(c.id)}
-                      >
-                        <Trash2 size={18} />
-                      </button>
-                    </li>
-                  ))}
+                      <div className="cart-promo-scale" aria-hidden="true">
+                        <span>{price(promo.eligibleSubtotal)}</span>
+                        <span>Target {price(PROMO_MIN_SUBTOTAL)}</span>
+                      </div>
+                    </div>
+                    {promo.hasExcludedBundle && (
+                      <p className="cart-promo-note">
+                        <Info size={13} aria-hidden="true" />
+                        <span>
+                          {promo.qualified
+                            ? `Dihitung dari menu di luar bundle Matilda + London (${price(promo.eligibleSubtotal)}) — tidak double diskon.`
+                            : "Bundle Matilda + London tidak masuk hitungan promo 15% (tidak double diskon)."}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                )}
+                <ul className="cart-items" aria-label="Isi keranjang">
+                  {items.map((c) => {
+                    const isExcludedItem =
+                      promo.active && excludedIdSet.has(c.id);
+                    return (
+                      <li key={c.id}>
+                        <Image
+                          className="cart-photo"
+                          src={c.gallery[0]}
+                          alt=""
+                          width={84}
+                          height={96}
+                        />
+                        <div className="cart-item-copy">
+                          <small>{c.category}</small>
+                          <p>{c.name}</p>
+                          <div className="cart-item-price-row">
+                            <span>{price(c.price)}</span>
+                            {isExcludedItem && (
+                              <span className="cart-item-exclusion">
+                                Bundle · non-promo
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          className="icon-button"
+                          aria-label={"Hapus " + c.name}
+                          onClick={() => remove(c.id)}
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
-                {discount > 0 && (
+                {hasAnyDiscount && (
                   <dl className="cart-discounts">
                     <div>
                       <dt>Subtotal</dt>
@@ -351,6 +491,17 @@ export default function CartDrawer() {
                         <dd>−{price(b.saving)}</dd>
                       </div>
                     ))}
+                    {promo.discount > 0 && (
+                      <div className="cart-discount-promo">
+                        <dt>
+                          Promo 15%{" "}
+                          {promo.hasExcludedBundle
+                            ? "(di luar bundle)"
+                            : `(min. ${price(PROMO_MIN_SUBTOTAL)})`}
+                        </dt>
+                        <dd>−{price(promo.discount)}</dd>
+                      </div>
+                    )}
                   </dl>
                 )}
                 {(uniqueUpsells.length > 0 ||
@@ -485,8 +636,20 @@ export default function CartDrawer() {
               </div>
               <div className="cart-summary">
                 <dl className="cart-total">
-                  <dt>Total</dt>
-                  <dd>{price(total)}</dd>
+                  <dt>
+                    Total
+                    {hasAnyDiscount && (
+                      <span className="cart-saving-pill">
+                        Hemat {price(totalSaving)}
+                      </span>
+                    )}
+                  </dt>
+                  <dd>
+                    {hasAnyDiscount && (
+                      <s className="cart-total-strike">{price(subtotal)}</s>
+                    )}
+                    <span>{price(total)}</span>
+                  </dd>
                 </dl>
                 <button
                   type="button"

@@ -7,11 +7,22 @@ import {
   type ReactNode,
 } from "react";
 import { getAppliedBundles } from "@/lib/bundle";
+import { calculatePromo } from "@/lib/promo";
 import type { CartCourse, Course } from "@/types";
 import { trackAddToCart, trackRemoveFromCart } from "@/lib/gtag";
 
 const key = "kinon-cart-v1";
 let fallback: string | null = null;
+function subscribeClock(fn: () => void) {
+  const timer = window.setInterval(fn, 30_000);
+  return () => window.clearInterval(timer);
+}
+function clockSnapshot() {
+  return Math.floor(Date.now() / 30_000) * 30_000;
+}
+function clockServerSnapshot() {
+  return null;
+}
 function snapshot() {
   try {
     return fallback ?? localStorage.getItem(key) ?? "[]";
@@ -83,12 +94,19 @@ function animateToCart(source?: HTMLButtonElement) {
 }
 function useCartState(courses: CartCourse[], whatsapp: string) {
   const saved = useSyncExternalStore(subscribe, snapshot, () => "[]");
+  const promoNow = useSyncExternalStore(
+    subscribeClock,
+    clockSnapshot,
+    clockServerSnapshot,
+  );
   const items = read(saved).flatMap(
     (id) => courses.find((c) => c.id === id) ?? [],
   );
   const subtotal = items.reduce((a, c) => a + c.price, 0);
   const bundles = getAppliedBundles(items as Course[]);
   const discount = bundles.reduce((a, b) => a + b.saving, 0);
+  const promo = calculatePromo(items as Course[], bundles, promoNow);
+  const promoDiscount = promo.discount;
   const [open, setOpen] = useState(false);
   function add(course: CartCourse, source?: HTMLButtonElement) {
     if (!items.some((i) => i.id === course.id)) {
@@ -160,7 +178,10 @@ function useCartState(courses: CartCourse[], whatsapp: string) {
     subtotal,
     discount,
     bundles,
-    total: subtotal - discount,
+    promo,
+    promoDiscount,
+    promoNow,
+    total: subtotal - discount - promoDiscount,
     open,
     setOpen,
     add,

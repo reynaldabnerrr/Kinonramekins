@@ -50,7 +50,7 @@ export default function ReviewsSection({
     if (!track) return;
     const sway = swayRef.current;
     const animateSway = window.matchMedia(
-      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      "(prefers-reduced-motion: no-preference)",
     );
     sway.lastLeft = track.scrollLeft;
     sway.lastInputTime = performance.now();
