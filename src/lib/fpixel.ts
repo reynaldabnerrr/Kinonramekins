@@ -1,7 +1,7 @@
 export const FB_PIXEL_IDS = (process.env.NEXT_PUBLIC_META_PIXEL_IDS ?? "")
   .split(",")
   .map((id) => id.trim())
-  .filter(Boolean);
+  .filter((id) => /^\d+$/.test(id));
 
 type ReactPixelType = typeof import("react-facebook-pixel");
 let pixelPromise: Promise<ReactPixelType | null> | undefined;
@@ -34,17 +34,37 @@ export const initPixel = () => {
 };
 
 /** Track a standard Meta Pixel event when pixel IDs are configured. */
-export const track = (name: string, options: Record<string, unknown> = {}) => {
-  if (FB_PIXEL_IDS.length === 0) return;
-  void loadPixel().then((pixel) => {
-    pixel?.track(name, options);
-  });
+export const track = (
+  name: string,
+  options: Record<string, unknown> = {},
+): Promise<void> => {
+  if (FB_PIXEL_IDS.length === 0) return Promise.resolve();
+  return loadPixel()
+    .then((pixel) => {
+      pixel?.track(name, options);
+    })
+    .catch(() => {});
+};
+
+/** Track a custom Meta Pixel event when pixel IDs are configured. */
+export const trackCustom = (
+  name: string,
+  options: Record<string, unknown> = {},
+): Promise<void> => {
+  if (FB_PIXEL_IDS.length === 0) return Promise.resolve();
+  return loadPixel()
+    .then((pixel) => {
+      pixel?.trackCustom(name, options);
+    })
+    .catch(() => {});
 };
 
 /** Track a Meta Pixel PageView when pixel IDs are configured. */
-export const pageview = () => {
-  if (FB_PIXEL_IDS.length === 0) return;
-  void loadPixel().then((pixel) => {
-    pixel?.pageView();
-  });
+export const pageview = (): Promise<void> => {
+  if (FB_PIXEL_IDS.length === 0) return Promise.resolve();
+  return loadPixel()
+    .then((pixel) => {
+      pixel?.pageView();
+    })
+    .catch(() => {});
 };

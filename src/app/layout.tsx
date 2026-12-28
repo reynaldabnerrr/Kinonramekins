@@ -8,6 +8,9 @@ import CatalogHeader from "@/components/CatalogHeader";
 import PromoBar from "@/components/PromoBar";
 import PromoPopup from "@/components/PromoPopup";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import GoogleTagManager, {
+  GoogleTagManagerNoScript,
+} from "@/components/GoogleTagManager";
 import FirstPartyPageTracker from "@/components/FirstPartyPageTracker";
 import MetaPixel from "@/components/MetaPixel";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -108,6 +111,7 @@ export default async function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
+        <GoogleTagManagerNoScript />
         <a href="#konten" className="skip">
           Lewati ke konten
         </a>
@@ -150,6 +154,7 @@ export default async function RootLayout({
           <MetaPixel />
         </Suspense>
         <FirstPartyPageTracker />
+        <GoogleTagManager />
         <GoogleAnalytics />
       </body>
     </html>
