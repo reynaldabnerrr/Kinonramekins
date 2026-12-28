@@ -1,16 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Ban, Clock, Percent, X } from "lucide-react";
-import { formatPrice } from "@/lib/catalog";
+import { ArrowUpRight, X } from "lucide-react";
 import {
-  PROMO_DEADLINE_LONG_TEXT,
+  PROMO_DEADLINE_TEXT,
   PROMO_DISCOUNT_PERCENT,
-  PROMO_LABEL,
-  PROMO_MIN_SAVING,
-  PROMO_MIN_SUBTOTAL,
   PROMO_OPEN_EVENT,
   dismissPromoForToday,
   isPromoActive,
@@ -196,133 +193,49 @@ export default function PromoPopup({
         if (event.target === event.currentTarget) closePopup();
       }}
     >
-      <div className="promo-ticket">
-        <div className="promo-ticket-top">
-          <div className="promo-top-row">
-            <span className="promo-eyebrow">{PROMO_LABEL}</span>
-            <button
-              type="button"
-              className="promo-close"
-              aria-label="Tutup promo"
-              onClick={closePopup}
-            >
-              <X size={18} aria-hidden="true" />
-            </button>
+      <div className="promo-showcase">
+        <div className="promo-stage">
+          <button
+            type="button"
+            className="promo-close"
+            aria-label="Tutup promo"
+            onClick={closePopup}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+
+          <span className="promo-pill-eyebrow">Spesial Akhir Tahun</span>
+
+          <div className="promo-cookie-wrap" aria-hidden="true">
+            <Image
+              src="/images/hero-cookie.webp"
+              alt=""
+              width={220}
+              height={184}
+              priority={preview}
+              className="promo-cookie-img"
+            />
           </div>
-
-          <div className="promo-hero-band">
-            <div className="promo-hero-figure">
-              <span className="promo-hero-kicker">Potongan langsung</span>
-              <h2 id="promo-dialog-title" className="promo-headline">
-                {PROMO_DISCOUNT_PERCENT}
-                <span className="promo-percent">%</span>
-              </h2>
-            </div>
-
-            <div className="promo-seal" aria-hidden="true">
-              <svg viewBox="0 0 88 88" width="76" height="76" fill="none">
-                <circle
-                  cx="44"
-                  cy="44"
-                  r="41"
-                  stroke="#fff9ee"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.2"
-                />
-                <circle
-                  cx="44"
-                  cy="44"
-                  r="35.5"
-                  stroke="#fff9ee"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 2.8"
-                />
-                <text
-                  x="44"
-                  y="37"
-                  textAnchor="middle"
-                  fill="#fff9ee"
-                  fontFamily="Kollektif, sans-serif"
-                  fontWeight="700"
-                  fontSize="8.2"
-                  letterSpacing="0.9"
-                >
-                  OTOMATIS
-                </text>
-                <text
-                  x="44"
-                  y="49"
-                  textAnchor="middle"
-                  fill="#fff9ee"
-                  fontFamily="Kollektif, sans-serif"
-                  fontWeight="700"
-                  fontSize="8.2"
-                  letterSpacing="0.8"
-                >
-                  DI
-                </text>
-                <text
-                  x="44"
-                  y="60"
-                  textAnchor="middle"
-                  fill="#fff9ee"
-                  fontFamily="Kollektif, sans-serif"
-                  fontWeight="700"
-                  fontSize="7.8"
-                  letterSpacing="0.6"
-                >
-                  KERANJANG
-                </text>
-              </svg>
-            </div>
-          </div>
-
-          <p id="promo-dialog-desc" className="promo-hero-sub">
-            Minimal transaksi{" "}
-            <strong>{formatPrice(PROMO_MIN_SUBTOTAL)}</strong> · hemat mulai{" "}
-            <strong>{formatPrice(PROMO_MIN_SAVING)}</strong>
-          </p>
         </div>
 
-        <div className="promo-tear" aria-hidden="true">
-          <span className="promo-perforation" />
-        </div>
-
-        <div className="promo-ticket-bottom">
-          <div className="promo-timer-wrap">
-            <span className="promo-timer-caption">Berakhir dalam</span>
-            <PromoCountdownLive variant="tiles" preview={preview} />
+        <div className="promo-content">
+          <div className="promo-offer">
+            <h2 id="promo-dialog-title" className="promo-headline">
+              Diskon <span>{PROMO_DISCOUNT_PERCENT}%</span>
+            </h2>
+            <p id="promo-dialog-desc" className="promo-tagline">
+              Saatnya wujudkan bake favoritmu di rumah.
+              <br />
+              Berlaku min. belanja <strong>Rp400rb</strong>.
+            </p>
           </div>
 
-          <ul className="promo-rules" aria-label="Ketentuan promo">
-            <li>
-              <span className="promo-rule-icon" aria-hidden="true">
-                <Percent size={14} />
-              </span>
-              <span>
-                Potongan <strong>{PROMO_DISCOUNT_PERCENT}%</strong> dihitung
-                otomatis saat belanja min.{" "}
-                <strong>{formatPrice(PROMO_MIN_SUBTOTAL)}</strong>.
-              </span>
-            </li>
-            <li>
-              <span className="promo-rule-icon" aria-hidden="true">
-                <Clock size={14} />
-              </span>
-              <span>
-                Berlaku hingga <strong>{PROMO_DEADLINE_LONG_TEXT}</strong>.
-              </span>
-            </li>
-            <li>
-              <span className="promo-rule-icon" aria-hidden="true">
-                <Ban size={14} />
-              </span>
-              <span>
-                Bundle <strong>Matilda + London</strong> dikecualikan dari promo
-                (tidak bisa double diskon). Beli satuan tetap dihitung.
-              </span>
-            </li>
-          </ul>
+          <div className="promo-urgency">
+            <span className="promo-urgency-label">
+              Hingga {PROMO_DEADLINE_TEXT}
+            </span>
+            <PromoCountdownLive variant="compact" preview={preview} />
+          </div>
 
           <div className="promo-actions">
             {isOnMenu || preview ? (
@@ -331,8 +244,8 @@ export default function PromoPopup({
                 className="button promo-cta"
                 onClick={closePopup}
               >
-                {preview ? "Tutup Pratinjau" : "Mulai Pilih Menu"}
-                <ArrowUpRight size={17} aria-hidden="true" />
+                Mulai Pilih Menu
+                <ArrowUpRight size={18} aria-hidden="true" />
               </button>
             ) : (
               <Link
@@ -340,8 +253,8 @@ export default function PromoPopup({
                 className="button promo-cta"
                 onClick={closePopup}
               >
-                Lihat Pilihan Menu
-                <ArrowUpRight size={17} aria-hidden="true" />
+                Belanja Sekarang
+                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             )}
             <button
@@ -352,6 +265,10 @@ export default function PromoPopup({
               Nanti saja
             </button>
           </div>
+
+          <p className="promo-footnote">
+            *Di luar bundle Matilda + London (no double diskon).
+          </p>
         </div>
       </div>
     </dialog>

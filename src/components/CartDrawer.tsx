@@ -191,7 +191,6 @@ export default function CartDrawer() {
     }
   }, [open, items, total]);
   const hasAnyDiscount = discount > 0 || promo.discount > 0;
-  const totalSaving = discount + promo.discount;
   const excludedIdSet = new Set(promo.excludedIds);
   const excludedBundleSaving = bundles
     .filter((b) => excludedIdSet.has(b.courses[0].id))
@@ -628,14 +627,7 @@ export default function CartDrawer() {
               </div>
               <div className="cart-summary">
                 <dl className="cart-total">
-                  <dt>
-                    Total
-                    {hasAnyDiscount && (
-                      <span className="cart-saving-pill">
-                        Hemat {price(totalSaving)}
-                      </span>
-                    )}
-                  </dt>
+                  <dt>Total</dt>
                   <dd>
                     {hasAnyDiscount && (
                       <s className="cart-total-strike">{price(subtotal)}</s>

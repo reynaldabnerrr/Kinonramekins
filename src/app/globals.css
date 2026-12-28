@@ -1571,21 +1571,6 @@ body:has(.cart-drawer[open]) {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.cart-saving-pill {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 8px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #8f1c19;
-  color: #fff9ee;
-  font:
-    700 11px/1.15 Kollektif,
-    sans-serif;
-  letter-spacing: 0.02em;
-  vertical-align: middle;
-  font-variant-numeric: tabular-nums;
-}
 .cart-total-strike {
   margin-right: 8px;
   font-size: 0.68em;
@@ -1878,7 +1863,7 @@ body:has(.cart-drawer[open]) {
   outline: 2px solid #fff9ee;
   outline-offset: 1px;
 }
-/* Artisan ticket promo popup */
+/* Editorial sales-first promo popup */
 body:has(.promo-dialog[open]) {
   overflow: hidden;
 }
@@ -1886,9 +1871,8 @@ body:has(.promo-dialog[open]) {
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(calc(100% - 28px), 400px);
+  width: min(calc(100% - 28px), 372px);
   max-width: none;
-  max-height: calc(100dvh - 24px);
   padding: 0;
   overflow: visible;
   border: none;
@@ -1918,259 +1902,175 @@ body:has(.promo-dialog[open]) {
   background: rgb(17 13 11 / 56%);
   backdrop-filter: blur(5px);
 }
-.promo-ticket {
+.promo-showcase {
   display: grid;
-  border-radius: 24px;
-  overflow-y: auto;
-  max-height: calc(100dvh - 24px);
-  scrollbar-width: thin;
-  filter: drop-shadow(0 26px 48px rgb(17 13 11 / 34%));
-  background: transparent;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--background);
+  box-shadow:
+    0 28px 64px rgb(17 13 11 / 34%),
+    0 4px 14px rgb(17 13 11 / 12%);
 }
-.promo-ticket-top {
+.promo-stage {
   position: relative;
   display: grid;
-  gap: 12px;
-  padding: 18px 22px 18px;
+  justify-items: center;
+  padding: 16px 20px 0;
   background:
-    radial-gradient(120% 100% at 88% 12%, rgb(255 210 176 / 18%) 0%, transparent 56%),
-    radial-gradient(90% 90% at 10% 95%, rgb(58 8 6 / 45%) 0%, transparent 65%),
-    linear-gradient(160deg, #981f1c 0%, #7a1714 100%);
-  color: #fff9ee;
-  border-radius: 24px 24px 0 0;
+    radial-gradient(95% 90% at 50% 72%, rgb(255 214 173 / 24%) 0%, transparent 62%),
+    radial-gradient(120% 80% at 15% 10%, rgb(255 234 210 / 10%) 0%, transparent 55%),
+    linear-gradient(165deg, #981f1c 0%, #741513 100%);
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
 }
-.promo-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.promo-stage::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 36px;
+  background: var(--background);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
 }
-.promo-eyebrow {
+.promo-pill-eyebrow {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: rgb(255 249 238 / 14%);
-  border: 1px solid rgb(255 249 238 / 30%);
+  background: rgb(255 249 238 / 15%);
+  border: 1px solid rgb(255 249 238 / 32%);
   font:
     700 10.5px/1 Kollektif,
     sans-serif;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff9ee;
 }
 .promo-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
-  margin-right: -4px;
-  flex-shrink: 0;
   border-radius: 50%;
-  background: rgb(255 249 238 / 12%);
+  background: rgb(255 249 238 / 15%);
   color: #fff9ee;
   transition:
     background-color 0.16s ease,
-    transform 0.16s ease;
+    transform 0.18s ease;
 }
 .promo-close:hover {
-  background: rgb(255 249 238 / 24%);
+  background: rgb(255 249 238 / 28%);
   transform: rotate(90deg);
 }
 .promo-close:focus-visible {
   outline: 2px solid #fff9ee;
   outline-offset: 2px;
 }
-.promo-hero-band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-top: 2px;
-}
-.promo-hero-figure {
+.promo-cookie-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+  margin-bottom: -2px;
+  padding-top: 4px;
   display: grid;
-  gap: 4px;
+  place-items: center;
 }
-.promo-hero-kicker {
-  font:
-    600 12px/1.1 "Quicksand Variable",
-    sans-serif;
-  color: rgb(255 249 238 / 82%);
-  letter-spacing: 0.02em;
+.promo-cookie-img {
+  width: clamp(132px, 34vw, 154px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 16px rgb(17 13 11 / 30%));
+  transform: rotate(-4deg);
+  animation: promoCookieFloat 5.2s ease-in-out infinite;
+}
+@keyframes promoCookieFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+}
+.promo-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 13px;
+  padding: 4px 24px 18px;
+  text-align: center;
+}
+.promo-offer {
+  display: grid;
+  gap: 6px;
 }
 .promo-headline {
   font:
-    700 clamp(56px, 16vw, 72px) / 0.92 Kollektif,
+    700 clamp(38px, 10.5vw, 46px) / 0.98 Kollektif,
     sans-serif;
-  letter-spacing: -0.055em;
-  color: #fff9ee;
+  letter-spacing: -0.045em;
+  color: var(--foreground);
   font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
 }
-.promo-percent {
-  font-size: 0.56em;
-  letter-spacing: -0.02em;
-  color: #ffe3c4;
-}
-.promo-seal {
-  flex-shrink: 0;
-  transform: rotate(-11deg);
-  filter: drop-shadow(0 6px 12px rgb(17 13 11 / 22%));
-}
-.promo-hero-sub {
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: rgb(255 249 238 / 90%);
-}
-.promo-hero-sub strong {
-  font-family: Kollektif, sans-serif;
-  font-weight: 700;
-  color: #fff9ee;
-  letter-spacing: 0;
-}
-.promo-tear {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 20px;
-  background: linear-gradient(to bottom, #7a1714 50%, var(--background) 50%);
-  -webkit-mask-image:
-    radial-gradient(circle 10px at 0 50%, transparent 98%, #000 100%),
-    radial-gradient(circle 10px at 100% 50%, transparent 98%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle 10px at 0 50%, transparent 98%, #000 100%),
-    radial-gradient(circle 10px at 100% 50%, transparent 98%, #000 100%);
-  mask-composite: intersect;
-}
-.promo-perforation {
-  flex: 1;
-  margin-inline: 18px;
-  border-top: 2px dashed rgb(255 249 238 / 55%);
-  position: relative;
-  z-index: 1;
-}
-.promo-tear::after {
-  content: "";
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  top: 50%;
-  border-top: 2px dashed rgb(36 18 13 / 18%);
-  transform: translateY(1px);
-}
-.promo-notch {
-  display: none;
-}
-.promo-ticket-bottom {
-  display: grid;
-  gap: 16px;
-  padding: 12px 22px 18px;
-  background: var(--background);
-  border-radius: 0 0 24px 24px;
-}
-.promo-timer-wrap {
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  padding: 11px 12px 12px;
-  border-radius: 14px;
-  border: 1px solid rgb(36 18 13 / 12%);
-  background: #f6ecda;
-}
-.promo-timer-caption {
-  font:
-    700 10.5px/1 Kollektif,
-    sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.promo-countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 292px;
-}
-.promo-countdown-unit {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 7px 4px 6px;
-  border-radius: 10px;
-  background: var(--background);
-  border: 1px solid rgb(36 18 13 / 12%);
-  box-shadow: 0 1px 0 rgb(36 18 13 / 8%);
-}
-.promo-countdown-num {
-  font:
-    700 20px/1 Kollektif,
-    sans-serif;
+.promo-headline span {
   color: #8f1c19;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
 }
-.promo-countdown-label {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.promo-tagline {
+  font-size: 14px;
+  line-height: 1.44;
   color: var(--ink-soft);
+  text-wrap: balance;
 }
-.promo-countdown-colon {
-  position: absolute;
-  right: -7px;
-  top: 50%;
-  transform: translateY(-56%);
-  font:
-    700 14px/1 Kollektif,
-    sans-serif;
-  color: rgb(36 18 13 / 36%);
-}
-.promo-countdown-expired {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-.promo-rules {
-  display: grid;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.promo-rules li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
-  font-size: 13px;
-  line-height: 1.42;
-  color: var(--ink-soft);
-}
-.promo-rules li strong {
+.promo-tagline strong {
   font-family: Kollektif, sans-serif;
+  font-weight: 700;
   color: var(--foreground);
   letter-spacing: -0.01em;
 }
-.promo-rule-icon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgb(143 28 25 / 10%);
-  color: #8f1c19;
-  margin-top: 1px;
+.promo-urgency {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  justify-self: center;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: #f5ebd9;
+  border: 1px solid rgb(36 18 13 / 10%);
+}
+.promo-urgency-label {
+  font:
+    700 11.5px/1 Kollektif,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.promo-urgency .promo-bar-timer {
+  background: #8f1c19;
+  color: #fff9ee;
+  padding: 4px 9px;
+  font-size: 11px;
+}
+.promo-countdown-expired {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding-right: 4px;
 }
 .promo-actions {
   display: grid;
-  gap: 5px;
+  gap: 2px;
+  margin-top: 0;
 }
 .promo-cta {
   width: 100%;
@@ -2178,6 +2078,7 @@ body:has(.promo-dialog[open]) {
   min-height: 46px;
   font-size: 15px;
   gap: 8px;
+  box-shadow: 0 8px 20px rgb(17 13 11 / 14%);
 }
 .promo-cta svg {
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2187,11 +2088,11 @@ body:has(.promo-dialog[open]) {
 }
 .promo-dismiss {
   justify-self: center;
-  min-height: 34px;
-  padding: 5px 16px;
+  min-height: 32px;
+  padding: 4px 16px;
   border-radius: 999px;
   font:
-    600 13px/1 "Quicksand Variable",
+    600 12.5px/1 "Quicksand Variable",
     sans-serif;
   color: var(--ink-soft);
   transition:
@@ -2201,6 +2102,20 @@ body:has(.promo-dialog[open]) {
 .promo-dismiss:hover {
   background: var(--hover);
   color: var(--foreground);
+}
+.promo-footnote {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  opacity: 0.82;
+  margin-top: -4px;
+}
+@media (max-height: 520px) {
+  .promo-showcase {
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 }
 .promo-preview-page {
   display: grid;
@@ -2218,9 +2133,18 @@ body:has(.promo-dialog[open]) {
   background: #fbf4e6;
 }
 .promo-preview-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgb(143 28 25 / 26%);
   background: rgb(143 28 25 / 10%);
-  border-color: rgb(143 28 25 / 26%);
   color: #8f1c19;
+  font:
+    700 10.5px/1 Kollektif,
+    sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 .promo-preview-panel h1 {
   font-size: clamp(26px, 4vw, 34px);
@@ -2270,21 +2194,14 @@ body:has(.promo-dialog[open]) {
   .promo-bar-tag {
     display: none;
   }
-  .promo-ticket-top {
-    padding: 16px 18px 16px;
+  .promo-stage {
+    padding: 16px 16px 0;
   }
-  .promo-ticket-bottom {
-    padding: 10px 18px 16px;
+  .promo-content {
+    padding: 4px 20px 18px;
   }
-  .promo-seal svg {
-    width: 64px;
-    height: 64px;
-  }
-  .promo-countdown-grid {
-    gap: 7px;
-  }
-  .promo-countdown-num {
-    font-size: 18px;
+  .promo-urgency {
+    padding: 6px 10px;
   }
   .promo-preview-specs > div {
     grid-template-columns: 1fr;
@@ -2298,6 +2215,9 @@ body:has(.promo-dialog[open]) {
   .promo-cta svg,
   .cart-promo-fill {
     transition: none;
+  }
+  .promo-cookie-img {
+    animation: none;
   }
   .promo-close:hover {
     transform: none;
