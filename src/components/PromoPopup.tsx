@@ -16,17 +16,7 @@ import {
 import { useCart } from "./CartContext";
 import PromoCountdownLive from "./PromoCountdown";
 
-export interface PromoPopupProps {
-  /** Preview mode ignores daily dismissal and expiration so the popup always opens. */
-  preview?: boolean;
-  /** Optional counter incremented by /preview to reopen the popup on demand. */
-  reopenSignal?: number;
-}
-
-export default function PromoPopup({
-  preview = false,
-  reopenSignal = 0,
-}: PromoPopupProps) {
+export default function PromoPopup() {
   const pathname = usePathname();
   const { open: cartOpen, promoNow } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -34,11 +24,7 @@ export default function PromoPopup({
   const triggeredRef = useRef(false);
   const [manualOpenCount, setManualOpenCount] = useState(0);
 
-  const isPreviewRoute = pathname === "/preview";
-  const skipGlobal = !preview && isPreviewRoute;
-  const active =
-    !skipGlobal &&
-    (preview || (promoNow !== null && isPromoActive(promoNow)));
+  const active = promoNow !== null && isPromoActive(promoNow);
 
   const openModal = useCallback((modal: HTMLDialogElement) => {
     if (modal.open) return;
@@ -64,7 +50,7 @@ export default function PromoPopup({
 
   function closePopup() {
     const el = dialogRef.current;
-    if (!preview) dismissPromoForToday();
+    dismissPromoForToday();
     if (!el || !el.open) return;
 
     const prefersReducedMotion = window.matchMedia(
@@ -100,33 +86,26 @@ export default function PromoPopup({
 
   // Listen for manual open events from PromoBar or bundle detail links.
   useEffect(() => {
-    if (skipGlobal) return;
     const handleOpen = () => {
-      if (!preview && !isPromoActive()) return;
+      if (!isPromoActive()) return;
       triggeredRef.current = true;
       setManualOpenCount((c) => c + 1);
     };
     window.addEventListener(PROMO_OPEN_EVENT, handleOpen);
     return () => window.removeEventListener(PROMO_OPEN_EVENT, handleOpen);
-  }, [preview, skipGlobal]);
+  }, []);
 
   useEffect(() => {
-    if (manualOpenCount === 0 || skipGlobal) return;
+    if (manualOpenCount === 0) return;
     const el = dialogRef.current;
     if (!el) return;
     const frame = window.requestAnimationFrame(() => openModal(el));
     return () => window.cancelAnimationFrame(frame);
-  }, [manualOpenCount, openModal, skipGlobal]);
+  }, [manualOpenCount, openModal]);
 
   useEffect(() => {
-    if (skipGlobal) return;
     const el = dialogRef.current;
     if (!el) return;
-
-    if (preview) {
-      const frame = window.requestAnimationFrame(() => openModal(el));
-      return () => window.cancelAnimationFrame(frame);
-    }
 
     if (triggeredRef.current || cartOpen || promoNow === null) return;
     if (!shouldShowPromoToday(promoNow)) {
@@ -149,7 +128,7 @@ export default function PromoPopup({
     return () => {
       window.clearTimeout(timer);
     };
-  }, [cartOpen, openModal, preview, promoNow, reopenSignal, skipGlobal]);
+  }, [cartOpen, openModal, promoNow]);
 
   useEffect(() => {
     return () => {
@@ -161,7 +140,6 @@ export default function PromoPopup({
 
   useEffect(() => {
     if (
-      !preview &&
       promoNow !== null &&
       !isPromoActive(promoNow) &&
       dialogRef.current?.open
@@ -169,7 +147,7 @@ export default function PromoPopup({
       delete dialogRef.current.dataset.state;
       dialogRef.current.close();
     }
-  }, [preview, promoNow]);
+  }, [promoNow]);
 
   if (!active) return null;
 
@@ -187,7 +165,7 @@ export default function PromoPopup({
       }}
       onClose={() => {
         if (dialogRef.current) delete dialogRef.current.dataset.state;
-        if (!preview) dismissPromoForToday();
+        dismissPromoForToday();
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) closePopup();
@@ -212,7 +190,6 @@ export default function PromoPopup({
               alt=""
               width={220}
               height={184}
-              priority={preview}
               className="promo-cookie-img"
             />
           </div>
@@ -234,11 +211,11 @@ export default function PromoPopup({
             <span className="promo-urgency-label">
               Hingga {PROMO_DEADLINE_TEXT}
             </span>
-            <PromoCountdownLive variant="compact" preview={preview} />
+            <PromoCountdownLive variant="compact" />
           </div>
 
           <div className="promo-actions">
-            {isOnMenu || preview ? (
+            {isOnMenu ? (
               <button
                 type="button"
                 className="button promo-cta"

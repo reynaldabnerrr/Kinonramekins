@@ -110,21 +110,14 @@ export function PromoCountdownView({
 
 export default function PromoCountdownLive({
   variant = "tiles",
-  preview = false,
 }: {
   variant?: "tiles" | "compact";
-  preview?: boolean;
 }) {
   const now = usePromoClock();
   if (now === null) return null;
   const countdown = getPromoCountdown(now);
   if (countdown.expired) {
-    if (!preview) return null;
-    return (
-      <span className="promo-countdown-expired">
-        Promo telah berakhir (pratinjau)
-      </span>
-    );
+    return null;
   }
   return <PromoCountdownView countdown={countdown} variant={variant} />;
 }

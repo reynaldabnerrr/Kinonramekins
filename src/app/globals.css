@@ -2061,12 +2061,6 @@ body:has(.promo-dialog[open]) {
   padding: 4px 9px;
   font-size: 11px;
 }
-.promo-countdown-expired {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  padding-right: 4px;
-}
 .promo-actions {
   display: grid;
   gap: 2px;
@@ -2117,65 +2111,6 @@ body:has(.promo-dialog[open]) {
     scrollbar-width: thin;
   }
 }
-.promo-preview-page {
-  display: grid;
-  gap: 20px;
-  align-content: start;
-}
-.promo-preview-panel {
-  display: grid;
-  justify-items: start;
-  gap: 14px;
-  max-width: 50ch;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: #fbf4e6;
-}
-.promo-preview-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid rgb(143 28 25 / 26%);
-  background: rgb(143 28 25 / 10%);
-  color: #8f1c19;
-  font:
-    700 10.5px/1 Kollektif,
-    sans-serif;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-.promo-preview-panel h1 {
-  font-size: clamp(26px, 4vw, 34px);
-}
-.promo-preview-panel p {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-.promo-preview-specs {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid rgb(36 18 13 / 12%);
-  background: var(--background);
-  font-size: 13.5px;
-}
-.promo-preview-specs > div {
-  display: grid;
-  grid-template-columns: 126px minmax(0, 1fr);
-  gap: 8px;
-}
-.promo-preview-specs dt {
-  color: var(--ink-soft);
-}
-.promo-preview-specs dd {
-  font-family: Kollektif, sans-serif;
-  font-weight: 700;
-}
 @media (max-width: 640px) {
   .promo-bar-sub {
     display: none;
@@ -2202,10 +2137,6 @@ body:has(.promo-dialog[open]) {
   }
   .promo-urgency {
     padding: 6px 10px;
-  }
-  .promo-preview-specs > div {
-    grid-template-columns: 1fr;
-    gap: 2px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

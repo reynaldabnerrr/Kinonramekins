@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import { Tag, X } from "lucide-react";
 import { formatPrice } from "@/lib/catalog";
 import {
@@ -18,11 +17,9 @@ import {
 import { PromoCountdownView, usePromoClock } from "./PromoCountdown";
 
 export default function PromoBar() {
-  const pathname = usePathname();
   const now = usePromoClock();
   const [dismissed, setDismissed] = useState(false);
 
-  if (pathname === "/preview") return null;
   if (dismissed || now === null) return null;
   if (isPromoBarDismissed()) return null;
   if (!isPromoActive(now)) return null;
